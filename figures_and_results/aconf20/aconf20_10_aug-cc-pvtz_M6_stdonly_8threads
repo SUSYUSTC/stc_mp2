@@ -1,0 +1,737 @@
+=== aconf20_10 aug-cc-pvtz M 6 ===
+SLURM_JOB_ID 10563663  node hpc-19-32.cm.cluster  mem 65536  cpus 8
+command python -u laplace_mp2_exchange_stc.py xyz/ACONF20/aconf20_10.xyz aug-cc-pvtz 3e-4 -direct_error 1e-4 -M 6 -screens 0.002 0.003 0.005 0.007 0.01 0.014 0.02 0.03 0.05 0.07 0.1 0.15 0.2 -verbose 2 --group_aux -std_tol 0.03 -stdp 1.4 --vir_oao --std_only
+xyz/ACONF20/aconf20_10.xyz aug-cc-pvtz 3e-4 -direct_error 1e-4 -M 6 -screens 0.002 0.003 0.005 0.007 0.01 0.014 0.02 0.03 0.05 0.07 0.1 0.15 0.2 -verbose 2 --group_aux -std_tol 0.03 -stdp 1.4 --vir_oao --std_only
+numpy backend openblas
+setting number of threads to 8
+system                       xyz/ACONF20/aconf20_10.xyz
+basis                        aug-cc-pvtz
+orbital                      PM
+target_error                 3.000000000000e-04
+direct_error                 1.000000000000e-04
+direct_screen                None
+quadrature_M                 6
+quadrature_a                 5.000000e-01
+quadrature                   minimax
+pilot_nsamples               10000
+std_tol                      3.000000e-02
+std_nrun                     16
+screens                      0.002 0.003 0.005 0.007 0.01 0.014 0.02 0.03 0.05 0.07 0.1 0.15 0.2
+stdp                         1.400000e+00
+batch_size                   20000000
+warmup_nsamples              1000000
+min_nsamples                 10
+block_size                   None
+group_aux                    True
+numba_group_evaluation       True
+vir_oao                      True
+rhalf_dir                    None
+std_only                     True
+warmup_compile               True
+compile_dynamic              True
+aux_sectors                  106x20 46x42
+scf_chkfile                  data_MP2/aconf20_10_aug-cc-pvtz_chg0/RHF.chk
+dfmp2_file                   data_MP2/aconf20_10_aug-cc-pvtz_chg0/dfmp2_fc.txt
+auxbasis_corr                {'H': 'aug-cc-pvtz-ri', 'C': 'aug-cc-pvtz-ri'}
+nao                          1886
+ncore                        20
+nocc                         61
+nvir                         1805
+naux                         4052
+Rov size (MB)                3403.8
+0 9.530701980268386 inf
+1 2.9137393987955313 inf
+2 0.45892712762848475 inf
+3 0.3847768061990742 inf
+4 0.3846611747958484 inf
+5 0.38466111256802193 1.1096273158408807
+6 0.38466111256802193 0.07432310284691347
+7 0.38466111256802193 0.00012028367228994964
+8 0.38466111256802193 6.470924395603711e-08
+time_localization            4.3838
+quadrature_range             4.733048586876e+01
+quadrature_minimax_error     1.713383082252e-05
+R_shape                      (4052, 61, 1886)
+Rov size (MB)                3556.6
+Rov file                     in memory
+time_DF_transform            42.0950
+time_warmup_compile          85.0346
+beta   0.0195  screen  2.0e-03  nsamples 1.000e+01  nvir_per_occ  494.803  direct     0.0000  exact     4.6536  table     0.2978  std    21.7661  prod     0.0116  draw     0.0003  evaluate     0.0096  sigma 1.561696e-02
+beta   0.0195  screen  2.0e-03  direct nsamples 1.000e+01  exact     1.4069  table     0.2740  std     0.5427  prod     0.0030  draw     0.0003  evaluate     0.0005  sigma 4.289103e-03
+beta   0.0195  screen  3.0e-03  nsamples 1.000e+01  nvir_per_occ  404.420  direct     0.0000  exact     2.5822  table     0.2928  std    10.8844  prod     0.0030  draw     0.0003  evaluate     0.0014  sigma 3.551782e-02
+beta   0.0195  screen  3.0e-03  direct nsamples 1.000e+01  exact     1.0696  table     0.2255  std     0.4497  prod     0.0088  draw     0.0002  evaluate     0.0067  sigma 1.084216e-02
+beta   0.0195  screen  5.0e-03  nsamples 1.000e+01  nvir_per_occ  293.535  direct     0.0000  exact     0.9676  table     0.2694  std    10.5081  prod     0.0020  draw     0.0002  evaluate     0.0004  sigma 1.044730e-01
+beta   0.0195  screen  5.0e-03  direct nsamples 1.000e+01  exact     0.6958  table     0.2137  std     0.7380  prod     0.0091  draw     0.0002  evaluate     0.0071  sigma 3.415356e-02
+beta   0.0195  screen  7.0e-03  nsamples 1.000e+01  nvir_per_occ  227.955  direct     0.0000  exact     0.4977  table     0.2412  std     9.9717  prod     0.0133  draw     0.0003  evaluate     0.0116  sigma 1.803525e-01
+beta   0.0195  screen  7.0e-03  direct nsamples 1.000e+01  exact     0.6145  table     0.2410  std     0.5757  prod     0.0090  draw     0.0002  evaluate     0.0063  sigma 6.735284e-02
+beta   0.0195  screen  1.0e-02  nsamples 1.000e+01  nvir_per_occ  172.997  direct     0.0000  exact     0.2831  table     0.2463  std     9.8196  prod     0.0021  draw     0.0003  evaluate     0.0004  sigma 2.549275e-01
+beta   0.0195  screen  1.0e-02  direct nsamples 1.000e+01  exact     0.4621  table     0.2226  std     0.8809  prod     0.0082  draw     0.0002  evaluate     0.0062  sigma 1.150586e-01
+beta   0.0195  screen  1.4e-02  nsamples 1.000e+01  nvir_per_occ  118.109  direct     0.0000  exact     0.1292  table     0.2466  std     3.9252  prod     0.0223  draw     0.0002  evaluate     0.0207  sigma 3.832929e-01
+beta   0.0195  screen  1.4e-02  direct nsamples 1.000e+01  exact     0.3755  table     0.2329  std     0.5207  prod     0.0143  draw     0.0002  evaluate     0.0122  sigma 2.022189e-01
+beta   0.0195  screen  2.0e-02  nsamples 1.000e+01  nvir_per_occ   78.995  direct     0.0000  exact     0.0505  table     0.2266  std     3.4418  prod     0.0037  draw     0.0002  evaluate     0.0022  sigma 5.273777e-01
+beta   0.0195  screen  2.0e-02  direct nsamples 1.000e+01  exact     0.2629  table     0.2110  std     0.3082  prod     0.0118  draw     0.0002  evaluate     0.0098  sigma 3.372082e-01
+beta   0.0195  screen  3.0e-02  nsamples 1.000e+01  nvir_per_occ   54.255  direct     0.0000  exact     0.0265  table     0.2281  std     2.2429  prod     0.0021  draw     0.0003  evaluate     0.0004  sigma 6.882804e-01
+beta   0.0195  screen  3.0e-02  direct nsamples 1.000e+01  exact     0.1961  table     0.2216  std     0.2668  prod     0.0031  draw     0.0002  evaluate     0.0012  sigma 4.873453e-01
+beta   0.0195  screen  5.0e-02  nsamples 1.000e+01  nvir_per_occ   34.861  direct     0.0000  exact     0.0135  table     0.2374  std     5.5522  prod     0.0050  draw     0.0002  evaluate     0.0036  sigma 1.009217e+00
+beta   0.0195  screen  5.0e-02  direct nsamples 1.000e+01  exact     0.1500  table     0.2079  std     0.2453  prod     0.0031  draw     0.0002  evaluate     0.0004  sigma 8.172315e-01
+beta   0.0195  screen  7.0e-02  nsamples 1.000e+01  nvir_per_occ   21.002  direct     0.0000  exact     0.0073  table     0.2267  std     0.6603  prod     0.0078  draw     0.0002  evaluate     0.0063  sigma 1.466302e+00
+beta   0.0195  screen  7.0e-02  direct nsamples 1.000e+01  exact     0.1243  table     0.2208  std     0.4851  prod     0.0130  draw     0.0003  evaluate     0.0107  sigma 1.296970e+00
+beta   0.0195  screen  1.0e-01  nsamples 1.000e+01  nvir_per_occ    5.270  direct     0.0000  exact     0.0037  table     0.2361  std     3.2711  prod     0.0019  draw     0.0002  evaluate     0.0004  sigma 3.663737e+00
+beta   0.0195  screen  1.0e-01  direct nsamples 1.000e+01  exact     0.0879  table     0.2208  std     0.4923  prod     0.0093  draw     0.0002  evaluate     0.0072  sigma 2.514466e+00
+beta   0.0195  screen  1.5e-01  nsamples 1.000e+01  nvir_per_occ    0.830  direct     0.0000  exact     0.0032  table     0.2309  std     2.1801  prod     0.0020  draw     0.0003  evaluate     0.0004  sigma 5.360348e+00
+beta   0.0195  screen  1.5e-01  direct nsamples 1.000e+01  exact     0.1172  table     0.2349  std     0.2134  prod     0.0089  draw     0.0002  evaluate     0.0068  sigma 3.412224e+00
+beta   0.0195  screen  2.0e-01  nsamples 1.000e+01  nvir_per_occ    0.000  direct     0.0000  exact     0.0012  table     0.2430  std     1.4875  prod     0.0020  draw     0.0002  evaluate     0.0004  sigma 5.911480e+00
+beta   0.0195  screen  2.0e-01  direct nsamples 1.000e+01  exact     0.0449  table     0.2759  std     0.4343  prod     0.0094  draw     0.0003  evaluate     0.0070  sigma 3.687963e+00
+beta   0.1148  screen  2.0e-03  nsamples 1.000e+01  nvir_per_occ  520.037  direct     0.0000  exact     4.4637  table     0.2494  std    19.1145  prod     0.0028  draw     0.0003  evaluate     0.0013  sigma 2.048672e-02
+beta   0.1148  screen  2.0e-03  direct nsamples 1.000e+01  exact     1.1598  table     0.2070  std     0.4883  prod     0.0094  draw     0.0002  evaluate     0.0074  sigma 5.909688e-03
+beta   0.1148  screen  3.0e-03  nsamples 1.000e+01  nvir_per_occ  434.158  direct     0.0000  exact     2.5471  table     0.2281  std    18.2583  prod     0.0078  draw     0.0002  evaluate     0.0063  sigma 4.627366e-02
+beta   0.1148  screen  3.0e-03  direct nsamples 1.000e+01  exact     0.9756  table     0.2100  std     0.4791  prod     0.0051  draw     0.0002  evaluate     0.0030  sigma 1.428424e-02
+beta   0.1148  screen  5.0e-03  nsamples 1.000e+01  nvir_per_occ  323.008  direct     0.0000  exact     1.1237  table     0.2286  std    17.5481  prod     0.0110  draw     0.0003  evaluate     0.0095  sigma 1.453700e-01
+beta   0.1148  screen  5.0e-03  direct nsamples 1.000e+01  exact     0.7699  table     0.2084  std     0.8177  prod     0.0085  draw     0.0003  evaluate     0.0063  sigma 4.631257e-02
+beta   0.1148  screen  7.0e-03  nsamples 1.000e+01  nvir_per_occ  255.171  direct     0.0000  exact     0.6413  table     0.2322  std    10.0157  prod     0.0081  draw     0.0003  evaluate     0.0065  sigma 2.498079e-01
+beta   0.1148  screen  7.0e-03  direct nsamples 1.000e+01  exact     0.6286  table     0.2161  std     0.5594  prod     0.0118  draw     0.0003  evaluate     0.0096  sigma 9.416696e-02
+beta   0.1148  screen  1.0e-02  nsamples 1.000e+01  nvir_per_occ  195.952  direct     0.0000  exact     0.3671  table     0.2305  std    10.0883  prod     0.0084  draw     0.0002  evaluate     0.0069  sigma 3.779415e-01
+beta   0.1148  screen  1.0e-02  direct nsamples 1.000e+01  exact     0.4921  table     0.2116  std     0.6269  prod     0.0083  draw     0.0002  evaluate     0.0063  sigma 1.678050e-01
+beta   0.1148  screen  1.4e-02  nsamples 1.000e+01  nvir_per_occ  137.098  direct     0.0000  exact     0.1637  table     0.2494  std     5.9650  prod     0.0019  draw     0.0002  evaluate     0.0004  sigma 6.104905e-01
+beta   0.1148  screen  1.4e-02  direct nsamples 1.000e+01  exact     0.3769  table     0.2069  std     0.5920  prod     0.0082  draw     0.0002  evaluate     0.0062  sigma 3.174132e-01
+beta   0.1148  screen  2.0e-02  nsamples 1.000e+01  nvir_per_occ   96.532  direct     0.0000  exact     0.0796  table     0.2292  std     3.5938  prod     0.0033  draw     0.0002  evaluate     0.0018  sigma 8.271428e-01
+beta   0.1148  screen  2.0e-02  direct nsamples 1.000e+01  exact     0.2763  table     0.2030  std     0.4759  prod     0.0094  draw     0.0002  evaluate     0.0075  sigma 4.959959e-01
+beta   0.1148  screen  3.0e-02  nsamples 1.000e+01  nvir_per_occ   58.769  direct     0.0000  exact     0.0302  table     0.2282  std     2.2528  prod     0.0018  draw     0.0002  evaluate     0.0004  sigma 1.186047e+00
+beta   0.1148  screen  3.0e-02  direct nsamples 1.000e+01  exact     0.1748  table     0.2025  std     0.1650  prod     0.0031  draw     0.0002  evaluate     0.0012  sigma 8.816004e-01
+beta   0.1148  screen  5.0e-02  nsamples 1.000e+01  nvir_per_occ   37.832  direct     0.0000  exact     0.0153  table     0.2260  std     3.2885  prod     0.0029  draw     0.0002  evaluate     0.0013  sigma 1.693627e+00
+beta   0.1148  screen  5.0e-02  direct nsamples 1.000e+01  exact     0.1612  table     0.2031  std     0.1440  prod     0.0033  draw     0.0002  evaluate     0.0013  sigma 1.393857e+00
+beta   0.1148  screen  7.0e-02  nsamples 1.000e+01  nvir_per_occ   26.277  direct     0.0000  exact     0.0103  table     0.2336  std     0.6199  prod     0.0149  draw     0.0002  evaluate     0.0134  sigma 2.172819e+00
+beta   0.1148  screen  7.0e-02  direct nsamples 1.000e+01  exact     0.1284  table     0.2027  std     0.2513  prod     0.0081  draw     0.0002  evaluate     0.0061  sigma 1.977458e+00
+beta   0.1148  screen  1.0e-01  nsamples 1.000e+01  nvir_per_occ   10.710  direct     0.0000  exact     0.0046  table     0.2288  std     5.0956  prod     0.0019  draw     0.0002  evaluate     0.0004  sigma 4.290992e+00
+beta   0.1148  screen  1.0e-01  direct nsamples 1.000e+01  exact     0.0974  table     0.2069  std     0.4506  prod     0.0101  draw     0.0002  evaluate     0.0080  sigma 3.493440e+00
+beta   0.1148  screen  1.5e-01  nsamples 1.000e+01  nvir_per_occ    0.830  direct     0.0000  exact     0.0031  table     0.2398  std     3.1776  prod     0.0130  draw     0.0002  evaluate     0.0114  sigma 8.354854e+00
+beta   0.1148  screen  1.5e-01  direct nsamples 1.000e+01  exact     0.0787  table     0.2043  std     0.5031  prod     0.0084  draw     0.0002  evaluate     0.0063  sigma 5.399070e+00
+beta   0.1148  screen  2.0e-01  nsamples 1.000e+01  nvir_per_occ    0.000  direct     0.0000  exact     0.0011  table     0.2287  std     2.1360  prod     0.0019  draw     0.0002  evaluate     0.0004  sigma 8.905955e+00
+beta   0.1148  screen  2.0e-01  direct nsamples 1.000e+01  exact     0.0412  table     0.2231  std     0.1783  prod     0.0023  draw     0.0002  evaluate     0.0004  sigma 6.111104e+00
+beta   0.3490  screen  2.0e-03  nsamples 1.000e+01  nvir_per_occ  511.746  direct     0.0000  exact     3.9315  table     0.2306  std    18.8389  prod     0.0110  draw     0.0003  evaluate     0.0095  sigma 1.856723e-02
+beta   0.3490  screen  2.0e-03  direct nsamples 1.000e+01  exact     1.0959  table     0.2129  std     0.6016  prod     0.0103  draw     0.0002  evaluate     0.0082  sigma 5.997805e-03
+beta   0.3490  screen  3.0e-03  nsamples 1.000e+01  nvir_per_occ  425.117  direct     0.0000  exact     2.3316  table     0.2366  std    10.5672  prod     0.0020  draw     0.0003  evaluate     0.0004  sigma 4.616961e-02
+beta   0.3490  screen  3.0e-03  direct nsamples 1.000e+01  exact     0.9772  table     0.2122  std     0.2953  prod     0.0082  draw     0.0002  evaluate     0.0061  sigma 1.481075e-02
+beta   0.3490  screen  5.0e-03  nsamples 1.000e+01  nvir_per_occ  317.506  direct     0.0000  exact     1.0993  table     0.2330  std    10.2598  prod     0.0053  draw     0.0002  evaluate     0.0038  sigma 1.206886e-01
+beta   0.3490  screen  5.0e-03  direct nsamples 1.000e+01  exact     0.7385  table     0.2147  std     0.2574  prod     0.0082  draw     0.0002  evaluate     0.0061  sigma 4.327458e-02
+beta   0.3490  screen  7.0e-03  nsamples 1.000e+01  nvir_per_occ  255.183  direct     0.0000  exact     0.6551  table     0.2310  std     6.0829  prod     0.0079  draw     0.0002  evaluate     0.0063  sigma 2.018481e-01
+beta   0.3490  screen  7.0e-03  direct nsamples 1.000e+01  exact     0.6116  table     0.2195  std     0.2697  prod     0.0078  draw     0.0002  evaluate     0.0059  sigma 8.429698e-02
+beta   0.3490  screen  1.0e-02  nsamples 1.000e+01  nvir_per_occ  190.716  direct     0.0000  exact     0.3307  table     0.2286  std     3.8242  prod     0.0019  draw     0.0002  evaluate     0.0004  sigma 3.462404e-01
+beta   0.3490  screen  1.0e-02  direct nsamples 1.000e+01  exact     0.5021  table     0.2078  std     0.3187  prod     0.0024  draw     0.0002  evaluate     0.0004  sigma 1.720920e-01
+beta   0.3490  screen  1.4e-02  nsamples 1.000e+01  nvir_per_occ  137.601  direct     0.0000  exact     0.1636  table     0.2288  std     5.7734  prod     0.0080  draw     0.0003  evaluate     0.0065  sigma 5.226382e-01
+beta   0.3490  screen  1.4e-02  direct nsamples 1.000e+01  exact     0.3401  table     0.2081  std     0.1580  prod     0.0022  draw     0.0002  evaluate     0.0003  sigma 3.134074e-01
+beta   0.3490  screen  2.0e-02  nsamples 1.000e+01  nvir_per_occ   95.180  direct     0.0000  exact     0.0828  table     0.2339  std     0.6854  prod     0.0083  draw     0.0002  evaluate     0.0068  sigma 7.382922e-01
+beta   0.3490  screen  2.0e-02  direct nsamples 1.000e+01  exact     0.2958  table     0.2181  std     0.2615  prod     0.0023  draw     0.0002  evaluate     0.0004  sigma 5.157307e-01
+beta   0.3490  screen  3.0e-02  nsamples 1.000e+01  nvir_per_occ   59.721  direct     0.0000  exact     0.0317  table     0.2283  std     1.4496  prod     0.0095  draw     0.0002  evaluate     0.0079  sigma 1.086330e+00
+beta   0.3490  screen  3.0e-02  direct nsamples 1.000e+01  exact     0.2071  table     0.2264  std     0.1793  prod     0.0022  draw     0.0002  evaluate     0.0003  sigma 8.649427e-01
+beta   0.3490  screen  5.0e-02  nsamples 1.000e+01  nvir_per_occ   35.266  direct     0.0000  exact     0.0130  table     0.2290  std     1.4615  prod     0.0077  draw     0.0002  evaluate     0.0061  sigma 1.644589e+00
+beta   0.3490  screen  5.0e-02  direct nsamples 1.000e+01  exact     0.1544  table     0.2132  std     0.1372  prod     0.0022  draw     0.0002  evaluate     0.0003  sigma 1.479383e+00
+beta   0.3490  screen  7.0e-02  nsamples 1.000e+01  nvir_per_occ   18.845  direct     0.0000  exact     0.0069  table     0.2404  std     0.6510  prod     0.0121  draw     0.0002  evaluate     0.0105  sigma 2.355334e+00
+beta   0.3490  screen  7.0e-02  direct nsamples 1.000e+01  exact     0.1264  table     0.2081  std     0.3076  prod     0.0023  draw     0.0002  evaluate     0.0004  sigma 2.286401e+00
+beta   0.3490  screen  1.0e-01  nsamples 1.000e+01  nvir_per_occ    5.919  direct     0.0000  exact     0.0041  table     0.2308  std     8.8088  prod     0.0019  draw     0.0002  evaluate     0.0004  sigma 3.857562e+00
+beta   0.3490  screen  1.0e-01  direct nsamples 1.000e+01  exact     0.0836  table     0.2050  std     0.2234  prod     0.0080  draw     0.0002  evaluate     0.0060  sigma 3.233241e+00
+beta   0.3490  screen  1.5e-01  nsamples 1.000e+01  nvir_per_occ    0.830  direct     0.0000  exact     0.0036  table     0.2297  std     2.1363  prod     0.0019  draw     0.0002  evaluate     0.0004  sigma 5.168357e+00
+beta   0.3490  screen  1.5e-01  direct nsamples 1.000e+01  exact     0.1053  table     0.2153  std     0.2389  prod     0.0023  draw     0.0002  evaluate     0.0004  sigma 4.081473e+00
+beta   0.3490  screen  2.0e-01  nsamples 1.000e+01  nvir_per_occ    0.000  direct     0.0000  exact     0.0010  table     0.2288  std     2.1528  prod     0.0019  draw     0.0002  evaluate     0.0004  sigma 5.742488e+00
+beta   0.3490  screen  2.0e-01  direct nsamples 1.000e+01  exact     0.0422  table     0.2087  std     0.3955  prod     0.0075  draw     0.0002  evaluate     0.0056  sigma 4.400388e+00
+beta   0.8813  screen  2.0e-03  nsamples 1.000e+01  nvir_per_occ  469.930  direct     0.0000  exact     3.1410  table     0.2286  std     2.6119  prod     0.0019  draw     0.0002  evaluate     0.0004  sigma 1.332008e-02
+beta   0.8813  screen  2.0e-03  direct nsamples 1.000e+01  exact     1.0811  table     0.2093  std     0.2399  prod     0.0023  draw     0.0002  evaluate     0.0004  sigma 4.513099e-03
+beta   0.8813  screen  3.0e-03  nsamples 1.000e+01  nvir_per_occ  389.430  direct     0.0000  exact     1.9196  table     0.2376  std     4.1874  prod     0.0120  draw     0.0002  evaluate     0.0105  sigma 2.908501e-02
+beta   0.8813  screen  3.0e-03  direct nsamples 1.000e+01  exact     0.8744  table     0.2256  std     0.4268  prod     0.0023  draw     0.0002  evaluate     0.0004  sigma 1.050682e-02
+beta   0.8813  screen  5.0e-03  nsamples 1.000e+01  nvir_per_occ  291.708  direct     0.0000  exact     0.9269  table     0.2430  std     2.5172  prod     0.0018  draw     0.0002  evaluate     0.0004  sigma 6.646169e-02
+beta   0.8813  screen  5.0e-03  direct nsamples 1.000e+01  exact     0.6789  table     0.2109  std     0.3068  prod     0.0023  draw     0.0002  evaluate     0.0004  sigma 3.004144e-02
+beta   0.8813  screen  7.0e-03  nsamples 1.000e+01  nvir_per_occ  225.257  direct     0.0000  exact     0.5042  table     0.2315  std     2.3782  prod     0.0053  draw     0.0002  evaluate     0.0037  sigma 1.178833e-01
+beta   0.8813  screen  7.0e-03  direct nsamples 1.000e+01  exact     0.5521  table     0.2136  std     0.2481  prod     0.0132  draw     0.0002  evaluate     0.0111  sigma 6.213560e-02
+beta   0.8813  screen  1.0e-02  nsamples 1.000e+01  nvir_per_occ  164.855  direct     0.0000  exact     0.2554  table     0.2341  std     0.7960  prod     0.0078  draw     0.0002  evaluate     0.0063  sigma 1.908191e-01
+beta   0.8813  screen  1.0e-02  direct nsamples 1.000e+01  exact     0.4193  table     0.2150  std     0.2670  prod     0.0104  draw     0.0002  evaluate     0.0084  sigma 1.188905e-01
+beta   0.8813  screen  1.4e-02  nsamples 1.000e+01  nvir_per_occ  114.129  direct     0.0000  exact     0.1099  table     0.2334  std     0.6498  prod     0.0110  draw     0.0002  evaluate     0.0095  sigma 3.049754e-01
+beta   0.8813  screen  1.4e-02  direct nsamples 1.000e+01  exact     0.3130  table     0.2078  std     0.1489  prod     0.0022  draw     0.0002  evaluate     0.0003  sigma 2.145704e-01
+beta   0.8813  screen  2.0e-02  nsamples 1.000e+01  nvir_per_occ   75.333  direct     0.0000  exact     0.0506  table     0.2317  std     0.6608  prod     0.0077  draw     0.0002  evaluate     0.0061  sigma 4.226069e-01
+beta   0.8813  screen  2.0e-02  direct nsamples 1.000e+01  exact     0.2362  table     0.2138  std     0.1994  prod     0.0082  draw     0.0002  evaluate     0.0063  sigma 3.472365e-01
+beta   0.8813  screen  3.0e-02  nsamples 1.000e+01  nvir_per_occ   45.600  direct     0.0000  exact     0.0198  table     0.2285  std     0.1478  prod     0.0017  draw     0.0002  evaluate     0.0004  sigma 6.146900e-01
+beta   0.8813  screen  3.0e-02  direct nsamples 1.000e+01  exact     0.1776  table     0.2080  std     0.1502  prod     0.0022  draw     0.0002  evaluate     0.0004  sigma 5.391437e-01
+beta   0.8813  screen  5.0e-02  nsamples 1.000e+01  nvir_per_occ   13.711  direct     0.0000  exact     0.0058  table     0.2307  std     2.2385  prod     0.0018  draw     0.0002  evaluate     0.0004  sigma 1.023955e+00
+beta   0.8813  screen  5.0e-02  direct nsamples 1.000e+01  exact     0.1052  table     0.2229  std     0.1431  prod     0.0032  draw     0.0002  evaluate     0.0012  sigma 9.840110e-01
+beta   0.8813  screen  7.0e-02  nsamples 1.000e+01  nvir_per_occ    4.791  direct     0.0000  exact     0.0043  table     0.2285  std     0.9636  prod     0.0140  draw     0.0002  evaluate     0.0124  sigma 1.375209e+00
+beta   0.8813  screen  7.0e-02  direct nsamples 1.000e+01  exact     0.1019  table     0.2224  std     0.1207  prod     0.0025  draw     0.0002  evaluate     0.0004  sigma 1.312345e+00
+beta   0.8813  screen  1.0e-01  nsamples 1.000e+01  nvir_per_occ    1.471  direct     0.0000  exact     0.0033  table     0.2351  std     0.9781  prod     0.0063  draw     0.0002  evaluate     0.0048  sigma 1.521749e+00
+beta   0.8813  screen  1.0e-01  direct nsamples 1.000e+01  exact     0.0593  table     0.2150  std     0.1524  prod     0.0024  draw     0.0002  evaluate     0.0004  sigma 1.468887e+00
+beta   0.8813  screen  1.5e-01  nsamples 1.000e+01  nvir_per_occ    0.000  direct     0.0000  exact     0.0011  table     0.2338  std     0.8750  prod     0.0076  draw     0.0002  evaluate     0.0061  sigma 1.616350e+00
+beta   0.8813  screen  1.5e-01  direct nsamples 1.000e+01  exact     0.0464  table     0.2111  std     0.1972  prod     0.0024  draw     0.0003  evaluate     0.0004  sigma 1.578017e+00
+beta   0.8813  screen  2.0e-01  nsamples 1.000e+01  nvir_per_occ    0.000  direct     0.0000  exact     0.0011  table     0.2330  std     1.0088  prod     0.0080  draw     0.0002  evaluate     0.0064  sigma 1.620572e+00
+beta   0.8813  screen  2.0e-01  direct nsamples 1.000e+01  exact     0.0419  table     0.2155  std     0.0755  prod     0.0022  draw     0.0002  evaluate     0.0003  sigma 1.568841e+00
+beta   2.0571  screen  2.0e-03  nsamples 1.000e+01  nvir_per_occ  401.974  direct     0.0000  exact     2.1943  table     0.2363  std     0.4172  prod     0.0074  draw     0.0002  evaluate     0.0059  sigma 4.781150e-03
+beta   2.0571  screen  2.0e-03  direct nsamples 1.000e+01  exact     0.9083  table     0.2140  std     0.1364  prod     0.0032  draw     0.0002  evaluate     0.0012  sigma 1.832865e-03
+beta   2.0571  screen  3.0e-03  nsamples 1.000e+01  nvir_per_occ  322.331  direct     0.0000  exact     1.2015  table     0.2265  std     0.6398  prod     0.0117  draw     0.0002  evaluate     0.0102  sigma 9.739612e-03
+beta   2.0571  screen  3.0e-03  direct nsamples 1.000e+01  exact     0.7740  table     0.2094  std     0.1121  prod     0.0031  draw     0.0002  evaluate     0.0012  sigma 4.396766e-03
+beta   2.0571  screen  5.0e-03  nsamples 1.000e+01  nvir_per_occ  213.558  direct     0.0000  exact     0.4525  table     0.2303  std     0.3807  prod     0.0027  draw     0.0002  evaluate     0.0013  sigma 2.299547e-02
+beta   2.0571  screen  5.0e-03  direct nsamples 1.000e+01  exact     0.5515  table     0.2083  std     0.1322  prod     0.0023  draw     0.0002  evaluate     0.0004  sigma 1.306145e-02
+beta   2.0571  screen  7.0e-03  nsamples 1.000e+01  nvir_per_occ  152.131  direct     0.0000  exact     0.2254  table     0.2346  std     0.6741  prod     0.0078  draw     0.0002  evaluate     0.0063  sigma 3.704287e-02
+beta   2.0571  screen  7.0e-03  direct nsamples 1.000e+01  exact     0.4396  table     0.2164  std     0.1150  prod     0.0022  draw     0.0002  evaluate     0.0004  sigma 2.447737e-02
+beta   2.0571  screen  1.0e-02  nsamples 1.000e+01  nvir_per_occ   94.480  direct     0.0000  exact     0.0840  table     0.2286  std     0.1570  prod     0.0069  draw     0.0002  evaluate     0.0055  sigma 5.681732e-02
+beta   2.0571  screen  1.0e-02  direct nsamples 1.000e+01  exact     0.2836  table     0.2057  std     0.1281  prod     0.0031  draw     0.0002  evaluate     0.0012  sigma 4.516975e-02
+beta   2.0571  screen  1.4e-02  nsamples 1.000e+01  nvir_per_occ   54.823  direct     0.0000  exact     0.0321  table     0.2294  std     0.1534  prod     0.0018  draw     0.0002  evaluate     0.0004  sigma 7.675167e-02
+beta   2.0571  screen  1.4e-02  direct nsamples 1.000e+01  exact     0.2166  table     0.2052  std     0.1274  prod     0.0022  draw     0.0002  evaluate     0.0003  sigma 6.905948e-02
+beta   2.0571  screen  2.0e-02  nsamples 1.000e+01  nvir_per_occ   28.189  direct     0.0000  exact     0.0117  table     0.2292  std     0.4024  prod     0.0120  draw     0.0002  evaluate     0.0105  sigma 1.041091e-01
+beta   2.0571  screen  2.0e-02  direct nsamples 1.000e+01  exact     0.1369  table     0.2130  std     0.1364  prod     0.0022  draw     0.0002  evaluate     0.0004  sigma 1.011556e-01
+beta   2.0571  screen  3.0e-02  nsamples 1.000e+01  nvir_per_occ    9.999  direct     0.0000  exact     0.0049  table     0.2313  std     0.6584  prod     0.0028  draw     0.0003  evaluate     0.0013  sigma 1.337930e-01
+beta   2.0571  screen  3.0e-02  direct nsamples 1.000e+01  exact     0.0843  table     0.2146  std     0.3251  prod     0.0024  draw     0.0002  evaluate     0.0004  sigma 1.358575e-01
+beta   2.0571  screen  5.0e-02  nsamples 1.000e+01  nvir_per_occ    1.718  direct     0.0000  exact     0.0033  table     0.2279  std     0.4446  prod     0.0067  draw     0.0002  evaluate     0.0053  sigma 1.621320e-01
+beta   2.0571  screen  5.0e-02  direct nsamples 1.000e+01  exact     0.0862  table     0.2219  std     0.1326  prod     0.0031  draw     0.0002  evaluate     0.0012  sigma 1.671256e-01
+beta   2.0571  screen  7.0e-02  nsamples 1.000e+01  nvir_per_occ    0.000  direct     0.0000  exact     0.0010  table     0.2270  std     1.0047  prod     0.0119  draw     0.0002  evaluate     0.0105  sigma 1.698847e-01
+beta   2.0571  screen  7.0e-02  direct nsamples 1.000e+01  exact     0.0408  table     0.2067  std     0.0649  prod     0.0021  draw     0.0002  evaluate     0.0003  sigma 1.767999e-01
+beta   2.0571  screen  1.0e-01  nsamples 1.000e+01  nvir_per_occ    0.000  direct     0.0000  exact     0.0011  table     0.2364  std     0.6401  prod     0.0081  draw     0.0002  evaluate     0.0066  sigma 1.706531e-01
+beta   2.0571  screen  1.0e-01  direct nsamples 1.000e+01  exact     0.0416  table     0.2134  std     0.0647  prod     0.0021  draw     0.0002  evaluate     0.0003  sigma 1.769888e-01
+beta   2.0571  screen  1.5e-01  nsamples 1.000e+01  nvir_per_occ    0.000  direct     0.0000  exact     0.0011  table     0.2374  std     0.6647  prod     0.0077  draw     0.0002  evaluate     0.0063  sigma 1.654341e-01
+beta   2.0571  screen  1.5e-01  direct nsamples 1.000e+01  exact     0.0428  table     0.2118  std     0.0649  prod     0.0022  draw     0.0002  evaluate     0.0003  sigma 1.781731e-01
+beta   2.0571  screen  2.0e-01  nsamples 1.000e+01  nvir_per_occ    0.000  direct     0.0000  exact     0.0011  table     0.2365  std     0.6425  prod     0.0065  draw     0.0002  evaluate     0.0050  sigma 1.688673e-01
+beta   2.0571  screen  2.0e-01  direct nsamples 1.000e+01  exact     0.0426  table     0.2326  std     0.0653  prod     0.0021  draw     0.0002  evaluate     0.0003  sigma 1.775472e-01
+beta   4.6784  screen  2.0e-03  nsamples 1.000e+01  nvir_per_occ  205.341  direct     0.0000  exact     0.4717  table     0.2390  std     0.2006  prod     0.0017  draw     0.0002  evaluate     0.0004  sigma 5.359061e-04
+beta   4.6784  screen  2.0e-03  direct nsamples 1.000e+01  exact     0.5407  table     0.2121  std     0.1138  prod     0.0081  draw     0.0002  evaluate     0.0063  sigma 3.191104e-04
+beta   4.6784  screen  3.0e-03  nsamples 1.000e+01  nvir_per_occ  120.818  direct     0.0000  exact     0.1620  table     0.2350  std     0.1532  prod     0.0027  draw     0.0002  evaluate     0.0013  sigma 9.291169e-04
+beta   4.6784  screen  3.0e-03  direct nsamples 1.000e+01  exact     0.3069  table     0.2153  std     0.1530  prod     0.0031  draw     0.0002  evaluate     0.0012  sigma 6.514633e-04
+beta   4.6784  screen  5.0e-03  nsamples 1.000e+01  nvir_per_occ   43.427  direct     0.0000  exact     0.0234  table     0.2337  std     0.1484  prod     0.0018  draw     0.0002  evaluate     0.0004  sigma 1.487553e-03
+beta   4.6784  screen  5.0e-03  direct nsamples 1.000e+01  exact     0.1702  table     0.2234  std     0.1442  prod     0.0031  draw     0.0002  evaluate     0.0012  sigma 1.293812e-03
+beta   4.6784  screen  7.0e-03  nsamples 1.000e+01  nvir_per_occ   21.875  direct     0.0000  exact     0.0090  table     0.2450  std     0.3417  prod     0.0119  draw     0.0002  evaluate     0.0104  sigma 1.771306e-03
+beta   4.6784  screen  7.0e-03  direct nsamples 1.000e+01  exact     0.1503  table     0.2132  std     0.1222  prod     0.0124  draw     0.0002  evaluate     0.0105  sigma 1.699062e-03
+beta   4.6784  screen  1.0e-02  nsamples 1.000e+01  nvir_per_occ    7.219  direct     0.0000  exact     0.0042  table     0.2477  std     0.0985  prod     0.0016  draw     0.0002  evaluate     0.0003  sigma 2.066073e-03
+beta   4.6784  screen  1.0e-02  direct nsamples 1.000e+01  exact     0.1061  table     0.2228  std     0.1231  prod     0.0031  draw     0.0002  evaluate     0.0012  sigma 2.021360e-03
+beta   4.6784  screen  1.4e-02  nsamples 1.000e+01  nvir_per_occ    1.604  direct     0.0000  exact     0.0033  table     0.2496  std     0.1480  prod     0.0017  draw     0.0002  evaluate     0.0003  sigma 2.262082e-03
+beta   4.6784  screen  1.4e-02  direct nsamples 1.000e+01  exact     0.1086  table     0.2221  std     0.1608  prod     0.0022  draw     0.0002  evaluate     0.0003  sigma 2.244338e-03
+beta   4.6784  screen  2.0e-02  nsamples 1.000e+01  nvir_per_occ    0.000  direct     0.0000  exact     0.0011  table     0.2364  std     0.4045  prod     0.0153  draw     0.0002  evaluate     0.0138  sigma 2.322691e-03
+beta   4.6784  screen  2.0e-02  direct nsamples 1.000e+01  exact     0.0423  table     0.2252  std     0.0737  prod     0.0032  draw     0.0002  evaluate     0.0013  sigma 2.371872e-03
+beta   4.6784  screen  3.0e-02  nsamples 1.000e+01  nvir_per_occ    0.000  direct     0.0000  exact     0.0011  table     0.2358  std     0.1413  prod     0.0017  draw     0.0002  evaluate     0.0004  sigma 2.356744e-03
+beta   4.6784  screen  3.0e-02  direct nsamples 1.000e+01  exact     0.0467  table     0.2179  std     0.0676  prod     0.0021  draw     0.0002  evaluate     0.0003  sigma 2.299964e-03
+beta   4.6784  screen  5.0e-02  nsamples 1.000e+01  nvir_per_occ    0.000  direct     0.0000  exact     0.0012  table     0.2352  std     0.3933  prod     0.0109  draw     0.0002  evaluate     0.0093  sigma 2.272255e-03
+beta   4.6784  screen  5.0e-02  direct nsamples 1.000e+01  exact     0.0452  table     0.2194  std     0.0821  prod     0.0021  draw     0.0002  evaluate     0.0003  sigma 2.359827e-03
+beta   4.6784  screen  7.0e-02  nsamples 1.000e+01  nvir_per_occ    0.000  direct     0.0000  exact     0.0011  table     0.2397  std     0.1392  prod     0.0018  draw     0.0002  evaluate     0.0004  sigma 2.351800e-03
+beta   4.6784  screen  7.0e-02  direct nsamples 1.000e+01  exact     0.0467  table     0.2252  std     0.0669  prod     0.0021  draw     0.0002  evaluate     0.0003  sigma 2.284486e-03
+beta   4.6784  screen  1.0e-01  nsamples 1.000e+01  nvir_per_occ    0.000  direct     0.0000  exact     0.0011  table     0.2325  std     0.6393  prod     0.0076  draw     0.0002  evaluate     0.0062  sigma 2.337428e-03
+beta   4.6784  screen  1.0e-01  direct nsamples 1.000e+01  exact     0.0403  table     0.2184  std     0.0753  prod     0.0083  draw     0.0002  evaluate     0.0063  sigma 2.288772e-03
+beta   4.6784  screen  1.5e-01  nsamples 1.000e+01  nvir_per_occ    0.000  direct     0.0000  exact     0.0011  table     0.2333  std     0.6593  prod     0.0088  draw     0.0002  evaluate     0.0073  sigma 2.377293e-03
+beta   4.6784  screen  1.5e-01  direct nsamples 1.000e+01  exact     0.0431  table     0.2251  std     0.0715  prod     0.0021  draw     0.0002  evaluate     0.0003  sigma 2.326759e-03
+beta   4.6784  screen  2.0e-01  nsamples 1.000e+01  nvir_per_occ    0.000  direct     0.0000  exact     0.0011  table     0.2380  std     0.1415  prod     0.0077  draw     0.0002  evaluate     0.0063  sigma 2.284080e-03
+beta   4.6784  screen  2.0e-01  direct nsamples 1.000e+01  exact     0.0395  table     0.2166  std     0.0665  prod     0.0021  draw     0.0002  evaluate     0.0004  sigma 2.342751e-03
+time_laplace_transform       25.8549
+time_direct                  0.0000
+
+screen_started               2.0e-03
+screen_nvir_per_occ_avg      4.339718e+02
+time_build_screen            0.3163
+time_table                   1.4816
+time_sampler                 0.2040
+time_exact                   18.8559
+time_std                     62.9492
+time_sample                  0.0364
+time_sample_draw             0.0015
+time_sample_evaluate         0.0269
+time_direct_exact            6.1927
+time_direct_table            1.3293
+time_direct_std              2.1227
+time_direct_sample           0.0363
+time_direct_sample_draw      0.0014
+time_direct_sample_evaluate  0.0240
+summary_screen               2.0e-03
+production_nsamples_total    60
+time_MP2_exchange            20.8942
+direct_nsamples_total        60
+time_MP2_direct              7.5584
+time_MP2_total               54.3074
+screen_done                  2.0e-03
+exchange_energy_screen       1.972173808556e+00
+exchange_energy              2.017828314665e+00
+pyscf_exchange_energy        1.976593878683e+00
+exchange_error               4.123443598216e-02
+exchange_std                 4.292967946021e-02
+direct_energy_screen         2.769289483389e+00
+direct_energy                2.775540681097e+00
+pyscf_direct_energy          2.774458965981e+00
+direct_error                 1.081715116404e-03
+direct_std                   3.099521743567e-03
+
+screen_started               3.0e-03
+screen_nvir_per_occ_avg      3.493789e+02
+time_build_screen            0.0017
+time_table                   1.4567
+time_sampler                 0.2154
+time_exact                   10.7441
+time_std                     44.6903
+time_sample                  0.0393
+time_sample_draw             0.0015
+time_sample_evaluate         0.0300
+time_direct_exact            4.9777
+time_direct_table            1.2979
+time_direct_std              1.9160
+time_direct_sample           0.0306
+time_direct_sample_draw      0.0013
+time_direct_sample_evaluate  0.0186
+summary_screen               3.0e-03
+production_nsamples_total    60
+time_MP2_exchange            12.4571
+direct_nsamples_total        60
+time_MP2_direct              6.3061
+time_MP2_total               44.6181
+screen_done                  3.0e-03
+exchange_energy_screen       1.965946606554e+00
+exchange_energy              2.045479164438e+00
+pyscf_exchange_energy        1.976593878683e+00
+exchange_error               6.888528575539e-02
+exchange_std                 5.160282483448e-02
+direct_energy_screen         2.761495837231e+00
+direct_energy                2.758212211904e+00
+pyscf_direct_energy          2.774458965981e+00
+direct_error                 -1.624675407665e-02
+direct_std                   4.956219749942e-03
+
+screen_started               5.0e-03
+screen_nvir_per_occ_avg      2.471237e+02
+time_build_screen            0.0056
+time_table                   1.4380
+time_sampler                 0.1935
+time_exact                   4.5934
+time_std                     41.3623
+time_sample                  0.0247
+time_sample_draw             0.0014
+time_sample_evaluate         0.0157
+time_direct_exact            3.6048
+time_direct_table            1.2794
+time_direct_std              2.3962
+time_direct_sample           0.0334
+time_direct_sample_draw      0.0014
+time_direct_sample_evaluate  0.0215
+summary_screen               5.0e-03
+production_nsamples_total    60
+time_MP2_exchange            6.2551
+direct_nsamples_total        60
+time_MP2_direct              4.9176
+time_MP2_total               37.0276
+screen_done                  5.0e-03
+exchange_energy_screen       1.945768806457e+00
+exchange_energy              2.006883328582e+00
+pyscf_exchange_energy        1.976593878683e+00
+exchange_error               3.028944989902e-02
+exchange_std                 6.330059032944e-02
+direct_energy_screen         2.735672150176e+00
+direct_energy                2.742260087087e+00
+pyscf_direct_energy          2.774458965981e+00
+direct_error                 -3.219887889429e-02
+direct_std                   8.228642218857e-03
+
+screen_started               7.0e-03
+screen_nvir_per_occ_avg      1.895954e+02
+time_build_screen            0.0021
+time_table                   1.4155
+time_sampler                 0.1994
+time_exact                   2.5327
+time_std                     29.4644
+time_sample                  0.0543
+time_sample_draw             0.0015
+time_sample_evaluate         0.0449
+time_direct_exact            2.9967
+time_direct_table            1.3196
+time_direct_std              1.8902
+time_direct_sample           0.0565
+time_direct_sample_draw      0.0014
+time_direct_sample_evaluate  0.0437
+summary_screen               7.0e-03
+production_nsamples_total    60
+time_MP2_exchange            4.2040
+direct_nsamples_total        60
+time_MP2_direct              4.3728
+time_MP2_total               34.4316
+screen_done                  7.0e-03
+exchange_energy_screen       1.918220623751e+00
+exchange_energy              1.927869111324e+00
+pyscf_exchange_energy        1.976593878683e+00
+exchange_error               -4.872476735874e-02
+exchange_std                 1.750268084967e-02
+direct_energy_screen         2.696956434060e+00
+direct_energy                2.771037607866e+00
+pyscf_direct_energy          2.774458965981e+00
+direct_error                 -3.421358115012e-03
+direct_std                   2.889465603916e-02
+
+screen_started               1.0e-02
+screen_nvir_per_occ_avg      1.377032e+02
+time_build_screen            0.0026
+time_table                   1.4159
+time_sampler                 0.2015
+time_exact                   1.3245
+time_std                     24.7835
+time_sample                  0.0287
+time_sample_draw             0.0014
+time_sample_evaluate         0.0198
+time_direct_exact            2.2653
+time_direct_table            1.2855
+time_direct_std              2.3447
+time_direct_sample           0.0354
+time_direct_sample_draw      0.0013
+time_direct_sample_evaluate  0.0237
+summary_screen               1.0e-02
+production_nsamples_total    60
+time_MP2_exchange            2.9732
+direct_nsamples_total        60
+time_MP2_direct              3.5862
+time_MP2_total               32.4142
+screen_done                  1.0e-02
+exchange_energy_screen       1.865903508246e+00
+exchange_energy              1.993124784645e+00
+pyscf_exchange_energy        1.976593878683e+00
+exchange_error               1.653090596178e-02
+exchange_std                 8.026972919730e-02
+direct_energy_screen         2.623563527323e+00
+direct_energy                2.699013393929e+00
+pyscf_direct_energy          2.774458965981e+00
+direct_error                 -7.544557205222e-02
+direct_std                   4.282929724864e-02
+
+screen_started               1.4e-02
+screen_nvir_per_occ_avg      9.389401e+01
+time_build_screen            0.0015
+time_table                   1.4372
+time_sampler                 0.1921
+time_exact                   0.6019
+time_std                     16.6148
+time_sample                  0.0467
+time_sample_draw             0.0014
+time_sample_evaluate         0.0377
+time_direct_exact            1.7308
+time_direct_table            1.2830
+time_direct_std              1.7078
+time_direct_sample           0.0312
+time_direct_sample_draw      0.0013
+time_direct_sample_evaluate  0.0198
+summary_screen               1.4e-02
+production_nsamples_total    60
+time_MP2_exchange            2.2793
+direct_nsamples_total        60
+time_MP2_direct              3.0450
+time_MP2_total               31.1791
+screen_done                  1.4e-02
+exchange_energy_screen       1.775233465374e+00
+exchange_energy              1.977734386096e+00
+pyscf_exchange_energy        1.976593878683e+00
+exchange_error               1.140507412837e-03
+exchange_std                 1.449200679229e-01
+direct_energy_screen         2.489918861278e+00
+direct_energy                2.588801816417e+00
+pyscf_direct_energy          2.774458965981e+00
+direct_error                 -1.856571495640e-01
+direct_std                   9.431700205785e-02
+
+screen_started               2.0e-02
+screen_nvir_per_occ_avg      6.237146e+01
+time_build_screen            0.0015
+time_table                   1.3869
+time_sampler                 0.1944
+time_exact                   0.2764
+time_std                     9.1888
+time_sample                  0.0501
+time_sample_draw             0.0014
+time_sample_evaluate         0.0411
+time_direct_exact            1.2503
+time_direct_table            1.2841
+time_direct_std              1.4551
+time_direct_sample           0.0372
+time_direct_sample_draw      0.0013
+time_direct_sample_evaluate  0.0256
+summary_screen               2.0e-02
+production_nsamples_total    60
+time_MP2_exchange            1.9094
+direct_nsamples_total        60
+time_MP2_direct              2.5716
+time_MP2_total               30.3359
+screen_done                  2.0e-02
+exchange_energy_screen       1.656749499814e+00
+exchange_energy              2.360434400848e+00
+pyscf_exchange_energy        1.976593878683e+00
+exchange_error               3.838405221653e-01
+exchange_std                 3.823258582187e-01
+direct_energy_screen         2.305065963543e+00
+direct_energy                2.546629673860e+00
+pyscf_direct_energy          2.774458965981e+00
+direct_error                 -2.278292921211e-01
+direct_std                   1.081812541619e-01
+
+screen_started               3.0e-02
+screen_nvir_per_occ_avg      3.805722e+01
+time_build_screen            0.0016
+time_table                   1.3803
+time_sampler                 0.1909
+time_exact                   0.1142
+time_std                     6.8928
+time_sample                  0.0197
+time_sample_draw             0.0014
+time_sample_evaluate         0.0107
+time_direct_exact            0.8865
+time_direct_table            1.2910
+time_direct_std              1.1540
+time_direct_sample           0.0152
+time_direct_sample_draw      0.0013
+time_direct_sample_evaluate  0.0039
+summary_screen               3.0e-02
+production_nsamples_total    60
+time_MP2_exchange            1.7067
+direct_nsamples_total        60
+time_MP2_direct              2.1927
+time_MP2_total               29.7543
+screen_done                  3.0e-02
+exchange_energy_screen       1.475072321568e+00
+exchange_energy              2.238726634283e+00
+pyscf_exchange_energy        1.976593878683e+00
+exchange_error               2.621327555999e-01
+exchange_std                 4.484237069644e-01
+direct_energy_screen         2.000247545692e+00
+direct_energy                2.077231368253e+00
+pyscf_direct_energy          2.774458965981e+00
+direct_error                 -6.972275977278e-01
+direct_std                   2.015004982108e-01
+
+screen_started               5.0e-02
+screen_nvir_per_occ_avg      2.056452e+01
+time_build_screen            0.0015
+time_table                   1.3862
+time_sampler                 0.1910
+time_exact                   0.0521
+time_std                     13.3786
+time_sample                  0.0350
+time_sample_draw             0.0014
+time_sample_evaluate         0.0260
+time_direct_exact            0.7023
+time_direct_table            1.2883
+time_direct_std              0.8843
+time_direct_sample           0.0170
+time_direct_sample_draw      0.0013
+time_direct_sample_evaluate  0.0048
+summary_screen               5.0e-02
+production_nsamples_total    60
+time_MP2_exchange            1.6658
+direct_nsamples_total        60
+time_MP2_direct              2.0076
+time_MP2_total               29.5282
+screen_done                  5.0e-02
+exchange_energy_screen       1.205744775833e+00
+exchange_energy              2.526495797091e+00
+pyscf_exchange_energy        1.976593878683e+00
+exchange_error               5.499019184083e-01
+exchange_std                 8.578564634037e-01
+direct_energy_screen         1.600494027293e+00
+direct_energy                2.270849427812e+00
+pyscf_direct_energy          2.774458965981e+00
+direct_error                 -5.036095381693e-01
+direct_std                   4.073124145418e-01
+
+screen_started               7.0e-02
+screen_nvir_per_occ_avg      1.181908e+01
+time_build_screen            0.0015
+time_table                   1.3959
+time_sampler                 0.1911
+time_exact                   0.0309
+time_std                     4.0387
+time_sample                  0.0624
+time_sample_draw             0.0014
+time_sample_evaluate         0.0534
+time_direct_exact            0.5685
+time_direct_table            1.2860
+time_direct_std              1.2964
+time_direct_sample           0.0301
+time_direct_sample_draw      0.0014
+time_direct_sample_evaluate  0.0182
+summary_screen               7.0e-02
+production_nsamples_total    60
+time_MP2_exchange            1.6819
+direct_nsamples_total        60
+time_MP2_direct              1.8846
+time_MP2_total               29.4213
+screen_done                  7.0e-02
+exchange_energy_screen       8.679190011122e-01
+exchange_energy              1.948537949354e+00
+pyscf_exchange_energy        1.976593878683e+00
+exchange_error               -2.805592932877e-02
+exchange_std                 6.495546198668e-01
+direct_energy_screen         1.152135637045e+00
+direct_energy                1.884576365184e+00
+pyscf_direct_energy          2.774458965981e+00
+direct_error                 -8.898826007970e-01
+direct_std                   4.043413622771e-01
+
+screen_started               1.0e-01
+screen_nvir_per_occ_avg      3.894949e+00
+time_build_screen            0.0035
+time_table                   1.3997
+time_sampler                 0.1973
+time_exact                   0.0179
+time_std                     19.4329
+time_sample                  0.0277
+time_sample_draw             0.0014
+time_sample_evaluate         0.0188
+time_direct_exact            0.4101
+time_direct_table            1.2794
+time_direct_std              1.4587
+time_direct_sample           0.0402
+time_direct_sample_draw      0.0014
+time_direct_sample_evaluate  0.0282
+summary_screen               1.0e-01
+production_nsamples_total    60
+time_MP2_exchange            1.6462
+direct_nsamples_total        60
+time_MP2_direct              1.7297
+time_MP2_total               29.2308
+screen_done                  1.0e-01
+exchange_energy_screen       4.415426301919e-01
+exchange_energy              1.564520527069e+00
+pyscf_exchange_energy        1.976593878683e+00
+exchange_error               -4.120733516144e-01
+exchange_std                 8.607630803928e-01
+direct_energy_screen         5.265868241477e-01
+direct_energy                9.778195184713e-01
+pyscf_direct_energy          2.774458965981e+00
+direct_error                 -1.796639447510e+00
+direct_std                   3.177702635306e-01
+
+screen_started               1.5e-01
+screen_nvir_per_occ_avg      4.148869e-01
+time_build_screen            0.0016
+time_table                   1.4048
+time_sampler                 0.1898
+time_exact                   0.0133
+time_std                     9.6930
+time_sample                  0.0411
+time_sample_draw             0.0014
+time_sample_evaluate         0.0319
+time_direct_exact            0.4334
+time_direct_table            1.3025
+time_direct_std              1.2890
+time_direct_sample           0.0263
+time_direct_sample_draw      0.0014
+time_direct_sample_evaluate  0.0146
+summary_screen               1.5e-01
+production_nsamples_total    60
+time_MP2_exchange            1.6506
+direct_nsamples_total        60
+time_MP2_direct              1.7623
+time_MP2_total               29.2678
+screen_done                  1.5e-01
+exchange_energy_screen       9.954393010508e-02
+exchange_energy              1.016424823876e+01
+pyscf_exchange_energy        1.976593878683e+00
+exchange_error               8.187654360081e+00
+exchange_std                 4.611933543941e+00
+direct_energy_screen         9.956140169654e-02
+direct_energy                1.101858285386e+00
+pyscf_direct_energy          2.774458965981e+00
+direct_error                 -1.672600680595e+00
+direct_std                   4.037483308007e-01
+
+screen_started               2.0e-01
+screen_nvir_per_occ_avg      0.000000e+00
+time_build_screen            0.0015
+time_table                   1.4079
+time_sampler                 0.1918
+time_exact                   0.0067
+time_std                     7.5691
+time_sample                  0.0278
+time_sample_draw             0.0014
+time_sample_evaluate         0.0189
+time_direct_exact            0.2523
+time_direct_table            1.3724
+time_direct_std              1.2154
+time_direct_sample           0.0256
+time_direct_sample_draw      0.0013
+time_direct_sample_evaluate  0.0141
+summary_screen               2.0e-01
+production_nsamples_total    60
+time_MP2_exchange            1.6358
+direct_nsamples_total        60
+time_MP2_direct              1.6503
+time_MP2_total               29.1410
+screen_done                  2.0e-01
+exchange_energy_screen       0.000000000000e+00
+exchange_energy              8.125109509997e-01
+pyscf_exchange_energy        1.976593878683e+00
+exchange_error               -1.164082927683e+00
+exchange_std                 1.181275272913e+00
+direct_energy_screen         0.000000000000e+00
+direct_energy                2.036399679102e+00
+pyscf_direct_energy          2.774458965981e+00
+direct_error                 -7.380592868785e-01
+direct_std                   7.237976238399e-01
+
+total_screen                 2.0e-03
+total_nrepeat                1
+total_MP2_energy             -3.533253047530e+00
+pyscf_MP2_energy             -3.572324053279e+00
+total_MP2_error              3.907100574935e-02
+
+total_screen                 3.0e-03
+total_nrepeat                1
+total_MP2_energy             -3.470945259370e+00
+pyscf_MP2_energy             -3.572324053279e+00
+total_MP2_error              1.013787939087e-01
+
+total_screen                 5.0e-03
+total_nrepeat                1
+total_MP2_energy             -3.477636845591e+00
+pyscf_MP2_energy             -3.572324053279e+00
+total_MP2_error              9.468720768761e-02
+
+total_screen                 7.0e-03
+total_nrepeat                1
+total_MP2_energy             -3.614206104408e+00
+pyscf_MP2_energy             -3.572324053279e+00
+total_MP2_error              -4.188205112872e-02
+
+total_screen                 1.0e-02
+total_nrepeat                1
+total_MP2_energy             -3.404902003213e+00
+pyscf_MP2_energy             -3.572324053279e+00
+total_MP2_error              1.674220500662e-01
+
+total_screen                 1.4e-02
+total_nrepeat                1
+total_MP2_energy             -3.199869246738e+00
+pyscf_MP2_energy             -3.572324053279e+00
+total_MP2_error              3.724548065408e-01
+
+total_screen                 2.0e-02
+total_nrepeat                1
+total_MP2_energy             -2.732824946872e+00
+pyscf_MP2_energy             -3.572324053279e+00
+total_MP2_error              8.394991064074e-01
+
+total_screen                 3.0e-02
+total_nrepeat                1
+total_MP2_energy             -1.915736102223e+00
+pyscf_MP2_energy             -3.572324053279e+00
+total_MP2_error              1.656587951056e+00
+
+total_screen                 5.0e-02
+total_nrepeat                1
+total_MP2_energy             -2.015203058532e+00
+pyscf_MP2_energy             -3.572324053279e+00
+total_MP2_error              1.557120994747e+00
+
+total_screen                 7.0e-02
+total_nrepeat                1
+total_MP2_energy             -1.820614781014e+00
+pyscf_MP2_energy             -3.572324053279e+00
+total_MP2_error              1.751709272265e+00
+
+total_screen                 1.0e-01
+total_nrepeat                1
+total_MP2_energy             -3.911185098740e-01
+pyscf_MP2_energy             -3.572324053279e+00
+total_MP2_error              3.181205543405e+00
+
+total_screen                 1.5e-01
+total_nrepeat                1
+total_MP2_energy             7.960531667991e+00
+pyscf_MP2_energy             -3.572324053279e+00
+total_MP2_error              1.153285572127e+01
+
+total_screen                 2.0e-01
+total_nrepeat                1
+total_MP2_energy             -3.260288407205e+00
+pyscf_MP2_energy             -3.572324053279e+00
+total_MP2_error              3.120356460738e-01
+=== done aconf20_10 ===

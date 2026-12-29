@@ -1,0 +1,94 @@
+=== aconf20_12 cc-pvtz ===
+SLURM_JOB_ID 10563673  node hpc-20-14.cm.cluster  mem 49152  cpus 8
+xyz/ACONF20/aconf20_12.xyz cc-pvtz --save
+numpy backend openblas
+setting number of threads to 8
+system                       xyz/ACONF20/aconf20_12.xyz
+basis                        cc-pvtz
+charge                       0
+nao                          1188
+nocc                         81
+save                         True
+outcore                      False
+max_cycle                    None
+max_memory_MB                44236
+directory                    data_MP2/aconf20_12_cc-pvtz_chg0
+DF build time 36.16045093536377
+
+
+******** <class 'pyscf.df.df_jk.DFRHF'> ********
+method = DFRHF
+initial guess = minao
+damping factor = 0
+level_shift factor = 0
+DIIS = <class 'pyscf.scf.diis.CDIIS'>
+diis_start_cycle = 1
+diis_space = 8
+diis_damp = 0
+SCF conv_tol = 1e-09
+SCF conv_tol_grad = None
+SCF max_cycles = 50
+direct_scf = False
+chkfile to save SCF result = data_MP2/aconf20_12_cc-pvtz_chg0/RHF.chk
+max_memory 44236 MB (current use 17191 MB)
+Set gradient conv threshold to 3.16228e-05
+Initial guess from minao.
+init E= -786.237648633259
+    CPU time for initialize scf     77.31 sec, wall time     10.05 sec
+  HOMO = -0.299567896704117  LUMO = 0.0890732560804769  gap/eV = 10.57546
+cycle= 1 E= -781.895200727014  delta_E= 4.34  |g|= 0.742  |ddm|= 4.61
+    CPU time for cycle= 1     55.98 sec, wall time      7.44 sec
+  HOMO = -0.42934122063084  LUMO = 0.132045369004345  gap/eV = 15.27611
+cycle= 2 E= -782.08980644522  delta_E= -0.195  |g|= 0.202  |ddm|= 0.654
+    CPU time for cycle= 2     51.56 sec, wall time      7.31 sec
+  HOMO = -0.408494445979153  LUMO = 0.140232595775461  gap/eV = 14.93162
+cycle= 3 E= -782.104715398623  delta_E= -0.0149  |g|= 0.0587  |ddm|= 0.221
+    CPU time for cycle= 3     57.30 sec, wall time      8.38 sec
+  HOMO = -0.422403327669018  LUMO = 0.138269443064259  gap/eV = 15.25668
+cycle= 4 E= -782.105713044931  delta_E= -0.000998  |g|= 0.00901  |ddm|= 0.0604
+    CPU time for cycle= 4     56.26 sec, wall time      7.33 sec
+  HOMO = -0.42218557360711  LUMO = 0.138614504353665  gap/eV = 15.26015
+cycle= 5 E= -782.105745899526  delta_E= -3.29e-05  |g|= 0.00207  |ddm|= 0.0117
+    CPU time for cycle= 5     54.94 sec, wall time      7.68 sec
+  HOMO = -0.422284249412956  LUMO = 0.138534401761663  gap/eV = 15.26065
+cycle= 6 E= -782.105747760926  delta_E= -1.86e-06  |g|= 0.0006  |ddm|= 0.00342
+    CPU time for cycle= 6     51.64 sec, wall time      7.23 sec
+  HOMO = -0.422359447514871  LUMO = 0.138544326593661  gap/eV = 15.26297
+cycle= 7 E= -782.105747906138  delta_E= -1.45e-07  |g|= 0.000157  |ddm|= 0.000965
+    CPU time for cycle= 7     57.68 sec, wall time      8.02 sec
+  HOMO = -0.4223593325868  LUMO = 0.138543750550955  gap/eV = 15.26295
+cycle= 8 E= -782.105747918162  delta_E= -1.2e-08  |g|= 3.34e-05  |ddm|= 0.00034
+    CPU time for cycle= 8     55.73 sec, wall time      8.28 sec
+  HOMO = -0.422361082604198  LUMO = 0.138542015136351  gap/eV = 15.26295
+cycle= 9 E= -782.105747918599  delta_E= -4.37e-10  |g|= 8.13e-06  |ddm|= 6.25e-05
+    CPU time for cycle= 9     52.99 sec, wall time      7.25 sec
+  HOMO = -0.422361241491313  LUMO = 0.138542180571058  gap/eV = 15.26296
+Extra cycle  E= -782.105747918625  delta_E= -2.55e-11  |g|= 3.64e-06  |ddm|= 1.4e-05
+    CPU time for scf_cycle    618.92 sec, wall time     85.23 sec
+    CPU time for SCF    618.92 sec, wall time     85.23 sec
+converged SCF energy = -782.105747918625
+time_scf                     121.5092
+auxbasis_scf                 None
+naux_scf                     2840
+scf_converged                True
+nmo                          1188
+scf_energy                   -7.821057479186e+02
+scf_chkfile                  data_MP2/aconf20_12_cc-pvtz_chg0/RHF.chk
+xyz/ACONF20/aconf20_12.xyz cc-pvtz --save
+numpy backend openblas
+setting number of threads to 8
+system                       xyz/ACONF20/aconf20_12.xyz
+basis                        cc-pvtz
+charge                       0
+frozen_core                  True
+ncore                        20
+save                         True
+directory                    data_MP2/aconf20_12_cc-pvtz_chg0
+scf_energy                   -7.821057479186e+02
+auxbasis_corr                {'H': 'cc-pvtz-ri', 'C': 'cc-pvtz-ri'}
+time_dfmp2                   47.6702
+E_mp2_pyscf                  -3.515043331101e+00
+E_exchange_pyscf             1.939242776000e+00
+E_direct_pyscf               2.727143053550e+00
+dfmp2_file                   data_MP2/aconf20_12_cc-pvtz_chg0/dfmp2_fc.txt
+=== done aconf20_12 ===

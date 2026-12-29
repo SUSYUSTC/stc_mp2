@@ -49,6 +49,11 @@ parser.add_argument('--legendre', action='store_true', help='use Gauss-Legendre 
 parser.add_argument('--group_aux', action='store_true', help='sample one atom-sized group of auxiliary indices and evaluate the whole group exactly, instead of sampling a single auxiliary index')
 parser.add_argument('-stdp', type=float, default=None, help='use the a-priori trace proxy weight*(Tr exp(beta Focc) Tr exp(-beta Fvir))**p to set per-beta target errors instead of allocating from the measured sigma_beta ratios; p ~ 1.4 is a good default')
 parser.add_argument('-std_tol', type=float, default=2e-2, help='target relative accuracy of the STC std estimate, default to be 0.02')
+parser.add_argument('-direct_error', type=float, default=None, help='sample the direct term as well, J_DD exact plus the SS + 2 SD remainder, to this requested error of -2J (Hartree); default evaluates the direct term exactly. Needs --group_aux')
+parser.add_argument('-direct_screen', type=float, default=None, help='row screen of the sampled direct term; default uses each -screens value as for exchange')
+parser.add_argument('--rov_incore', action='store_true', help='keep Rov in memory instead of on disk; by default only when it is below a tenth of the memory')
+parser.add_argument('-rhalf_dir', type=str, default=None, help='save the per-beta Rhalf here, or load it when present; with every beta present DF and the Laplace transform are skipped. For tests that do not time the pre-STC parts')
+parser.add_argument('--std_only', action='store_true', help='estimate sigma_beta at every screen but draw only min_nsamples in production; for screen scans that model the sampling time from a separately measured draw rate')
 parser.add_argument('-nrepeat', type=int, default=1, help='repeat STC sampling this many times; >1 enables empirical vs predicted std comparison')
 options = parser.parse_args()
 # Frozen core everywhere by default: an all-electron reference silently compared
@@ -134,12 +139,6 @@ def prepare_tensors(mol, rhf, options, with_df):
     Cocc_local = torch.from_numpy(Cocc_local.copy())
     Cvir_local = torch.from_numpy(Cvir_local.copy())
 
-    t0 = time.perf_counter()
-    R = libstc.get_DF_ov_blockwise(
-        with_df,
-        Cocc_local.numpy(),
-        Cvir_local.numpy(),
-    )
     # F C = S C e with C^-1 = C^T S, so F = S C e C^T S. Exact for the canonical
     # orbitals on the chkfile, and O(nao^3) rather than the J/K build get_fock
     # would trigger -- which, with no cderi in memory, means a full DF build.
@@ -148,13 +147,18 @@ def prepare_tensors(mol, rhf, options, with_df):
     F_ao = torch.from_numpy((SC * rhf.mo_energy) @ SC.T)
     Focc = Cocc_local.T @ F_ao @ Cocc_local
     Fvir = Cvir_local.T @ F_ao @ Cvir_local
+    return Cocc_local, Cvir_local, Focc, Fvir, eocc, evir
+
+
+def transform_DF(with_df, Cocc_local, Cvir_local, options):
+    t0 = time.perf_counter()
+    R = libstc.get_DF_ov_blockwise(with_df, Cocc_local.numpy(), Cvir_local.numpy(), incore=options.rov_incore)
     if options.verbose >= 1:
         libstc.print_value('R_shape', str(tuple(R.shape)), flush=True)
         libstc.print_value('Rov size (MB)', f'{np.prod(R.shape) * 8 / 1024**2:.1f}', flush=True)
         libstc.print_value('Rov file', R.filename, flush=True)
         libstc.print_time_value('time_DF_transform', time.perf_counter() - t0, flush=True)
-
-    return R, Focc, Fvir, eocc, evir
+    return R
 
 
 def print_options(options, screens):
@@ -162,6 +166,8 @@ def print_options(options, screens):
     libstc.print_value('basis', options.basis, flush=True)
     libstc.print_value('orbital', options.orb, flush=True)
     libstc.print_value('target_error', libstc.fe(options.target_error), flush=True)
+    libstc.print_value('direct_error', 'None' if options.direct_error is None else libstc.fe(options.direct_error), flush=True)
+    libstc.print_value('direct_screen', str(options.direct_screen), flush=True)
     libstc.print_value('quadrature_M', f'{options.M:d}', flush=True)
     libstc.print_value('quadrature_a', libstc.ff(libstc.a), flush=True)
     libstc.print_value('quadrature', 'gauss-legendre' if options.legendre else 'minimax', flush=True)
@@ -177,6 +183,8 @@ def print_options(options, screens):
     libstc.print_value('group_aux', str(options.group_aux), flush=True)
     libstc.print_value('numba_group_evaluation', str(libstc.numba_group_evaluation), flush=True)
     libstc.print_value('vir_oao', str(options.vir_oao), flush=True)
+    libstc.print_value('rhalf_dir', str(options.rhalf_dir), flush=True)
+    libstc.print_value('std_only', str(options.std_only), flush=True)
     libstc.print_value('warmup_compile', str(not options.nowarmup_compile), flush=True)
     libstc.print_value('compile_dynamic', str(libstc.compile_dynamic), flush=True)
 
@@ -203,6 +211,8 @@ if not os.path.exists(dfmp2_file):
 mol, atom_naux = libstc.build_mol(xyzfile, basis, options.charge)
 aux_sectors = libstc.make_aux_sectors(atom_naux)
 
+if options.direct_error is not None and not options.group_aux:
+    parser.error('-direct_error needs --group_aux: the direct sampler evaluates atom groups')
 if options.group_aux and options.block_size is not None:
     parser.error('-block_size and --group_aux are mutually exclusive: group mode needs no aux alignment')
 
@@ -222,22 +232,35 @@ if dfmp2_file is None:
 else:
     E_mp2_pyscf, E_exchange_pyscf, E_direct_pyscf = load_dfmp2_energies(dfmp2_file)
 
-R, Focc, Fvir, eocc, evir = prepare_tensors(mol, rhf, options, with_df_ri)
+Cocc_local, Cvir_local, Focc, Fvir, eocc, evir = prepare_tensors(mol, rhf, options, with_df_ri)
 
-driver = libstc.STCLaplaceMP2(R, Focc, Fvir, eocc, evir, verbose=options.verbose,
-                              sectors=aux_sectors if options.group_aux else None)
+driver = libstc.STCLaplaceMP2(None, Focc, Fvir, eocc, evir, verbose=options.verbose,
+                              sectors=aux_sectors if options.group_aux else None,
+                              rhalf_dir=options.rhalf_dir)
+driver.get_beta_list(M=options.M, minimax=not options.legendre)
+if driver.rhalf_cached():
+    libstc.print_value('rhalf_cached', 'True (DF and Laplace transform skipped)', flush=True)
+else:
+    driver.R = transform_DF(with_df_ri, Cocc_local, Cvir_local, options)
 
 
 def print_summary(res, E_direct_lap):
-    # Only the exchange term is sampled, so that is what this reports. The total MP2
-    # energy is assembled once at the end, after every screen and repeat is done.
+    # The exchange term is always sampled; the direct term only with -direct_error,
+    # otherwise E_direct_lap is the exact value. The total MP2 energy is assembled once
+    # at the end, after every screen and repeat is done.
     E_exchange_stc = res.energy.item()
     E_exchange_screen = res.energy_screen.item()
-    E_mp2_stc = E_exchange_stc - 2.0 * E_direct_lap
     time_total = driver.time_direct + driver.time_transform + res.time_exchange
+    if options.direct_error is not None:
+        E_direct_lap = res.direct_energy.item()
+        time_total += res.time_direct_stc
+    E_mp2_stc = E_exchange_stc - 2.0 * E_direct_lap
     libstc.print_value('summary_screen', libstc.screen_label(res.screen), flush=True)
     libstc.print_value('production_nsamples_total', f'{res.nsamples_total:d}', flush=True)
     libstc.print_time_value('time_MP2_exchange', res.time_exchange, flush=True)
+    if options.direct_error is not None:
+        libstc.print_value('direct_nsamples_total', f'{res.direct_nsamples_total:d}', flush=True)
+        libstc.print_time_value('time_MP2_direct', res.time_direct_stc, flush=True)
     libstc.print_time_value('time_MP2_total', time_total, flush=True)
     if driver.verbose >= 1:
         libstc.print_value('screen_done', libstc.screen_label(res.screen), flush=True)
@@ -247,6 +270,13 @@ def print_summary(res, E_direct_lap):
         libstc.print_value('pyscf_exchange_energy', libstc.fe(E_exchange_pyscf), flush=True)
         libstc.print_value('exchange_error', libstc.fe(E_exchange_stc - E_exchange_pyscf), flush=True)
     libstc.print_value('exchange_std', libstc.fe(res.std.item()), flush=True)
+    if options.direct_error is not None:
+        libstc.print_value('direct_energy_screen', libstc.fe(res.direct_energy_screen.item()), flush=True)
+        libstc.print_value('direct_energy', libstc.fe(E_direct_lap), flush=True)
+        if E_direct_pyscf is not None:
+            libstc.print_value('pyscf_direct_energy', libstc.fe(E_direct_pyscf), flush=True)
+            libstc.print_value('direct_error', libstc.fe(E_direct_lap - E_direct_pyscf), flush=True)
+        libstc.print_value('direct_std', libstc.fe(res.direct_std.item()), flush=True)
     return E_mp2_stc
 
 
@@ -254,9 +284,10 @@ def print_summary(res, E_direct_lap):
 repeat_energies = {screen: [] for screen in screens}
 
 for irep in range(options.nrepeat):
-    beta_weight = driver.get_beta_list(M=options.M, minimax=not options.legendre)
+    beta_weight = driver.beta_weight
     if not options.nowarmup_compile:
-        driver.warmup_compile(screens[0], block_size=options.block_size)
+        driver.warmup_compile(screens[0], block_size=options.block_size,
+                              direct=options.direct_error is not None, direct_screen=options.direct_screen)
     results = [libstc.ScreenResult(screen) for screen in screens]
     driver.time_transform = 0.0
     driver.time_direct = 0.0
@@ -267,8 +298,11 @@ for irep in range(options.nrepeat):
         t0 = time.perf_counter()
         states = [driver.make_beta_state(beta, coeff) for beta, coeff in beta_weight]
         driver.time_transform = time.perf_counter() - t0
-        E_direct_lap = sum(state.direct_mp2() for state in states)
-        driver.time_direct = sum(state.time_direct for state in states)
+        if options.direct_error is None:
+            E_direct_lap = sum(state.direct_mp2() for state in states)
+            driver.time_direct = sum(state.time_direct for state in states)
+        else:
+            E_direct_lap = torch.zeros((), dtype=driver.Focc.dtype)
         for res in results:
             for state in states:
                 state.build_screen(res.screen)
@@ -278,38 +312,67 @@ for irep in range(options.nrepeat):
             for state, nsamples in zip(states, nsamples_all):
                 state.STC_exchange(nsamples)
                 res.add(state, verbose=driver.verbose)
+            if options.direct_error is not None:
+                # Exchange tables go first so the direct ones never coexist with them.
+                # The error is on -2J, the sampler estimates J.
+                for state in states:
+                    state.sampler = None
+                    state.build_direct_sampler(sectors=driver.sectors, screen=options.direct_screen)
+                nsamples_all = libstc.allocate_samples([state.estimate_direct_std() for state in states],
+                                                       options.direct_error / 2)
+                for state, nsamples in zip(states, nsamples_all):
+                    state.STC_direct(nsamples)
+                    res.add_direct(state, verbose=driver.verbose)
+                    state.direct_sampler = None
     else:
         # With a-priori per-beta error targets each beta only needs its own sigma, so
         # beta is the outer loop and each point is released as soon as it is finished.
         # Peak memory holds one Rhalf and one sampler instead of M of each.
         proxy = driver.beta_std_proxy(options.stdp)
         target_variance = options.target_error**2 * proxy / torch.sum(proxy)
-        E_direct_lap = torch.zeros((), dtype=driver.R.dtype)
+        if options.direct_error is not None:
+            # The same proxy profile for the direct term, as its own a-priori allocation.
+            target_variance_direct = (options.direct_error / 2)**2 * proxy / torch.sum(proxy)
+        E_direct_lap = torch.zeros((), dtype=driver.Focc.dtype)
         state = None
-        for (beta, coeff), t_beta in zip(beta_weight, target_variance):
+        for kbeta, ((beta, coeff), t_beta) in enumerate(zip(beta_weight, target_variance)):
             # Release the previous point before allocating the next one. Assignment
             # alone evaluates make_beta_state first, so the old Rhalf would still be
             # alive while the new one is allocated, doubling the largest tensor.
             state = None
             state = driver.make_beta_state(beta, coeff)
             driver.time_transform += state.time_transform
-            E_direct_lap = E_direct_lap + state.direct_mp2()
-            driver.time_direct += state.time_direct
+            if options.direct_error is None:
+                E_direct_lap = E_direct_lap + state.direct_mp2()
+                driver.time_direct += state.time_direct
             for res in results:
                 state.build_screen(res.screen)
                 state.build_sampler(block_size=options.block_size, sectors=driver.sectors)
                 nsamples = libstc.allocate_from_targets(state.estimate_std(), t_beta)
+                if options.std_only:
+                    nsamples = libstc.min_nsamples
                 state.STC_exchange(nsamples)
                 res.add(state, verbose=driver.verbose)
+                if options.direct_error is not None:
+                    state.sampler = None
+                    state.build_direct_sampler(sectors=driver.sectors, screen=options.direct_screen)
+                    nsamples = libstc.allocate_from_targets(state.estimate_direct_std(),
+                                                            target_variance_direct[kbeta])
+                    if options.std_only:
+                        nsamples = libstc.min_nsamples
+                    state.STC_direct(nsamples)
+                    res.add_direct(state, verbose=driver.verbose)
+                    state.direct_sampler = None
     E_direct_lap = E_direct_lap.item()
 
     if driver.verbose >= 1:
         libstc.print_time_value('time_laplace_transform', driver.time_transform, flush=True)
         libstc.print_time_value('time_direct', driver.time_direct, flush=True)
-    libstc.print_value('direct_energy', libstc.fe(E_direct_lap), flush=True)
-    if E_direct_pyscf is not None:
-        libstc.print_value('pyscf_direct_energy', libstc.fe(E_direct_pyscf), flush=True)
-        libstc.print_value('direct_error', libstc.fe(E_direct_lap - E_direct_pyscf), flush=True)
+    if options.direct_error is None:
+        libstc.print_value('direct_energy', libstc.fe(E_direct_lap), flush=True)
+        if E_direct_pyscf is not None:
+            libstc.print_value('pyscf_direct_energy', libstc.fe(E_direct_pyscf), flush=True)
+            libstc.print_value('direct_error', libstc.fe(E_direct_lap - E_direct_pyscf), flush=True)
 
     for res in results:
         if driver.verbose >= 1:
@@ -324,6 +387,13 @@ for irep in range(options.nrepeat):
             libstc.print_time_value('time_sample', res.time_sample, flush=True)
             libstc.print_time_value('time_sample_draw', res.time_sample_draw, flush=True)
             libstc.print_time_value('time_sample_evaluate', res.time_sample_evaluate, flush=True)
+            if options.direct_error is not None:
+                libstc.print_time_value('time_direct_exact', res.time_direct_exact, flush=True)
+                libstc.print_time_value('time_direct_table', res.time_direct_table, flush=True)
+                libstc.print_time_value('time_direct_std', res.time_direct_std, flush=True)
+                libstc.print_time_value('time_direct_sample', res.time_direct_sample, flush=True)
+                libstc.print_time_value('time_direct_sample_draw', res.time_direct_sample_draw, flush=True)
+                libstc.print_time_value('time_direct_sample_evaluate', res.time_direct_sample_evaluate, flush=True)
         repeat_energies[res.screen].append(print_summary(res, E_direct_lap))
 
 # Total MP2 energy = K - 2J, with K sampled and J exact for this quadrature. Both

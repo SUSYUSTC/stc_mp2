@@ -1,0 +1,119 @@
+=== aconf20_0 aug-cc-pvtz ===
+SLURM_JOB_ID 10563580  node hpc-19-25.cm.cluster  mem 65536  cpus 8
+command python -u laplace_mp2_exchange_stc.py xyz/ACONF20/aconf20_0.xyz aug-cc-pvtz 3e-4 -direct_error 1e-4 -direct_screen 0.005 -M 6 -screens 0.01 -verbose 2 --group_aux -std_tol 0.03 -stdp 1.4 --vir_oao
+xyz/ACONF20/aconf20_0.xyz aug-cc-pvtz 3e-4 -direct_error 1e-4 -direct_screen 0.005 -M 6 -screens 0.01 -verbose 2 --group_aux -std_tol 0.03 -stdp 1.4 --vir_oao
+numpy backend openblas
+setting number of threads to 8
+system                       xyz/ACONF20/aconf20_0.xyz
+basis                        aug-cc-pvtz
+orbital                      PM
+target_error                 3.000000000000e-04
+direct_error                 1.000000000000e-04
+direct_screen                0.005
+quadrature_M                 6
+quadrature_a                 5.000000e-01
+quadrature                   minimax
+pilot_nsamples               10000
+std_tol                      3.000000e-02
+std_nrun                     16
+screens                      0.01
+stdp                         1.400000e+00
+batch_size                   20000000
+warmup_nsamples              1000000
+min_nsamples                 10
+block_size                   None
+group_aux                    True
+numba_group_evaluation       True
+vir_oao                      True
+rhalf_dir                    None
+std_only                     False
+warmup_compile               True
+compile_dynamic              True
+aux_sectors                  106x20 46x42
+scf_chkfile                  data_MP2/aconf20_0_aug-cc-pvtz_chg0/RHF.chk
+dfmp2_file                   data_MP2/aconf20_0_aug-cc-pvtz_chg0/dfmp2_fc.txt
+auxbasis_corr                {'C': 'aug-cc-pvtz-ri', 'H': 'aug-cc-pvtz-ri'}
+nao                          1886
+ncore                        20
+nocc                         61
+nvir                         1805
+naux                         4052
+Rov size (MB)                3403.8
+0 10.847789981810148 inf
+1 7.3004301140155725 inf
+2 4.760781093199213 inf
+3 4.554772744839784 inf
+4 4.5545888790335916 inf
+5 4.551792988880724 0.21012023143429392
+6 4.550025978319095 0.01811194228840858
+7 3.887103564826486 0.060249602475984466
+8 0.9542342925418872 0.3775092506806943
+9 0.4404735656962977 0.6268293412389198
+10 0.38477260740165065 0.8806224662825405
+11 0.38468224790498695 1.1199963589865543
+12 0.38468216616352535 0.43800142764839084
+13 0.38468216616352535 0.05635228786070491
+14 0.38468216616352535 9.40169209860737e-05
+time_localization            3.6160
+quadrature_range             4.794232557515e+01
+quadrature_minimax_error     1.749713434631e-05
+R_shape                      (4052, 61, 1886)
+Rov size (MB)                3556.6
+Rov file                     in memory
+time_DF_transform            44.2480
+time_warmup_compile          34.2148
+beta   0.0199  screen  1.0e-02  nsamples 4.144e+06  nvir_per_occ  170.266  direct     0.0000  exact     0.3331  table     0.3597  std     6.9387  prod     0.2616  draw     0.0418  evaluate     0.1969  sigma 2.441364e-01
+beta   0.0199  screen  1.0e-02  direct nsamples 2.591e+06  exact     0.7625  table     0.2633  std     0.9764  prod     0.1579  draw     0.0266  evaluate     0.1192  sigma 3.217616e-02
+beta   0.1168  screen  1.0e-02  nsamples 5.003e+06  nvir_per_occ  193.593  direct     0.0000  exact     0.4633  table     0.2986  std     4.7799  prod     0.2544  draw     0.0433  evaluate     0.1894  sigma 3.698066e-01
+beta   0.1168  screen  1.0e-02  direct nsamples 2.456e+06  exact     0.8119  table     0.2290  std     0.9004  prod     0.1710  draw     0.0280  evaluate     0.1306  sigma 4.318408e-02
+beta   0.3556  screen  1.0e-02  nsamples 3.729e+06  nvir_per_occ  190.967  direct     0.0000  exact     0.4396  table     0.3032  std     3.2835  prod     0.2597  draw     0.0340  evaluate     0.2104  sigma 3.200451e-01
+beta   0.3556  screen  1.0e-02  direct nsamples 1.841e+06  exact     0.8289  table     0.2601  std     0.1675  prod     0.1363  draw     0.0181  evaluate     0.1070  sigma 3.747559e-02
+beta   0.8995  screen  1.0e-02  nsamples 2.343e+06  nvir_per_occ  156.850  direct     0.0000  exact     0.2709  table     0.2931  std     1.1401  prod     0.1722  draw     0.0226  evaluate     0.1352  sigma 1.931532e-01
+beta   0.8995  screen  1.0e-02  direct nsamples 1.544e+06  exact     0.7994  table     0.2759  std     0.1565  prod     0.1193  draw     0.0159  evaluate     0.0949  sigma 2.613493e-02
+beta   2.1030  screen  1.0e-02  nsamples 6.029e+05  nvir_per_occ   92.291  direct     0.0000  exact     0.0956  table     0.3248  std     0.4509  prod     0.0668  draw     0.0070  evaluate     0.0554  sigma 5.208022e-02
+beta   2.1030  screen  1.0e-02  direct nsamples 1.167e+06  exact     0.6068  table     0.3074  std     0.1869  prod     0.0980  draw     0.0140  evaluate     0.0767  sigma 1.207608e-02
+beta   4.7893  screen  1.0e-02  nsamples 7.318e+03  nvir_per_occ    7.913  direct     0.0000  exact     0.0043  table     0.2832  std     0.4895  prod     0.0085  draw     0.0004  evaluate     0.0064  sigma 1.681574e-03
+beta   4.7893  screen  1.0e-02  direct nsamples 1.176e+05  exact     0.2163  table     0.2737  std     0.1378  prod     0.0226  draw     0.0017  evaluate     0.0183  sigma 1.123635e-03
+time_laplace_transform       27.9501
+time_direct                  0.0000
+
+screen_started               1.0e-02
+screen_nvir_per_occ_avg      1.353135e+02
+time_build_screen            0.4464
+time_table                   1.8626
+time_sampler                 0.2368
+time_exact                   1.6068
+time_std                     17.0826
+time_sample                  1.0231
+time_sample_draw             0.1492
+time_sample_evaluate         0.7937
+time_direct_exact            4.0258
+time_direct_table            1.6093
+time_direct_std              2.5256
+time_direct_sample           0.7050
+time_direct_sample_draw      0.1043
+time_direct_sample_evaluate  0.5467
+summary_screen               1.0e-02
+production_nsamples_total    15828488
+time_MP2_exchange            5.1757
+direct_nsamples_total        9716366
+time_MP2_direct              6.3401
+time_MP2_total               39.4658
+screen_done                  1.0e-02
+exchange_energy_screen       1.865020025794e+00
+exchange_energy              1.974997014905e+00
+pyscf_exchange_energy        1.975106314739e+00
+exchange_error               -1.092998342593e-04
+exchange_std                 2.955447327422e-04
+direct_energy_screen         2.732285649352e+00
+direct_energy                2.768746735752e+00
+pyscf_direct_energy          2.768696593035e+00
+direct_error                 5.014271709669e-05
+direct_std                   5.071711010865e-05
+
+total_screen                 1.0e-02
+total_nrepeat                1
+total_MP2_energy             -3.562496456599e+00
+pyscf_MP2_energy             -3.562286871331e+00
+total_MP2_error              -2.095852684527e-04
+=== done aconf20_0 ===

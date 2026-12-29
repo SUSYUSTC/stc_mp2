@@ -1,0 +1,93 @@
+=== BN_1x1 cc-pvtz ===
+SLURM_JOB_ID 66832428  node hpc-54-02.cm.cluster  mem 24576  cpus 8
+lattice/BN_1x1.xyz cc-pvtz --save
+numpy backend openblas
+setting number of threads to 8
+system                       lattice/BN_1x1.xyz
+basis                        cc-pvtz
+charge                       0
+nao                          264
+nocc                         21
+save                         True
+outcore                      False
+max_cycle                    None
+max_memory_MB                22118
+directory                    data_MP2/BN_1x1_cc-pvtz_chg0
+DF build time 0.4797933101654053
+
+
+******** <class 'pyscf.df.df_jk.DFRHF'> ********
+method = DFRHF
+initial guess = minao
+damping factor = 0
+level_shift factor = 0
+DIIS = <class 'pyscf.scf.diis.CDIIS'>
+diis_start_cycle = 1
+diis_space = 8
+diis_damp = 0
+SCF conv_tol = 1e-09
+SCF conv_tol_grad = None
+SCF max_cycles = 50
+direct_scf = False
+chkfile to save SCF result = data_MP2/BN_1x1_cc-pvtz_chg0/RHF.chk
+max_memory 22118 MB (current use 1284 MB)
+Set gradient conv threshold to 3.16228e-05
+Initial guess from minao.
+init E= -242.302003302775
+    CPU time for initialize scf      5.16 sec, wall time      0.71 sec
+  HOMO = -0.324466426878881  LUMO = 0.0654313785716974  gap/eV = 10.60966
+cycle= 1 E= -241.163675369629  delta_E= 1.14  |g|= 0.453  |ddm|= 2.17
+    CPU time for cycle= 1      5.21 sec, wall time      0.65 sec
+  HOMO = -0.397424673330661  LUMO = 0.141409993222412  gap/eV = 14.66244
+cycle= 2 E= -241.231227691366  delta_E= -0.0676  |g|= 0.139  |ddm|= 0.374
+    CPU time for cycle= 2      6.42 sec, wall time      0.81 sec
+  HOMO = -0.421813704390087  LUMO = 0.138638851181747  gap/eV = 15.25069
+cycle= 3 E= -241.236848319519  delta_E= -0.00562  |g|= 0.0659  |ddm|= 0.127
+    CPU time for cycle= 3      6.04 sec, wall time      0.76 sec
+  HOMO = -0.407035480781538  LUMO = 0.144643386592308  gap/eV = 15.01195
+cycle= 4 E= -241.237893723246  delta_E= -0.00105  |g|= 0.00603  |ddm|= 0.0441
+    CPU time for cycle= 4      5.22 sec, wall time      0.66 sec
+  HOMO = -0.408043885022117  LUMO = 0.144198776798423  gap/eV = 15.02729
+cycle= 5 E= -241.237910885844  delta_E= -1.72e-05  |g|= 0.00103  |ddm|= 0.00849
+    CPU time for cycle= 5      6.18 sec, wall time      0.78 sec
+  HOMO = -0.408052440206976  LUMO = 0.144246177389766  gap/eV = 15.02881
+cycle= 6 E= -241.237911587954  delta_E= -7.02e-07  |g|= 0.000268  |ddm|= 0.00171
+    CPU time for cycle= 6      5.96 sec, wall time      0.75 sec
+  HOMO = -0.408028510543049  LUMO = 0.144283813360936  gap/eV = 15.02918
+cycle= 7 E= -241.23791164131  delta_E= -5.34e-08  |g|= 0.000106  |ddm|= 0.000398
+    CPU time for cycle= 7      5.73 sec, wall time      0.72 sec
+  HOMO = -0.408044285902913  LUMO = 0.144277550470651  gap/eV = 15.02944
+cycle= 8 E= -241.237911648647  delta_E= -7.34e-09  |g|= 3.11e-05  |ddm|= 0.000128
+    CPU time for cycle= 8      4.90 sec, wall time      0.62 sec
+  HOMO = -0.408045674799549  LUMO = 0.14428004600103  gap/eV = 15.02955
+cycle= 9 E= -241.237911649466  delta_E= -8.2e-10  |g|= 4.47e-06  |ddm|= 5.03e-05
+    CPU time for cycle= 9      5.92 sec, wall time      0.74 sec
+  HOMO = -0.408046115189187  LUMO = 0.144279852504589  gap/eV = 15.02956
+Extra cycle  E= -241.237911649478  delta_E= -1.17e-11  |g|= 1.81e-06  |ddm|= 4.26e-06
+    CPU time for scf_cycle     61.61 sec, wall time      7.81 sec
+    CPU time for SCF     61.61 sec, wall time      7.81 sec
+converged SCF energy = -241.237911649478
+time_scf                     8.3001
+auxbasis_scf                 None
+naux_scf                     654
+scf_converged                True
+scf_energy                   -2.412379116495e+02
+scf_chkfile                  data_MP2/BN_1x1_cc-pvtz_chg0/RHF.chk
+lattice/BN_1x1.xyz cc-pvtz --save
+numpy backend openblas
+setting number of threads to 8
+system                       lattice/BN_1x1.xyz
+basis                        cc-pvtz
+charge                       0
+frozen_core                  True
+ncore                        6
+save                         True
+directory                    data_MP2/BN_1x1_cc-pvtz_chg0
+scf_energy                   -2.412379116495e+02
+auxbasis_corr                {'N': 'cc-pvtz-ri', 'H': 'cc-pvtz-ri', 'B': 'cc-pvtz-ri'}
+time_dfmp2                   0.3641
+E_mp2_pyscf                  -9.086112305707e-01
+E_exchange_pyscf             4.736510484963e-01
+E_direct_pyscf               6.911311395335e-01
+dfmp2_file                   data_MP2/BN_1x1_cc-pvtz_chg0/dfmp2_fc.txt
+=== done BN_1x1 ===

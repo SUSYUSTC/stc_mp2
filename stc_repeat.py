@@ -1,6 +1,8 @@
 #!/usr/bin/env python
 # Many independent STC exchange estimates for one system at one screening
-# threshold, for the sampling-distribution statistics.
+# threshold, for the sampling-distribution statistics. With -direct_error the
+# direct term is sampled as well, as in the driver (J_DD exact plus the sampled
+# remainder at -direct_screen), and repeated the same way.
 #
 # Everything deterministic is built once: localization, Rov, the Laplace
 # transform, the direct term, the screen and the sampler. Only the sampling is
@@ -43,6 +45,8 @@ parser.add_argument('xyzfile', type=str)
 parser.add_argument('basis', type=str)
 parser.add_argument('target_error', type=float)
 parser.add_argument('-screen', type=float, required=True)
+parser.add_argument('-direct_error', type=float, default=None, help='sample the direct term too, to this requested error of -2J; default evaluates it exactly')
+parser.add_argument('-direct_screen', type=float, default=None, help='row screen of the sampled direct term; default uses -screen')
 parser.add_argument('-nrepeat', type=int, default=50)
 parser.add_argument('-seed', type=int, default=0, help='torch seed; use the job index so jobs are independent')
 parser.add_argument('-out', type=str, default=None, help='write one line per repeat here')
@@ -138,6 +142,8 @@ driver = libstc.STCLaplaceMP2(R, Focc, Fvir, eocc, evir, verbose=options.verbose
 beta_weight = driver.get_beta_list(M=options.M, minimax=not options.legendre)
 proxy = driver.beta_std_proxy(options.stdp)
 target_variance = options.target_error**2 * proxy / torch.sum(proxy)
+if options.direct_error is not None:
+    target_variance_direct = (options.direct_error / 2)**2 * proxy / torch.sum(proxy)
 
 if options.verbose >= 1:
     libstc.print_value('system', options.xyzfile, flush=True)
@@ -150,6 +156,7 @@ if options.verbose >= 1:
 results = [libstc.ScreenResult(options.screen) for _ in range(options.nrepeat)]
 E_direct_lap = torch.zeros((), dtype=driver.R.dtype)
 nsamples_beta = []
+nsamples_direct_beta = []
 
 t_sample = 0.0
 t0_all = time.perf_counter()
@@ -157,7 +164,8 @@ state = None
 for ibeta, ((beta, coeff), t_beta) in enumerate(zip(beta_weight, target_variance)):
     state = None
     state = driver.make_beta_state(beta, coeff)
-    E_direct_lap = E_direct_lap + state.direct_mp2()
+    if options.direct_error is None:
+        E_direct_lap = E_direct_lap + state.direct_mp2()
     state.build_screen(options.screen)
     state.build_sampler(sectors=driver.sectors)
     # estimate_std is itself stochastic, so a per-job seed here would give each job
@@ -173,10 +181,26 @@ for ibeta, ((beta, coeff), t_beta) in enumerate(zip(beta_weight, target_variance
         state.STC_exchange(nsamples)
         results[irep].add(state)
     t_sample += time.perf_counter() - t0
+    if options.direct_error is not None:
+        # Same order as the driver: the exchange tables go before the direct ones are built.
+        state.sampler = None
+        state.build_direct_sampler(sectors=driver.sectors, screen=options.direct_screen)
+        torch.manual_seed(9500 + ibeta)
+        nsamples_direct = libstc.allocate_from_targets(state.estimate_direct_std(), target_variance_direct[ibeta])
+        nsamples_direct_beta.append(int(nsamples_direct))
+        torch.manual_seed(options.seed * 100003 + 50021 + ibeta)
+        t0 = time.perf_counter()
+        for irep in range(options.nrepeat):
+            state.STC_direct(nsamples_direct)
+            results[irep].add_direct(state)
+        t_sample += time.perf_counter() - t0
+        state.direct_sampler = None
 state = None
 
 E_direct_lap = E_direct_lap.item()
 libstc.print_value('nsamples_per_beta', ' '.join(str(n) for n in nsamples_beta), flush=True)
+if options.direct_error is not None:
+    libstc.print_value('direct_nsamples_per_beta', ' '.join(str(n) for n in nsamples_direct_beta), flush=True)
 libstc.print_time_value('time_sampling_total', t_sample, flush=True)
 libstc.print_time_value('time_total', time.perf_counter() - t0_all, flush=True)
 
@@ -184,7 +208,11 @@ libstc.print_time_value('time_total', time.perf_counter() - t0_all, flush=True)
 energies = []
 for res in results:
     E_exchange = res.energy.item()
-    energies.append((E_exchange, E_exchange - 2.0 * E_direct_lap, res.std.item()))
+    if options.direct_error is None:
+        E_direct, std_direct = E_direct_lap, 0.0
+    else:
+        E_direct, std_direct = res.direct_energy.item(), res.direct_std.item()
+    energies.append((E_exchange, E_exchange - 2.0 * E_direct, res.std.item(), E_direct, std_direct))
 
 E_arr = np.array([e[1] for e in energies])
 libstc.print_value('mean_MP2_energy', libstc.fe(float(np.mean(E_arr))), flush=True)
@@ -199,7 +227,7 @@ if options.out is not None:
         f.write(f'# {options.xyzfile} {options.basis} screen {options.screen} '
                 f'seed {options.seed} nrepeat {options.nrepeat}\n')
         f.write(f'# pyscf_MP2_energy {libstc.fe(E_mp2_pyscf)}\n')
-        f.write(f'# E_exchange E_mp2 predicted_std\n')
-        for E_exchange, E_mp2, std in energies:
-            f.write(f'{libstc.fe(E_exchange)} {libstc.fe(E_mp2)} {libstc.fe(std)}\n')
+        f.write(f'# E_exchange E_mp2 predicted_std E_direct predicted_std_direct\n')
+        for E_exchange, E_mp2, std, E_direct, std_direct in energies:
+            f.write(f'{libstc.fe(E_exchange)} {libstc.fe(E_mp2)} {libstc.fe(std)} {libstc.fe(E_direct)} {libstc.fe(std_direct)}\n')
     libstc.print_value('out', options.out, flush=True)

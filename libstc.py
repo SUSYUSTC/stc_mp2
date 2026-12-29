@@ -9,6 +9,7 @@ os.environ.setdefault('NUMBA_THREADING_LAYER', 'omp')
 
 import numba
 import numpy as np
+import threadpoolctl
 import torch
 import pyscf
 import pyscf.gto
@@ -34,6 +35,14 @@ aux_block_bytes = 512 * 1024**2
 # Auxiliary block target when transforming the DF tensor to Rov. Independent of
 # PYSCF_MAX_MEMORY, which is sized for the SCF and is far too large here.
 df_block_bytes = 512 * 1024**2
+# Raw 3c-integral block for the AO -> ov transform. nr_e2 threads over the auxiliary
+# rows of a block, so a block must hold many rows: at 0.5 GB BN_6x6 had 9 rows for 8
+# threads and nr_e2 ran at 237 GFLOP/s; at 16 GB it runs at 449 (BN_6x6 DF transform
+# 712 -> 427 s together with dropping the transpose copy).
+int3c_block_bytes = 16 * 1024**3
+# Rov stays in memory instead of going to disk when it is below this fraction of
+# PYSCF_MAX_MEMORY (small systems; production sizes the job for Rhalf, not Rov).
+rov_incore_fraction = 0.1
 a = 0.5
 std_tol = 2e-2
 std_nrun = 16
@@ -220,10 +229,12 @@ class RovStore:
     # as the handle is collected, so the two have to be kept together. Reads return
     # numpy; only the slices the Laplace transform asks for are ever materialized.
     def __init__(self, handle, dataset):
+        # handle is None when Rov is small enough to stay in memory; dataset is then
+        # the numpy array itself.
         self.handle = handle
         self.dataset = dataset
         self.shape = dataset.shape
-        self.filename = handle.filename
+        self.filename = 'in memory' if handle is None else handle.filename
         # torch dtype, so callers can size accumulators off the store directly
         self.dtype = torch.from_numpy(np.empty(0, dtype=dataset.dtype)).dtype
         # Closing deletes the file. Registered here rather than left to __del__ so
@@ -241,7 +252,7 @@ class RovStore:
         return self.dataset[key]
 
 
-def get_DF_ov_blockwise(with_df, Cocc_local, Cvir_local):
+def get_DF_ov_blockwise(with_df, Cocc_local, Cvir_local, incore=False):
     # Build the local occupied-virtual DF tensor R_{xia} without ever forming the AO
     # three-index tensor: raw 3-centre integrals are contracted to MO one auxiliary
     # block at a time, and the fitting metric is applied afterwards to the assembled
@@ -290,25 +301,31 @@ def get_DF_ov_blockwise(with_df, Cocc_local, Cvir_local):
     # Block the auxiliary index, keeping all of mu,nu: the transform needs every AO
     # pair to produce any (i,a). nr_e2 contracts straight out of the packed s2 form,
     # so no nao**2 intermediate is ever unpacked -- at nao 5276 that alone would be
-    # 223 MB per auxiliary function. The two buffers are the raw block and its
-    # transpose.
-    blksize = max(1, df_block_bytes // (nao_pair * 8 * 2))
+    # 223 MB per auxiliary function. Unpacking a block and doing two large GEMMs
+    # instead was measured slower (BN_4x4: 190 vs 320 GFLOP/s).
+    # Capped by what is left beside the resident Rov (half of it, for the nr_e2
+    # output slice and the allocator), never below the old 0.5 GB: small systems
+    # would otherwise ask for their whole 3c tensor in one block.
+    free_bytes = mol.max_memory * 1e6 - naux * nocc * nvir * 8
+    block_bytes = int(max(df_block_bytes, min(int3c_block_bytes, free_bytes / 2)))
+    blksize = max(1, block_bytes // (nao_pair * 8))
     ranges = balance_partition(auxmol.ao_loc, blksize)
     auxlen = max(dk for _, _, dk in ranges)
     buf0 = np.empty(auxlen * nao_pair)
-    buf0T = np.empty(auxlen * nao_pair)
 
     x1 = 0
     for kshl0, kshl1, dk in ranges:
         x0, x1 = x1, x1 + dk
         shls_slice = (0, nbas, 0, nbas, nbas + kshl0, nbas + kshl1)
+        # getints3c fills the block in Fortran order, so pqL.T is already the
+        # C-contiguous (L, pq) array nr_e2 wants; an explicit transpose copy was 11%
+        # of the transform.
         pqL = pyscf.gto.moleintor.getints3c(int3c, atm_f, bas_f, env_f, shls_slice,
                                             1, 's2ij', ao_loc_f, cintopt, out=buf0)
-        Lpq = pyscf.lib.transpose(pqL, out=buf0T)
-        Rov[x0:x1] = _ao2mo.nr_e2(Lpq, mo, ijslice, aosym='s2')
-        pqL = Lpq = None
+        Rov[x0:x1] = _ao2mo.nr_e2(pqL.T, mo, ijslice, aosym='s2')
+        pqL = None
     assert x1 == naux, f'auxiliary blocks summed to {x1}, expected {naux}'
-    buf0 = buf0T = None
+    buf0 = None
 
     # Apply the metric now, in the MO basis. Blocked over (i,a) purely to bound the
     # temporary: the columns are independent, so this is exact, not an approximation.
@@ -317,6 +334,10 @@ def get_DF_ov_blockwise(with_df, Cocc_local, Cvir_local):
         p1 = min(p0 + fitblk, nocc * nvir)
         Rov[:, p0:p1] = metric @ Rov[:, p0:p1]
 
+    # Small systems keep Rov in memory: the disk round trip is then a visible part of
+    # their seconds-scale runtime, and Rov plus Rhalf fit easily.
+    if incore or naux * nocc * nvir * 8 < rov_incore_fraction * mol.max_memory * 1e6:
+        return RovStore(None, Rov.reshape(naux, nocc, nvir))
     handle = pyscf.lib.H5TmpFile()
     dataset = handle.create_dataset('Rov', (naux, nocc, nvir), dtype='f8')
     for x0 in range(0, naux, max(1, auxlen)):
@@ -394,6 +415,13 @@ def build_ov_screen(Rhalf, threshold):
     return Rov > threshold
 
 
+@compile_func
+def build_Aov(Rhalf):
+    # Aov[i,a] = |R_{ia,:}|, one fused pass. BetaState computes it once and shares it
+    # between both screens and both samplers, each of which used to redo the pass.
+    return torch.sqrt(torch.sum(Rhalf * Rhalf, dim=-1))
+
+
 def screen_info(ov_screen, nocc, nvir):
     if ov_screen is None:
         return nocc * nvir, nvir, nvir, float(nvir)
@@ -406,9 +434,59 @@ def screen_info(ov_screen, nocc, nvir):
     return screen_nov, screen_min, screen_max, screen_mean
 
 
+@numba.njit(parallel=True, cache=True)
+def exchange_screen_pairs(R, pair_i, pair_j, ptr, idx):
+    # One occupied pair per prange iteration, each with a single-threaded GEMM on its
+    # domain D_ij = idx[ptr[p]:ptr[p+1]]; the pairs are many and small, so they are
+    # parallelized instead of the GEMM. Only j >= i is listed: the summand is
+    # symmetric under i <-> j, so off-diagonal pairs count twice.
+    npair = len(pair_i)
+    naux = R.shape[2]
+    out = np.zeros(npair)
+    for p in numba.prange(npair):
+        i = pair_i[p]
+        j = pair_j[p]
+        d = idx[ptr[p]:ptr[p + 1]]
+        n = len(d)
+        Ri = np.empty((n, naux))
+        Rj = np.empty((n, naux))
+        for a in range(n):
+            Ri[a] = R[i, d[a]]
+            Rj[a] = R[j, d[a]]
+        G = np.dot(Ri, Rj.T)
+        e = 0.0
+        for a in range(n):
+            for b in range(n):
+                e += G[a, b] * G[b, a]
+        out[p] = e if i == j else 2.0 * e
+    return out.sum()
+
+
 def exchange_screen_from_R(Rhalf, ov_screen):
-    # Exact exchange contribution inside the screened local domains. For each
-    # occupied pair ij, only virtuals kept by both occupied rows are included.
+    # Exact exchange contribution inside the screened local domains,
+    # sum_ij sum_{a,b in D_ij} G_ab G_ba with G_ab = sum_x R_iax R_jbx and
+    # D_ij = D_i & D_j. The BLAS called inside each prange iteration is held to one
+    # thread, or every pair would also spawn a full BLAS team.
+    ov = ov_screen.numpy()
+    nocc = ov.shape[0]
+    pair_i, pair_j, idx = [], [], []
+    for i in range(nocc):
+        both = ov[i][None, :] & ov[i:]
+        for dj in np.nonzero(both.any(axis=1))[0]:
+            pair_i.append(i)
+            pair_j.append(i + dj)
+            idx.append(np.nonzero(both[dj])[0])
+    if not pair_i:
+        return torch.zeros((), dtype=Rhalf.dtype)
+    ptr = np.zeros(len(idx) + 1, dtype=np.int64)
+    np.cumsum([len(d) for d in idx], out=ptr[1:])
+    with threadpoolctl.threadpool_limits(1):
+        E = exchange_screen_pairs(Rhalf.numpy(), np.array(pair_i), np.array(pair_j), ptr, np.concatenate(idx))
+    return torch.tensor(E, dtype=Rhalf.dtype)
+
+
+def exchange_screen_from_R_loop(Rhalf, ov_screen):
+    # The pair-by-pair reference of exchange_screen_from_R.
     nocc = Rhalf.shape[0]
     E = torch.tensor(0.0, dtype=Rhalf.dtype)
     for i in range(nocc):
@@ -735,7 +813,7 @@ class BetaSampler:
     #
     # Fields: guide (branch-independent tensors, see Guide), samplers_ab (one
     # (a, b) sampler pair per branch) and marginal, shaped (branch, i, j).
-    def __init__(self, Rhalf, block_size=None, ov_screen=None, sectors=None, timings=None):
+    def __init__(self, Rhalf, block_size=None, ov_screen=None, sectors=None, timings=None, Aov=None):
         # Every table and sampler is built here, straight from Rhalf, in dependency
         # order, so nothing is attached after construction. Pass a dict as timings to
         # collect the breakdown; it is deliberately not stored on the object, since a
@@ -749,7 +827,7 @@ class BetaSampler:
             Rhalf = maybe_pad_last_dim(Rhalf, block_size)
 
         t_tables = time.perf_counter()
-        Aov, Bx, RBov, RBovg = self.build_guide_tables(Rhalf, sectors=sectors, timings=timings)
+        Aov, Bx, RBov, RBovg = self.build_guide_tables(Rhalf, sectors=sectors, timings=timings, Aov=Aov)
         t0 = time.perf_counter()
         self.samplers_ab = []
         marginals = []
@@ -774,13 +852,14 @@ class BetaSampler:
         self.time_evaluate = 0.0
 
     @staticmethod
-    def build_guide_tables(Rhalf, sectors=None, timings=None):
+    def build_guide_tables(Rhalf, sectors=None, timings=None, Aov=None):
         # Row/column magnitudes of the loop-broken guide: Aov feeds the b conditional,
         # Bx the auxiliary conditional, RBov the a conditional. With sectors the per-atom
         # sums RBovg are formed first and RBov recovered from them, which replaces the
         # separate nov x naux pass rather than adding one.
         t0 = time.perf_counter()
-        Aov = torch.linalg.vector_norm(Rhalf, dim=2)
+        if Aov is None:
+            Aov = torch.linalg.vector_norm(Rhalf, dim=2)
         Bx = build_Bx(Rhalf)
         if sectors is None:
             RBovg = None
@@ -797,9 +876,12 @@ class BetaSampler:
         # One (a_table, b_table) pair of dense (i,j,v) conditional weights per branch.
         #
         # The screened exact block is "a and b both inside the local domain". The
-        # stochastic remainder is the complement, split into two disjoint branches:
-        #   0: a outside the domain, b unrestricted
-        #   1: a inside the domain,  b outside
+        # summand is symmetric under a <-> b, so the complement (a outside, b
+        # unrestricted; a inside, b outside) equals SS + 2 SD and is sampled as one
+        # branch: b outside the domain, a unrestricted with weight 2 inside. The
+        # weight enters the a table and the true summand alike, so it cancels in the
+        # value and the evaluator is unchanged. On BN_4x4 this needs ~8% fewer
+        # samples than the two-branch split, and matches the direct-term sampler.
         # Unscreened is a single unmasked branch, which is why nothing downstream
         # special-cases it.
         #
@@ -812,8 +894,9 @@ class BetaSampler:
         if ov_screen is None:
             return [(RBov_outer, Aov_outer)]
         screen = ov_screen[:, None, :] & ov_screen[None, :, :]
-        return [(RBov_outer * ~screen, Aov_outer),                 # a outside, b unrestricted
-                (RBov_outer * screen, Aov_outer * ~screen)]        # a inside,  b outside
+        #return [(RBov_outer * ~screen, Aov_outer),                 # a outside, b unrestricted
+        #        (RBov_outer * screen, Aov_outer * ~screen)]        # a inside,  b outside
+        return [(RBov_outer * (1.0 + screen.to(RBov.dtype)), Aov_outer * ~screen)]
 
     @property
     def Z(self):
@@ -902,8 +985,160 @@ class BetaSampler:
         return mean, std
 
 
+@compile_func
+def build_group_norm_sector(Rslab):
+    # Fused like build_RBovg: the eager R**2 materialized a temporary as large as
+    # Rhalf (167 GB per beta on BN_8x8).
+    return torch.sqrt(torch.sum(Rslab * Rslab, dim=-1))
+
+
+def build_group_norm(Rhalf, sectors):
+    # L[i,a,m] = (sum_{x in atom m} R_{iax}^2)^{1/2}, the per-group row norm.
+    parts = [build_group_norm_sector(sector_view(Rhalf, sec)) for sec in sectors]
+    L = parts[0] if len(parts) == 1 else torch.cat(parts, dim=2)
+    return L.contiguous()
+
+
+class DirectGuide:
+    # Evaluator inputs of the direct sampler, the counterpart of Guide.
+    def __init__(self, Rhalf, L, Aov, y, Z, sectors):
+        self.Rhalf = Rhalf
+        self.L = L
+        self.Aov = Aov
+        self.y = y
+        self.Z = Z
+        self.sectors = sectors
+
+    def flatten(self):
+        return (self.Rhalf, self.L, self.Aov, self.y, self.Z, self.sectors), None
+
+    @classmethod
+    def unflatten(cls, children, aux_data):
+        return cls(*children)
+
+
+torch.utils._pytree.register_pytree_node(DirectGuide, DirectGuide.flatten, DirectGuide.unflatten)
+
+
+@compile_func
+def sample_direct_indices(sampler_m, sampler_jb, sampler_n, u_i, u_a, random_state):
+    # m|ia, then jb|m, then n|jb: three alias draws, O(1) each.
+    (u_m, ), random_state = sampler_m.sample_indices((u_i, u_a), random_state)
+    (u_j, u_b), random_state = sampler_jb.sample_indices((u_m, ), random_state)
+    (u_n, ), random_state = sampler_n.sample_indices((u_j, u_b), random_state)
+    return u_j, u_b, u_m, u_n
+
+
+@compile_func
+def combine_direct(guide, S1, S2, u_iajbmn):
+    # p = Aov[ia] L[ia,m] L[jb,m] w[jb] L[jb,n] y[n] / Z and the summand is
+    # w[jb] S1 S2, so the D weight w cancels.
+    u_i, u_a, u_j, u_b, u_m, u_n = u_iajbmn
+    L = guide.L
+    denom = guide.Aov[u_i, u_a] * L[u_i, u_a, u_m] * L[u_j, u_b, u_m] * L[u_j, u_b, u_n] * guide.y[u_n]
+    values = guide.Z * S1 * S2 / denom
+    return torch.sum(values), values
+
+
+class DirectSampler:
+    # Stochastic remainder of the LT-MP2 direct term at one Laplace point,
+    #   J - J_DD = sum_{ia in S} sum_{jb} w_jb S_{ia,jb}^2,   w_jb = 2 if jb in D else 1,
+    # with S_{ia,jb} = sum_x R_{iax} R_{jbx} and D the rows kept by ov_screen. This is
+    # the same SS + 2 SD form as the exchange branch. With aux grouped by atom the
+    # summand is sum_{mn} s_m s_n, s_m = sum_{x in m} R_{iax} R_{jbx}, sampled along the
+    # path ia -> m -> jb -> n with L[ia,n] loop-broken to Aov[ia] y[n]:
+    #   p(ia,m,jb,n) ~ Aov[ia] L[ia,m] L[jb,m] w[jb] L[jb,n] y[n]
+    # Every conditional carries the sum over its subtree:
+    #   cL[jb] = sum_n L[jb,n] y[n],  d[m] = sum_jb L[jb,m] w[jb] cL[jb],
+    #   marginal[ia] = Aov[ia] sum_m L[ia,m] d[m]   (ia in S)
+    # The path is a tree, so every draw is an alias lookup, O(1). Both group sums are
+    # group_dot, so a sample costs the same as an exchange sample.
+    def __init__(self, Rhalf, ov_screen=None, sectors=None, timings=None, Aov=None):
+        if timings is None:
+            timings = {}
+        t_tables = time.perf_counter()
+        dtype = Rhalf.dtype
+        L = build_group_norm(Rhalf, sectors)
+        if Aov is None:
+            Aov = torch.sqrt(torch.sum(L**2, dim=2))
+        if ov_screen is None:
+            w = torch.ones_like(Aov)
+            mS = torch.ones_like(Aov)
+        else:
+            w = 1.0 + ov_screen.to(dtype)
+            mS = (~ov_screen).to(dtype)
+        y = torch.sqrt(torch.einsum('iam,ia->m', L**2, w))
+        cL = torch.einsum('iam,m->ia', L, y)
+        c = w * cL
+        d = torch.einsum('iam,ia->m', L, c)
+        Ld = L * d
+        self.marginal = Aov * torch.sum(Ld, dim=2) * mS
+        Z = torch.sum(self.marginal)
+        timings['table'] = time.perf_counter() - t_tables
+
+        t_sampler = time.perf_counter()
+        self.sampler_m = sample.BatchedAliasSampler(1, Ld)
+        self.sampler_jb = sample.BatchedAliasSampler(2, (L * c[:, :, None]).permute(2, 0, 1).contiguous())
+        self.sampler_n = sample.BatchedAliasSampler(1, L * y)
+        timings['sampler'] = time.perf_counter() - t_sampler
+        self.guide = DirectGuide(Rhalf, L, Aov, y, Z, sectors)
+        self.time_draw = 0.0
+        self.time_evaluate = 0.0
+
+    @property
+    def Z(self):
+        return self.guide.Z
+
+    def sample_one(self, u_i, u_a, count_time=False):
+        guide = self.guide
+        random_state = sample.get_random_state()
+        t0 = time.perf_counter() if count_time else 0.0
+        u_j, u_b, u_m, u_n = sample_direct_indices(self.sampler_m, self.sampler_jb, self.sampler_n,
+                                                   u_i, u_a, random_state)
+        t1 = time.perf_counter() if count_time else 0.0
+        S1 = group_dot(guide.sectors, guide.Rhalf, (u_i, u_a, u_j, u_b, u_m))
+        S2 = group_dot(guide.sectors, guide.Rhalf, (u_i, u_a, u_j, u_b, u_n))
+        value_sum, values = combine_direct(guide, S1, S2, (u_i, u_a, u_j, u_b, u_m, u_n))
+        if count_time:
+            self.time_draw += t1 - t0
+            self.time_evaluate += time.perf_counter() - t1
+        return value_sum, values
+
+    def sample(self, nsamples, batch_size=batch_size, count_time=False):
+        # Single branch, so this is BetaSampler.sample with the branch loop removed.
+        nsamples = max(int(nsamples), min_nsamples)
+        self.time_draw = 0.0
+        self.time_evaluate = 0.0
+        dtype = self.guide.Rhalf.dtype
+        if self.Z == 0:
+            zero = torch.zeros((), dtype=dtype)
+            return zero, zero
+        prob = self.marginal.reshape(-1) / self.Z
+        counts = sample.make_marginal_nsamples(nsamples, prob).reshape(self.marginal.shape)
+        value_sum = torch.zeros((), dtype=dtype)
+        value_sumsq = torch.zeros((), dtype=dtype)
+        for u_i, u_a in make_index_batches(counts, batch_size):
+            batch_sum, values = self.sample_one(u_i, u_a, count_time=count_time)
+            value_sum += batch_sum
+            value_sumsq += torch.sum(values ** 2)
+        mean = value_sum / nsamples
+        var = (value_sumsq - value_sum**2 / nsamples) / max(nsamples - 1, 1)
+        return mean, torch.sqrt(torch.clamp(var, min=0.0))
+
+
+def direct_screen_from_R(Rhalf, ov_screen):
+    # Exact J_DD = sum_PQ (M^D_PQ)^2, M^D = R_D^T R_D over the rows kept by ov_screen.
+    naux = Rhalf.shape[2]
+    RD = Rhalf.reshape((-1, naux))[ov_screen.reshape(-1)]
+    # numpy recognizes a.T @ a and calls syrk (half the FLOPs); torch.matmul does
+    # not, and has no syrk of its own. Both conversions are zero-copy.
+    RDn = RD.numpy()
+    MD = torch.from_numpy(RDn.T @ RDn)
+    return torch.sum(MD * MD)
+
+
 class BetaState:
-    def __init__(self, R, Focc, Fvir, beta, weight, verbose=0):
+    def __init__(self, R, Focc, Fvir, beta, weight, verbose=0, Rhalf=None):
         # Per-beta state owns the transformed Rhalf tensor and all quantities
         # derived from it. Keeping beta-local timing here makes verbose=2 useful
         # without passing timing dictionaries through the top-level script.
@@ -911,14 +1146,16 @@ class BetaState:
         # Rhalf already carries weight**0.25. Four Rhalf factors appear in both the
         # direct and exchange contractions, so summing beta contributions of those
         # directly gives the weighted Laplace quadrature.
+        # A precomputed Rhalf (loaded from rhalf_dir) skips the transform.
         t0 = time.perf_counter()
-        self.Rhalf = build_laplace_Rhalf(R, beta, weight, Focc, Fvir)
+        self.Rhalf = build_laplace_Rhalf(R, beta, weight, Focc, Fvir) if Rhalf is None else Rhalf
         self.time_transform = time.perf_counter() - t0
         self.beta = beta
         self.weight = weight
         self.verbose = verbose
         self.ov_screen = None
         self.screen = None
+        self.Aov = None
         self.sampler = None
         self.timings = {}
         self.info = screen_info(None, self.Rhalf.shape[0], self.Rhalf.shape[1])
@@ -942,6 +1179,17 @@ class BetaState:
         self.E_full = None
         self.E_direct = None
         self.E_exact_screen = torch.tensor(0.0, dtype=self.Rhalf.dtype)
+        # Stochastic direct term (optional): exact J_DD plus the sampled remainder.
+        self.direct_sampler = None
+        self.J_exact_screen = torch.tensor(0.0, dtype=self.Rhalf.dtype)
+        self.direct_std = None
+        self.direct_mean = None
+        self.direct_sample_std = None
+        self.direct_nsamples = None
+        self.time_direct_exact = 0.0
+        self.time_direct_table = 0.0
+        self.time_direct_std = 0.0
+        self.time_direct_sample = 0.0
 
     def build_screen(self, screen):
         self.screen = screen
@@ -952,7 +1200,9 @@ class BetaState:
         if screen is None or screen == 0:
             self.ov_screen = None
         else:
-            self.ov_screen = build_ov_screen(self.Rhalf, screen)
+            if self.Aov is None:
+                self.Aov = build_Aov(self.Rhalf)
+            self.ov_screen = self.Aov > screen
         self.info = screen_info(self.ov_screen, self.Rhalf.shape[0], self.Rhalf.shape[1])
         self.time_screen = time.perf_counter() - t0
         return self
@@ -965,7 +1215,7 @@ class BetaState:
         # GB on the larger flakes.
         self.sampler = None
         self.sampler = BetaSampler(self.Rhalf, block_size=block_size, ov_screen=self.ov_screen,
-                                   sectors=sectors, timings=self.timings)
+                                   sectors=sectors, timings=self.timings, Aov=self.Aov)
         self.time_table = self.timings['table']
         self.time_sampler = self.timings['sampler']
         # The exact screened block belongs here, not to the sampler. Padding in
@@ -1034,8 +1284,61 @@ class BetaState:
         self.time_sample_evaluate = self.sampler.time_evaluate
         return self.mean, self.sample_std
 
+    def build_direct_sampler(self, sectors=None, screen=None):
+        # screen=None reuses the exchange row screen; otherwise the direct term gets its
+        # own threshold, since its optimum differs from the exchange one.
+        timings = {}
+        t0 = time.perf_counter()
+        if screen is None:
+            ov_screen = self.ov_screen
+        else:
+            if self.Aov is None:
+                self.Aov = build_Aov(self.Rhalf)
+            ov_screen = None if screen == 0 else self.Aov > screen
+        self.time_direct_table = time.perf_counter() - t0
+        self.direct_sampler = None
+        self.direct_sampler = DirectSampler(self.Rhalf, ov_screen=ov_screen, sectors=sectors,
+                                            timings=timings, Aov=self.Aov)
+        self.time_direct_table += timings['table'] + timings['sampler']
+        t0 = time.perf_counter()
+        if ov_screen is None:
+            self.J_exact_screen = torch.zeros((), dtype=self.Rhalf.dtype)
+        else:
+            self.J_exact_screen = direct_screen_from_R(self.Rhalf, ov_screen)
+        self.time_direct_exact = time.perf_counter() - t0
+        return self
+
+    def estimate_direct_std(self):
+        # Same pilot as estimate_std, on the direct sampler.
+        if self.direct_sampler.Z == 0:
+            self.direct_std = torch.tensor(0.0, dtype=self.Rhalf.dtype)
+            return self.direct_std
+
+        def estimate_variance(nsamples):
+            variances = []
+            for irun in range(std_nrun):
+                mean_beta, std_beta = self.direct_sampler.sample(nsamples, count_time=False)
+                variances.append(std_beta**2)
+            return torch.stack(variances)
+
+        t0 = time.perf_counter()
+        var_beta, _, _, _ = get_average_until_convergence(estimate_variance, std_tol, pilot_nsamples, std_nrun)
+        self.time_direct_std = time.perf_counter() - t0
+        self.direct_std = torch.sqrt(var_beta)
+        return self.direct_std
+
+    def STC_direct(self, nsamples):
+        t0 = time.perf_counter()
+        mean, self.direct_sample_std = self.direct_sampler.sample(nsamples, count_time=True)
+        self.direct_nsamples = max(int(nsamples), min_nsamples)
+        self.direct_mean = self.J_exact_screen + mean
+        self.time_direct_sample = time.perf_counter() - t0
+        return self.direct_mean, self.direct_sample_std
+
     def warmup_compile(self):
         self.sampler.sample(warmup_nsamples, count_time=False)
+        if self.direct_sampler is not None:
+            self.direct_sampler.sample(warmup_nsamples, count_time=False)
 
 
 def screen_label(screen):
@@ -1063,6 +1366,46 @@ class ScreenResult:
         self.time_sample = 0.0
         self.time_sample_draw = 0.0
         self.time_sample_evaluate = 0.0
+        self.direct_energy = 0.0
+        self.direct_energy_screen = 0.0
+        self.direct_variance = 0.0
+        self.direct_nsamples_total = 0
+        self.time_direct_exact = 0.0
+        self.time_direct_table = 0.0
+        self.time_direct_std = 0.0
+        self.time_direct_sample = 0.0
+        self.time_direct_sample_draw = 0.0
+        self.time_direct_sample_evaluate = 0.0
+
+    def add_direct(self, state, verbose=0):
+        # Counterpart of add for the stochastic direct term. Energies here are J, not -2J.
+        nsamples = state.direct_nsamples
+        self.direct_energy = self.direct_energy + state.direct_mean
+        self.direct_energy_screen = self.direct_energy_screen + state.J_exact_screen
+        self.direct_variance = self.direct_variance + state.direct_sample_std**2 / nsamples
+        self.direct_nsamples_total += nsamples
+        self.time_direct_exact += state.time_direct_exact
+        self.time_direct_table += state.time_direct_table
+        self.time_direct_std += state.time_direct_std
+        self.time_direct_sample += state.time_direct_sample
+        self.time_direct_sample_draw += state.direct_sampler.time_draw
+        self.time_direct_sample_evaluate += state.direct_sampler.time_evaluate
+        if verbose >= 2:
+            print(f'beta {state.beta:8.4f}  screen {screen_label(self.screen):>8s}  '
+                  f'direct nsamples {nsamples:8.3e}  exact {state.time_direct_exact:10.4f}  '
+                  f'table {state.time_direct_table:10.4f}  std {state.time_direct_std:10.4f}  '
+                  f'prod {state.time_direct_sample:10.4f}  '
+                  f'draw {state.direct_sampler.time_draw:10.4f}  evaluate {state.direct_sampler.time_evaluate:10.4f}  '
+                  f'sigma {state.direct_std.item():.6e}',
+                  flush=True)
+
+    @property
+    def direct_std(self):
+        return torch.sqrt(torch.as_tensor(self.direct_variance))
+
+    @property
+    def time_direct_stc(self):
+        return self.time_direct_exact + self.time_direct_table + self.time_direct_sample
 
     def add(self, state, verbose=0):
         # state must already have been through build_screen / build_sampler /
@@ -1090,7 +1433,8 @@ class ScreenResult:
                   f'direct {state.time_direct:10.4f}  '
                   f'exact {state.time_exact:10.4f}  table {state.time_table:10.4f}  '
                   f'std {state.time_std:10.4f}  prod {state.time_sample:10.4f}  '
-                  f'draw {state.time_sample_draw:10.4f}  evaluate {state.time_sample_evaluate:10.4f}', flush=True)
+                  f'draw {state.time_sample_draw:10.4f}  evaluate {state.time_sample_evaluate:10.4f}  '
+                  f'sigma {state.std.item():.6e}', flush=True)
 
     @property
     def nvir_per_occ_avg(self):
@@ -1122,7 +1466,7 @@ def allocate_from_targets(std, target_variance):
 
 
 class STCLaplaceMP2:
-    def __init__(self, R, Focc, Fvir, eocc, evir, verbose=0, sectors=None):
+    def __init__(self, R, Focc, Fvir, eocc, evir, verbose=0, sectors=None, rhalf_dir=None):
         # Driver for all beta points. It intentionally owns only coarse workflow
         # operations; the beta-specific objects contain the actual tables and
         # samplers. R is always xia; only the per-beta Rhalf it produces is iax.
@@ -1133,6 +1477,9 @@ class STCLaplaceMP2:
         self.evir = evir
         self.verbose = verbose
         self.sectors = sectors
+        # Optional store of the per-beta Rhalf, so test runs that do not time the
+        # pre-STC parts can skip DF and the Laplace transform. R may then be None.
+        self.rhalf_dir = rhalf_dir
         self.beta_weight = None
         # Totals over beta for the parts that do not depend on the screen. Per-screen
         # totals live in ScreenResult; the caller owns the loop that fills both.
@@ -1158,7 +1505,7 @@ class STCLaplaceMP2:
             self.beta_weight = libquad.get_gauss_legendre_quadrature(Delta_min, M, a)
         return self.beta_weight
 
-    def warmup_compile(self, screen, block_size=None):
+    def warmup_compile(self, screen, block_size=None, direct=False, direct_screen=None):
         # Warm up on one representative beta point so production timings mostly
         # measure sampling/evaluation instead of first-use torch compilation.
         if self.warmup_done:
@@ -1168,17 +1515,35 @@ class STCLaplaceMP2:
         beta_state = self.make_beta_state(beta, coeff)
         beta_state.build_screen(screen)
         beta_state.build_sampler(block_size=block_size, sectors=self.sectors)
+        if direct:
+            beta_state.build_direct_sampler(sectors=self.sectors, screen=direct_screen)
         beta_state.warmup_compile()
         self.time_warmup_compile = time.perf_counter() - t0
         self.warmup_done = True
         if self.verbose >= 1:
             print_time_value('time_warmup_compile', self.time_warmup_compile, flush=True)
 
+    def rhalf_path(self, beta, coeff):
+        return os.path.join(self.rhalf_dir, f'rhalf_beta{beta:.12e}_w{coeff:.12e}.npy')
+
+    def rhalf_cached(self):
+        return self.rhalf_dir is not None and all(
+            os.path.exists(self.rhalf_path(beta, coeff)) for beta, coeff in self.beta_weight)
+
     def make_beta_state(self, beta, coeff):
         # Transient per-beta state. The caller must drop the reference as soon as
         # the beta point is finished; that is what keeps peak memory at one Rhalf
         # plus one sampler instead of M of each.
-        return BetaState(self.R, self.Focc, self.Fvir, beta, coeff, verbose=self.verbose)
+        if self.rhalf_dir is None:
+            return BetaState(self.R, self.Focc, self.Fvir, beta, coeff, verbose=self.verbose)
+        path = self.rhalf_path(beta, coeff)
+        if os.path.exists(path):
+            Rhalf = torch.from_numpy(np.load(path))
+            return BetaState(None, self.Focc, self.Fvir, beta, coeff, verbose=self.verbose, Rhalf=Rhalf)
+        state = BetaState(self.R, self.Focc, self.Fvir, beta, coeff, verbose=self.verbose)
+        os.makedirs(self.rhalf_dir, exist_ok=True)
+        np.save(path, state.Rhalf.numpy())
+        return state
 
     def beta_std_proxy(self, p):
         # Cheap a-priori estimate of the relative sigma_beta profile, needing only

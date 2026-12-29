@@ -1,0 +1,118 @@
+=== c60_dimer aug-cc-pvtz lindep 1e-7 ===
+SLURM_JOB_ID 6253742  node hpc-19-25.cm.cluster  mem 307200  cpus 8
+command python -u scf.py molecules/c60_dimer.xyz aug-cc-pvtz -lindep 1e-7 --save
+molecules/c60_dimer.xyz aug-cc-pvtz -lindep 1e-7 --save
+numpy backend openblas
+setting number of threads to 8
+system                       molecules/c60_dimer.xyz
+basis                        aug-cc-pvtz
+charge                       0
+nao                          5520
+nocc                         360
+save                         True
+outcore                      False
+max_cycle                    None
+max_memory_MB                276480
+directory                    data_MP2/c60_dimer_aug-cc-pvtz_chg0
+lindep                       1.000000000000e-07
+scf.py:116: DeprecationWarning: remove_linear_dep_ is deprecated and will be removed in a future release. Linear dependency handling is now built into the SCF procedure by default. Linear dependency removal can be controlled using the following settings:
+  pyscf.scf.hf.remove_overlap_zero_eigenvalue = True
+  pyscf.scf.hf.overlap_zero_eigenvalue_threshold = 1e-6
+
+  pyscf.scf.RHF = lambda mol: pyscf.scf.addons.remove_linear_dep_(
+DF build time 8802.928035259247
+
+
+******** <class 'pyscf.df.df_jk.DFRHF'> ********
+method = DFRHF
+initial guess = minao
+damping factor = 0
+level_shift factor = 0
+DIIS = <class 'pyscf.scf.diis.CDIIS'>
+diis_start_cycle = 1
+diis_space = 8
+diis_damp = 0
+SCF conv_tol = 1e-09
+SCF conv_tol_grad = None
+SCF max_cycles = 50
+direct_scf = False
+chkfile to save SCF result = data_MP2/c60_dimer_aug-cc-pvtz_chg0/RHF.chk
+max_memory 276480 MB (current use 330 MB)
+Set gradient conv threshold to 3.16228e-05
+Initial guess from minao.
+init E= -4603.33636548938
+
+WARN: Singularity detected in the overlap matrix. SCF may be inaccurate and difficult to converge.
+
+
+WARN: 282 small eigenvectors of overlap matrix removed because of linear dependency between AOs.
+
+
+    CPU time for initialize scf  14810.08 sec, wall time   2202.82 sec
+  HOMO = -0.141325759708674  LUMO = -0.0596666869363973  gap/eV = 2.22206
+cycle= 1 E= -4543.3013809747  delta_E=   60  |g|= 1.88  |ddm|=  212
+    CPU time for cycle= 1  10212.70 sec, wall time   1916.06 sec
+  HOMO = -0.313557794400745  LUMO = -0.0778728213071081  gap/eV = 6.41331
+cycle= 2 E= -4544.67769865822  delta_E= -1.38  |g|= 0.65  |ddm|=   27
+    CPU time for cycle= 2  10836.72 sec, wall time   1995.45 sec
+  HOMO = -0.252815050889194  LUMO = -0.0142284040232565  gap/eV = 6.49227
+cycle= 3 E= -4544.77963138346  delta_E= -0.102  |g|= 0.464  |ddm|= 25.2
+    CPU time for cycle= 3   9857.37 sec, wall time   1854.81 sec
+  HOMO = -0.279780042519587  LUMO = -0.0357564824426684  gap/eV = 6.64022
+cycle= 4 E= -4544.82738015602  delta_E= -0.0477  |g|= 0.0804  |ddm|= 5.22
+    CPU time for cycle= 4   9918.27 sec, wall time   1854.21 sec
+  HOMO = -0.279838273811678  LUMO = -0.035124599762024  gap/eV = 6.65900
+cycle= 5 E= -4544.8294209595  delta_E= -0.00204  |g|= 0.0162  |ddm|= 1.24
+    CPU time for cycle= 5  10276.24 sec, wall time   1892.45 sec
+  HOMO = -0.281289353967345  LUMO = -0.0355242292903409  gap/eV = 6.68761
+cycle= 6 E= -4544.82959395813  delta_E= -0.000173  |g|= 0.0152  |ddm|= 0.368
+    CPU time for cycle= 6  10287.95 sec, wall time   1904.56 sec
+  HOMO = -0.280835670724543  LUMO = -0.0349891326297136  gap/eV = 6.68983
+cycle= 7 E= -4544.82968620153  delta_E= -9.22e-05  |g|= 0.00351  |ddm|= 0.166
+    CPU time for cycle= 7  10323.92 sec, wall time   1927.33 sec
+  HOMO = -0.2809924058738  LUMO = -0.0348809651475101  gap/eV = 6.69703
+cycle= 8 E= -4544.82969884123  delta_E= -1.26e-05  |g|= 0.00091  |ddm|= 0.106
+    CPU time for cycle= 8  10316.21 sec, wall time   1910.14 sec
+  HOMO = -0.280986996405939  LUMO = -0.0348074897282216  gap/eV = 6.69889
+cycle= 9 E= -4544.82969962244  delta_E= -7.81e-07  |g|= 0.000347  |ddm|= 0.03
+    CPU time for cycle= 9  10320.05 sec, wall time   1969.13 sec
+  HOMO = -0.280999799186413  LUMO = -0.0348097988913291  gap/eV = 6.69917
+cycle= 10 E= -4544.82969966222  delta_E= -3.98e-08  |g|= 0.000192  |ddm|= 0.00654
+    CPU time for cycle= 10  10301.44 sec, wall time   1989.70 sec
+  HOMO = -0.28099718034806  LUMO = -0.0348031178206738  gap/eV = 6.69928
+cycle= 11 E= -4544.82969967507  delta_E= -1.28e-08  |g|= 3.61e-05  |ddm|= 0.00287
+    CPU time for cycle= 11  10316.11 sec, wall time   1907.86 sec
+  HOMO = -0.280997163584234  LUMO = -0.0348021768811649  gap/eV = 6.69931
+cycle= 12 E= -4544.82969967562  delta_E= -5.49e-10  |g|= 1.63e-05  |ddm|= 0.00118
+    CPU time for cycle= 12  10261.98 sec, wall time   1880.59 sec
+  HOMO = -0.280997284023953  LUMO = -0.0348020337780678  gap/eV = 6.69931
+Extra cycle  E= -4544.82969967597  delta_E= -3.53e-10  |g|= 1.23e-05  |ddm|= 0.000352
+    CPU time for scf_cycle 148280.35 sec, wall time  27097.17 sec
+    CPU time for SCF 148280.37 sec, wall time  27097.29 sec
+converged SCF energy = -4544.82969967597
+time_scf                     35917.7865
+auxbasis_scf                 None
+naux_scf                     12183
+scf_converged                True
+nmo                          5397
+scf_energy                   -4.544829699676e+03
+scf_chkfile                  data_MP2/c60_dimer_aug-cc-pvtz_chg0/RHF.chk
+command python -u mp2.py molecules/c60_dimer.xyz aug-cc-pvtz --save
+molecules/c60_dimer.xyz aug-cc-pvtz --save
+numpy backend openblas
+setting number of threads to 8
+system                       molecules/c60_dimer.xyz
+basis                        aug-cc-pvtz
+charge                       0
+frozen_core                  True
+ncore                        120
+save                         True
+directory                    data_MP2/c60_dimer_aug-cc-pvtz_chg0
+scf_energy                   -4.544829699676e+03
+auxbasis_corr                {'C': 'aug-cc-pvtz-ri'}
+time_dfmp2                   37303.5225
+E_mp2_pyscf                  -1.885057074949e+01
+E_exchange_pyscf             7.952709844695e+00
+E_direct_pyscf               1.340164029709e+01
+dfmp2_file                   data_MP2/c60_dimer_aug-cc-pvtz_chg0/dfmp2_fc.txt
+=== done c60_dimer ===

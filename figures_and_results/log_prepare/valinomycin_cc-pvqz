@@ -1,0 +1,108 @@
+=== valinomycin cc-pvqz ===
+SLURM_JOB_ID 211360  node hpc-20-17.cm.cluster  mem 307200  cpus 8
+molecules/valinomycin.xyz cc-pvqz --save
+numpy backend openblas
+setting number of threads to 8
+system                       molecules/valinomycin.xyz
+basis                        cc-pvqz
+charge                       0
+nao                          6990
+nocc                         300
+save                         True
+outcore                      False
+max_cycle                    None
+max_memory_MB                276480
+directory                    data_MP2/valinomycin_cc-pvqz_chg0
+DF build time 8694.71744608879
+
+
+******** <class 'pyscf.df.df_jk.DFRHF'> ********
+method = DFRHF
+initial guess = minao
+damping factor = 0
+level_shift factor = 0
+DIIS = <class 'pyscf.scf.diis.CDIIS'>
+diis_start_cycle = 1
+diis_space = 8
+diis_damp = 0
+SCF conv_tol = 1e-09
+SCF conv_tol_grad = None
+SCF max_cycles = 50
+direct_scf = False
+chkfile to save SCF result = data_MP2/valinomycin_cc-pvqz_chg0/RHF.chk
+max_memory 276480 MB (current use 1323 MB)
+Set gradient conv threshold to 3.16228e-05
+Initial guess from minao.
+init E= -3790.21823201865
+    CPU time for initialize scf  22097.75 sec, wall time   3937.83 sec
+  HOMO = -0.24962094702785  LUMO = 0.0321150904751439  gap/eV = 7.66643
+cycle= 1 E= -3770.79478920027  delta_E= 19.4  |g|= 3.12  |ddm|= 9.63
+    CPU time for cycle= 1  15879.42 sec, wall time   3525.73 sec
+  HOMO = -0.255392440774667  LUMO = -0.00937524183103609  gap/eV = 6.69447
+cycle= 2 E= -3771.90515219878  delta_E= -1.11  |g|= 2.58  |ddm|= 3.83
+    CPU time for cycle= 2  16656.46 sec, wall time   3760.39 sec
+  HOMO = -0.356928577915185  LUMO = 0.0641206119129316  gap/eV = 11.45733
+cycle= 3 E= -3773.09626017841  delta_E= -1.19  |g|= 0.334  |ddm|= 1.76
+    CPU time for cycle= 3  16867.56 sec, wall time   3749.59 sec
+  HOMO = -0.357680612515509  LUMO = 0.0655482522635981  gap/eV = 11.51664
+cycle= 4 E= -3773.1314461244  delta_E= -0.0352  |g|= 0.128  |ddm|= 0.394
+    CPU time for cycle= 4  17029.86 sec, wall time   3750.16 sec
+  HOMO = -0.361656466012409  LUMO = 0.0660544513011594  gap/eV = 11.63861
+cycle= 5 E= -3773.13569857754  delta_E= -0.00425  |g|= 0.0377  |ddm|= 0.15
+    CPU time for cycle= 5  16962.80 sec, wall time   3807.61 sec
+  HOMO = -0.361793650675868  LUMO = 0.0660113386306715  gap/eV = 11.64117
+cycle= 6 E= -3773.13640295443  delta_E= -0.000704  |g|= 0.018  |ddm|= 0.0553
+    CPU time for cycle= 6  16891.55 sec, wall time   3768.81 sec
+  HOMO = -0.361563259420237  LUMO = 0.0663450261323583  gap/eV = 11.64398
+cycle= 7 E= -3773.13662854542  delta_E= -0.000226  |g|= 0.0081  |ddm|= 0.04
+    CPU time for cycle= 7  16638.95 sec, wall time   3746.84 sec
+  HOMO = -0.361737812805029  LUMO = 0.0663982521640247  gap/eV = 11.65018
+cycle= 8 E= -3773.13666567624  delta_E= -3.71e-05  |g|= 0.00343  |ddm|= 0.0167
+    CPU time for cycle= 8  16638.63 sec, wall time   3732.16 sec
+  HOMO = -0.361854808781791  LUMO = 0.0664385768825282  gap/eV = 11.65446
+cycle= 9 E= -3773.13667197704  delta_E= -6.3e-06  |g|= 0.00103  |ddm|= 0.00746
+    CPU time for cycle= 9  16492.45 sec, wall time   4037.85 sec
+  HOMO = -0.361806864656782  LUMO = 0.0664549438531985  gap/eV = 11.65360
+cycle= 10 E= -3773.13667249168  delta_E= -5.15e-07  |g|= 0.000354  |ddm|= 0.00191
+    CPU time for cycle= 10  16551.83 sec, wall time   3710.45 sec
+  HOMO = -0.36180219046166  LUMO = 0.0664542395495964  gap/eV = 11.65345
+cycle= 11 E= -3773.13667255334  delta_E= -6.17e-08  |g|= 0.000127  |ddm|= 0.000671
+    CPU time for cycle= 11  16263.25 sec, wall time   3640.60 sec
+  HOMO = -0.361803746036451  LUMO = 0.0664540452962292  gap/eV = 11.65349
+cycle= 12 E= -3773.13667256055  delta_E= -7.2e-09  |g|= 5.08e-05  |ddm|= 0.000178
+    CPU time for cycle= 12  15811.87 sec, wall time   3469.76 sec
+  HOMO = -0.361800076159091  LUMO = 0.0664544080789931  gap/eV = 11.65340
+cycle= 13 E= -3773.13667256183  delta_E= -1.28e-09  |g|= 2.09e-05  |ddm|= 7.86e-05
+    CPU time for cycle= 13  15062.45 sec, wall time   3213.57 sec
+  HOMO = -0.361799008081625  LUMO = 0.0664543504343246  gap/eV = 11.65337
+cycle= 14 E= -3773.13667256187  delta_E= -4e-11  |g|= 9.02e-06  |ddm|= 3.58e-05
+    CPU time for cycle= 14  16504.16 sec, wall time   3509.03 sec
+  HOMO = -0.361799162961253  LUMO = 0.066454338188814  gap/eV = 11.65337
+Extra cycle  E= -3773.1366725618  delta_E= 6.55e-11  |g|= 5.81e-06  |ddm|= 1.41e-05
+    CPU time for scf_cycle 268840.16 sec, wall time  58846.12 sec
+    CPU time for SCF 268840.24 sec, wall time  58846.21 sec
+converged SCF energy = -3773.1366725618
+time_scf                     67540.9369
+auxbasis_scf                 None
+naux_scf                     12858
+scf_converged                True
+scf_energy                   -3.773136672562e+03
+scf_chkfile                  data_MP2/valinomycin_cc-pvqz_chg0/RHF.chk
+molecules/valinomycin.xyz cc-pvqz --save
+numpy backend openblas
+setting number of threads to 8
+system                       molecules/valinomycin.xyz
+basis                        cc-pvqz
+charge                       0
+frozen_core                  True
+ncore                        78
+save                         True
+directory                    data_MP2/valinomycin_cc-pvqz_chg0
+scf_energy                   -3.773136672562e+03
+auxbasis_corr                {'H': 'cc-pvqz-ri', 'C': 'cc-pvqz-ri', 'O': 'cc-pvqz-ri', 'N': 'cc-pvqz-ri'}
+time_dfmp2                   63931.4459
+E_mp2_pyscf                  -1.559855606620e+01
+E_exchange_pyscf             8.038462002622e+00
+E_direct_pyscf               1.181850903441e+01
+dfmp2_file                   data_MP2/valinomycin_cc-pvqz_chg0/dfmp2_fc.txt
+=== done valinomycin ===

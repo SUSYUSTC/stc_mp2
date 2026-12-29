@@ -1,0 +1,90 @@
+=== b_benZSM5_A_cp cc-pvtz grid from xyz/Ni2021/b_benZSM5.xyz ===
+SLURM_JOB_ID 11033097  node hpc-34-17.cm.cluster  mem 106496  cpus 32
+command python -u lt_mp2.py xyz/Ni2021/b_benZSM5_A_cp.xyz cc-pvtz -M 6 8 -grid_from xyz/Ni2021/b_benZSM5.xyz --save
+xyz/Ni2021/b_benZSM5_A_cp.xyz cc-pvtz -M 6 8 -grid_from xyz/Ni2021/b_benZSM5.xyz --save
+numpy backend openblas
+setting number of threads to 32
+system                       xyz/Ni2021/b_benZSM5_A_cp.xyz
+basis                        cc-pvtz
+charge                       0
+frozen_core                  True
+quadrature_M                 6 8
+save                         True
+directory                    data_MP2/b_benZSM5_A_cp_cc-pvtz_chg0
+auxbasis_corr                {'O': 'cc-pvtz-ri', 'Si': 'cc-pvtz-ri', 'GHOST-C': 'cc-pvtz-ri', 'H': 'cc-pvtz-ri', 'Al': 'cc-pvtz-ri', 'GHOST-H': 'cc-pvtz-ri'}
+nthreads                     32
+nocc                         228
+nvir                         2986
+naux                         9890
+nj_block                     28
+Rov size (MB)                51370.2
+own_Delta_range              9.925376009028e-01 1.030165217049e+02
+grid_from                    xyz/Ni2021/b_benZSM5.xyz
+Delta_range                  8.893476198401e-01 3.631967924908e+01
+quadrature_minimax_error_M6  1.332861801544e-05
+grid_M6                      2.206566894954e-02 5.788013979841e-02
+grid_M6                      1.284594579290e-01 1.644013299420e-01
+grid_M6                      3.839728899910e-01 3.723186988751e-01
+grid_M6                      9.503924263701e-01 8.157084313466e-01
+grid_M6                      2.177760873843e+00 1.758111444855e+00
+grid_M6                      4.875638265662e+00 4.020090709809e+00
+quadrature_minimax_error_M8  3.165101560704e-07
+grid_M8                      1.636699076913e-02 4.248722284728e-02
+grid_M8                      9.074573285564e-02 1.095744822972e-01
+grid_M8                      2.463494952565e-01 2.097918007123e-01
+grid_M8                      5.343520533488e-01 3.829192779856e-01
+grid_M8                      1.058057476682e+00 6.950188754375e-01
+grid_M8                      2.006880708380e+00 1.257906629636e+00
+grid_M8                      3.731060681913e+00 2.304535376780e+00
+grid_M8                      7.014698471543e+00 4.644431776245e+00
+time_DF_transform            313.5241
+progress_i                   22/228 39.8s
+progress_i                   44/228 151.0s
+progress_i                   66/228 336.3s
+progress_i                   88/228 607.9s
+progress_i                   110/228 957.0s
+progress_i                   132/228 1383.7s
+progress_i                   154/228 1891.9s
+progress_i                   176/228 2482.2s
+progress_i                   198/228 3155.3s
+progress_i                   220/228 3903.5s
+time_pair_gemm               3158.6742
+time_pairs                   4192.0363
+pair_gemm_GFLOPs             1457.6
+
+E_mp2_df                     -1.425527570809e+01
+E_exchange_df                7.083466855135e+00
+E_direct_df                  1.066937128161e+01
+E_exchange_pyscf             7.083466855135e+00
+E_direct_pyscf               1.066937128161e+01
+E_exchange_df_minus_pyscf    1.127986593019e-13
+E_direct_df_minus_pyscf      2.135180920959e-12
+
+beta_M6                      2.206566894954e-02 J 2.930516220724e+00 K 2.011041023014e+00
+beta_M6                      1.284594579290e-01 J 4.043645827185e+00 K 2.701156574501e+00
+beta_M6                      3.839728899910e-01 J 2.673924336275e+00 K 1.719454009736e+00
+beta_M6                      9.503924263701e-01 J 9.186884106414e-01 K 5.841198019823e-01
+beta_M6                      2.177760873843e+00 J 1.011175059615e-01 K 6.662306476812e-02
+beta_M6                      4.875638265662e+00 J 1.456905312415e-03 K 1.043991507152e-03
+E_mp2_lt_M6                  -1.425525994669e+01
+E_exchange_lt_M6             7.083438465508e+00
+E_direct_lt_M6               1.066934920610e+01
+E_exchange_lt_minus_df_M6    -2.838962724638e-05
+E_direct_lt_minus_df_M6      -2.207551221289e-05
+ltmp2_file                   data_MP2/b_benZSM5_A_cp_cc-pvtz_chg0/ltmp2_fc_M6_grid-b_benZSM5.txt
+
+beta_M8                      1.636699076913e-02 J 2.248087119529e+00 K 1.545179411876e+00
+beta_M8                      9.074573285564e-02 J 3.411930606926e+00 K 2.299522457838e+00
+beta_M8                      2.463494952565e-01 J 2.745907123758e+00 K 1.794004857091e+00
+beta_M8                      5.343520533488e-01 J 1.571644829437e+00 K 1.001898565231e+00
+beta_M8                      1.058057476682e+00 J 5.805368769137e-01 K 3.697401419411e-01
+beta_M8                      2.006880708380e+00 J 1.049576041289e-01 K 6.874125064910e-02
+beta_M8                      3.731060681913e+00 J 6.254111064774e-03 K 4.340236127974e-03
+beta_M8                      7.014698471543e+00 J 5.215962027565e-05 K 3.917079659342e-05
+E_mp2_lt_M8                  -1.425527477120e+01
+E_exchange_lt_M8             7.083466091552e+00
+E_direct_lt_M8               1.066937043138e+01
+E_exchange_lt_minus_df_M8    -7.635835270747e-07
+E_direct_lt_minus_df_M8      -8.502344464034e-07
+ltmp2_file                   data_MP2/b_benZSM5_A_cp_cc-pvtz_chg0/ltmp2_fc_M8_grid-b_benZSM5.txt
+=== done b_benZSM5_A_cp ===

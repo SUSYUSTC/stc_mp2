@@ -38,6 +38,10 @@ parser.add_argument('-verbose', type=int, default=1)
 parser.add_argument('-max_cycle', type=int, default=None,
                     help='cap the SCF iteration count; for timing runs 2 is enough, '
                          'and the convergence check is then skipped')
+parser.add_argument('-lindep', type=float, default=None,
+                    help='drop overlap eigenvectors below this eigenvalue (pyscf '
+                         'remove_linear_dep_); needed for diffuse bases on compact '
+                         'systems, e.g. C60 dimer/aug-cc-pVTZ has min eig 1.6e-11')
 parser.add_argument('--outcore', action='store_true',
                     help='cap max_memory at twice the Rov size so the DF tensor is '
                          'kept on disk, emulating the large-system regime')
@@ -104,6 +108,15 @@ if options.max_cycle is not None:
     # it will inherit rather than duplicating the chkfile handling here.
     pyscf.scf.hf.SCF.max_cycle = options.max_cycle
 
+if options.lindep is not None:
+    # do_scf looks pyscf.scf.RHF up at call time, so wrapping it here is enough.
+    # The chkfile then holds nmo < nao orbitals, which mp2.py and the STC driver
+    # take as they are.
+    RHF0 = pyscf.scf.RHF
+    pyscf.scf.RHF = lambda mol: pyscf.scf.addons.remove_linear_dep_(
+        RHF0(mol), threshold=options.lindep, lindep=options.lindep)
+    libstc.print_value('lindep', libstc.fe(options.lindep), flush=True)
+
 t0 = time.perf_counter()
 # dir=None means do_scf neither reads nor writes a chkfile, so --save is the only
 # thing that makes this run persist.
@@ -118,6 +131,7 @@ libstc.print_time_value('time_scf', time.perf_counter() - t0, flush=True)
 libstc.print_value('auxbasis_scf', str(rhf.with_df.auxbasis), flush=True)
 libstc.print_value('naux_scf', f'{rhf.with_df.get_naoaux():d}', flush=True)
 libstc.print_value('scf_converged', str(bool(rhf.converged)), flush=True)
+libstc.print_value('nmo', f'{rhf.mo_coeff.shape[1]:d}', flush=True)
 libstc.print_value('scf_energy', libstc.fe(rhf.e_tot), flush=True)
 if options.save:
     libstc.print_value('scf_chkfile', libstc.scf_chk_path(directory), flush=True)

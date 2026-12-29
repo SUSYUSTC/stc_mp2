@@ -1,0 +1,106 @@
+=== aconf20_4 aug-cc-pvtz lindep 1e-7 ===
+SLURM_JOB_ID 10563613  node hpc-20-37.cm.cluster  mem 65536  cpus 8
+command python -u scf.py xyz/ACONF20/aconf20_4.xyz aug-cc-pvtz -lindep 1e-7 --save
+xyz/ACONF20/aconf20_4.xyz aug-cc-pvtz -lindep 1e-7 --save
+numpy backend openblas
+setting number of threads to 8
+system                       xyz/ACONF20/aconf20_4.xyz
+basis                        aug-cc-pvtz
+charge                       0
+nao                          1886
+nocc                         81
+save                         True
+outcore                      False
+max_cycle                    None
+max_memory_MB                58982
+directory                    data_MP2/aconf20_4_aug-cc-pvtz_chg0
+lindep                       1.000000000000e-07
+scf.py:116: DeprecationWarning: remove_linear_dep_ is deprecated and will be removed in a future release. Linear dependency handling is now built into the SCF procedure by default. Linear dependency removal can be controlled using the following settings:
+  pyscf.scf.hf.remove_overlap_zero_eigenvalue = True
+  pyscf.scf.hf.overlap_zero_eigenvalue_threshold = 1e-6
+
+  pyscf.scf.RHF = lambda mol: pyscf.scf.addons.remove_linear_dep_(
+DF build time 122.61068820953369
+
+
+******** <class 'pyscf.df.df_jk.DFRHF'> ********
+method = DFRHF
+initial guess = minao
+damping factor = 0
+level_shift factor = 0
+DIIS = <class 'pyscf.scf.diis.CDIIS'>
+diis_start_cycle = 1
+diis_space = 8
+diis_damp = 0
+SCF conv_tol = 1e-09
+SCF conv_tol_grad = None
+SCF max_cycles = 50
+direct_scf = False
+chkfile to save SCF result = data_MP2/aconf20_4_aug-cc-pvtz_chg0/RHF.chk
+max_memory 58982 MB (current use 1187 MB)
+Set gradient conv threshold to 3.16228e-05
+Initial guess from minao.
+init E= -786.266956238093
+
+WARN: 9 small eigenvectors of overlap matrix removed because of linear dependency between AOs.
+
+
+    CPU time for initialize scf    227.31 sec, wall time     69.34 sec
+  HOMO = -0.304371040786589  LUMO = 0.019419685465288  gap/eV = 8.81079
+cycle= 1 E= -781.890036354387  delta_E= 4.38  |g|= 0.744  |ddm|= 12.6
+    CPU time for cycle= 1    174.93 sec, wall time     61.80 sec
+  HOMO = -0.433528859490292  LUMO = 0.0246190849716239  gap/eV = 12.46684
+cycle= 2 E= -782.08627222979  delta_E= -0.196  |g|= 0.203  |ddm|= 3.17
+    CPU time for cycle= 2    174.57 sec, wall time     66.23 sec
+  HOMO = -0.412711633382641  LUMO = 0.0253531214576551  gap/eV = 11.92035
+cycle= 3 E= -782.101395919533  delta_E= -0.0151  |g|= 0.0596  |ddm|= 1.18
+    CPU time for cycle= 3    172.89 sec, wall time     61.37 sec
+  HOMO = -0.42584708209948  LUMO = 0.0251626235470192  gap/eV = 12.27260
+cycle= 4 E= -782.102427929827  delta_E= -0.00103  |g|= 0.00977  |ddm|= 0.163
+    CPU time for cycle= 4    173.76 sec, wall time     62.53 sec
+  HOMO = -0.425437211673828  LUMO = 0.0251981562636924  gap/eV = 12.26241
+cycle= 5 E= -782.102465125091  delta_E= -3.72e-05  |g|= 0.00239  |ddm|= 0.0498
+    CPU time for cycle= 5    172.78 sec, wall time     61.33 sec
+  HOMO = -0.425586265563736  LUMO = 0.0251930321029076  gap/eV = 12.26633
+cycle= 6 E= -782.102467635653  delta_E= -2.51e-06  |g|= 0.000667  |ddm|= 0.0107
+    CPU time for cycle= 6    174.21 sec, wall time     60.40 sec
+  HOMO = -0.425629092938303  LUMO = 0.0251940745190439  gap/eV = 12.26752
+cycle= 7 E= -782.10246782589  delta_E= -1.9e-07  |g|= 0.000174  |ddm|= 0.00268
+    CPU time for cycle= 7    174.08 sec, wall time     64.83 sec
+  HOMO = -0.425632451565557  LUMO = 0.0251941991384193  gap/eV = 12.26762
+cycle= 8 E= -782.102467841452  delta_E= -1.56e-08  |g|= 3.77e-05  |ddm|= 0.000791
+    CPU time for cycle= 8    175.19 sec, wall time     60.29 sec
+  HOMO = -0.425633638097613  LUMO = 0.0251940440596889  gap/eV = 12.26765
+cycle= 9 E= -782.102467842024  delta_E= -5.73e-10  |g|= 8.71e-06  |ddm|= 0.000139
+    CPU time for cycle= 9    174.50 sec, wall time     60.16 sec
+  HOMO = -0.425633828507569  LUMO = 0.0251940443463717  gap/eV = 12.26765
+Extra cycle  E= -782.102467842056  delta_E= -3.18e-11  |g|= 3.85e-06  |ddm|= 3.79e-05
+    CPU time for scf_cycle   1964.84 sec, wall time    686.02 sec
+    CPU time for SCF   1964.84 sec, wall time    686.02 sec
+converged SCF energy = -782.102467842056
+time_scf                     809.3437
+auxbasis_scf                 None
+naux_scf                     4012
+scf_converged                True
+nmo                          1886
+scf_energy                   -7.821024678421e+02
+scf_chkfile                  data_MP2/aconf20_4_aug-cc-pvtz_chg0/RHF.chk
+command python -u mp2.py xyz/ACONF20/aconf20_4.xyz aug-cc-pvtz --save
+xyz/ACONF20/aconf20_4.xyz aug-cc-pvtz --save
+numpy backend openblas
+setting number of threads to 8
+system                       xyz/ACONF20/aconf20_4.xyz
+basis                        aug-cc-pvtz
+charge                       0
+frozen_core                  True
+ncore                        20
+save                         True
+directory                    data_MP2/aconf20_4_aug-cc-pvtz_chg0
+scf_energy                   -7.821024678421e+02
+auxbasis_corr                {'C': 'aug-cc-pvtz-ri', 'H': 'aug-cc-pvtz-ri'}
+time_dfmp2                   153.8046
+E_mp2_pyscf                  -3.581531437678e+00
+E_exchange_pyscf             1.978081670802e+00
+E_direct_pyscf               2.779806554240e+00
+dfmp2_file                   data_MP2/aconf20_4_aug-cc-pvtz_chg0/dfmp2_fc.txt
+=== done aconf20_4 ===

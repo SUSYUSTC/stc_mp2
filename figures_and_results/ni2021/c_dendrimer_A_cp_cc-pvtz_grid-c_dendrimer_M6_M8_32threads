@@ -1,0 +1,90 @@
+=== c_dendrimer_A_cp cc-pvtz grid from xyz/Ni2021/c_dendrimer.xyz ===
+SLURM_JOB_ID 11033099  node hpc-34-26.cm.cluster  mem 62464  cpus 32
+command python -u lt_mp2.py xyz/Ni2021/c_dendrimer_A_cp.xyz cc-pvtz -M 6 8 -grid_from xyz/Ni2021/c_dendrimer.xyz --save
+xyz/Ni2021/c_dendrimer_A_cp.xyz cc-pvtz -M 6 8 -grid_from xyz/Ni2021/c_dendrimer.xyz --save
+numpy backend openblas
+setting number of threads to 32
+system                       xyz/Ni2021/c_dendrimer_A_cp.xyz
+basis                        cc-pvtz
+charge                       0
+frozen_core                  True
+quadrature_M                 6 8
+save                         True
+directory                    data_MP2/c_dendrimer_A_cp_cc-pvtz_chg0
+auxbasis_corr                {'O': 'cc-pvtz-ri', 'C': 'cc-pvtz-ri', 'H': 'cc-pvtz-ri', 'GHOST-O': 'cc-pvtz-ri', 'GHOST-H': 'cc-pvtz-ri', 'GHOST-C': 'cc-pvtz-ri'}
+nthreads                     32
+nocc                         93
+nvir                         3039
+naux                         7992
+nj_block                     27
+Rov size (MB)                17232.9
+own_Delta_range              7.052349878363e-01 1.226624899978e+02
+grid_from                    xyz/Ni2021/c_dendrimer.xyz
+Delta_range                  8.212591479936e-01 3.542164414400e+01
+quadrature_minimax_error_M6  1.465970017005e-05
+grid_M6                      2.294926994088e-02 6.023979499364e-02
+grid_M6                      1.340434835400e-01 1.721943803493e-01
+grid_M6                      4.031207318633e-01 3.937401393450e-01
+grid_M6                      1.005125407206e+00 8.700031590351e-01
+grid_M6                      2.319065881095e+00 1.886994268851e+00
+grid_M6                      5.222494307252e+00 4.334164901216e+00
+quadrature_minimax_error_M8  3.627075145854e-07
+grid_M8                      1.700383202143e-02 4.415477552488e-02
+grid_M8                      9.441811066261e-02 1.142182860011e-01
+grid_M8                      2.571001124793e-01 2.199443074573e-01
+grid_M8                      5.602405152304e-01 4.043794717788e-01
+grid_M8                      1.115424931492e+00 7.390000211473e-01
+grid_M8                      2.127535956071e+00 1.345112724804e+00
+grid_M8                      3.976038276753e+00 2.475556544282e+00
+grid_M8                      7.510619729562e+00 5.006822444768e+00
+time_DF_transform            113.0115
+progress_i                   9/93 9.4s
+progress_i                   18/93 24.7s
+progress_i                   27/93 48.9s
+progress_i                   36/93 87.4s
+progress_i                   45/93 138.7s
+progress_i                   54/93 198.5s
+progress_i                   63/93 266.2s
+progress_i                   72/93 341.4s
+progress_i                   81/93 433.8s
+progress_i                   90/93 527.1s
+time_pair_gemm               377.9247
+time_pairs                   563.4945
+pair_gemm_GFLOPs             1707.3
+
+E_mp2_df                     -6.041663714107e+00
+E_exchange_df                2.990737869759e+00
+E_direct_df                  4.516200791933e+00
+E_exchange_pyscf             2.990737869760e+00
+E_direct_pyscf               4.516200791935e+00
+E_exchange_df_minus_pyscf    -6.603606550470e-13
+E_direct_df_minus_pyscf      -2.001065979584e-12
+
+beta_M6                      2.294926994088e-02 J 1.024587336078e+00 K 7.202139707260e-01
+beta_M6                      1.340434835400e-01 J 1.646052874526e+00 K 1.118217549405e+00
+beta_M6                      4.031207318633e-01 J 1.278248630293e+00 K 8.161104768121e-01
+beta_M6                      1.005125407206e+00 J 4.953253586008e-01 K 2.948154256590e-01
+beta_M6                      2.319065881095e+00 J 6.908260325713e-02 K 3.960111380423e-02
+beta_M6                      5.222494307252e+00 J 2.910150582989e-03 K 1.782678424948e-03
+E_mp2_lt_M6                  -6.041672691845e+00
+E_exchange_lt_M6             2.990741214832e+00
+E_direct_lt_M6               4.516206953338e+00
+E_exchange_lt_minus_df_M6    3.345072393746e-06
+E_direct_lt_minus_df_M6      6.161405269545e-06
+ltmp2_file                   data_MP2/c_dendrimer_A_cp_cc-pvtz_chg0/ltmp2_fc_M6_grid-c_dendrimer.txt
+
+beta_M8                      1.700383202143e-02 J 7.771940797679e-01 K 5.473874582218e-01
+beta_M8                      9.441811066261e-02 J 1.324428564514e+00 K 9.102453782137e-01
+beta_M8                      2.571001124793e-01 J 1.231192059790e+00 K 8.101101754311e-01
+beta_M8                      5.602405152304e-01 J 7.849224549216e-01 K 4.888003300604e-01
+beta_M8                      1.115424931492e+00 J 3.210442028250e-01 K 1.896451099670e-01
+beta_M8                      2.127535956071e+00 J 6.971825242080e-02 K 3.995221254867e-02
+beta_M8                      3.976038276753e+00 J 7.381829788133e-03 K 4.398275893105e-03
+beta_M8                      7.510619729562e+00 J 3.193394473067e-04 K 1.989270136333e-04
+E_mp2_lt_M8                  -6.041663699601e+00
+E_exchange_lt_M8             2.990737867349e+00
+E_direct_lt_M8               4.516200783475e+00
+E_exchange_lt_minus_df_M8    -2.410018851151e-09
+E_direct_lt_minus_df_M8      -8.457997857647e-09
+ltmp2_file                   data_MP2/c_dendrimer_A_cp_cc-pvtz_chg0/ltmp2_fc_M8_grid-c_dendrimer.txt
+=== done c_dendrimer_A_cp ===

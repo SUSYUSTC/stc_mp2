@@ -1,0 +1,111 @@
+=== alkane_C4 cc-pvtz ===
+SLURM_JOB_ID 6297178  node hpc-35-02.cm.cluster  mem 10240  cpus 8
+command python -u laplace_mp2_exchange_stc.py lattice/alkane_C4.xyz cc-pvtz 3e-4 -direct_error 1e-4 -direct_screen 0.005 -M 6 -screens 0.01 -verbose 2 --group_aux -std_tol 0.03 -stdp 1.4 --vir_oao
+lattice/alkane_C4.xyz cc-pvtz 3e-4 -direct_error 1e-4 -direct_screen 0.005 -M 6 -screens 0.01 -verbose 2 --group_aux -std_tol 0.03 -stdp 1.4 --vir_oao
+numpy backend openblas
+setting number of threads to 8
+system                       lattice/alkane_C4.xyz
+basis                        cc-pvtz
+orbital                      PM
+target_error                 3.000000000000e-04
+direct_error                 1.000000000000e-04
+direct_screen                0.005
+quadrature_M                 6
+quadrature_a                 5.000000e-01
+quadrature                   minimax
+pilot_nsamples               10000
+std_tol                      3.000000e-02
+std_nrun                     16
+screens                      0.01
+stdp                         1.400000e+00
+batch_size                   20000000
+warmup_nsamples              1000000
+min_nsamples                 10
+block_size                   None
+group_aux                    True
+numba_group_evaluation       True
+vir_oao                      True
+rhalf_dir                    None
+warmup_compile               True
+compile_dynamic              True
+aux_sectors                  81x4 30x10
+scf_chkfile                  data_MP2/alkane_C4_cc-pvtz_chg0/RHF.chk
+dfmp2_file                   data_MP2/alkane_C4_cc-pvtz_chg0/dfmp2_fc.txt
+auxbasis_corr                {'C': 'cc-pvtz-ri', 'H': 'cc-pvtz-ri'}
+nao                          260
+ncore                        4
+nocc                         13
+nvir                         243
+naux                         624
+Rov size (MB)                15.0
+0 1.9505375496335233 inf
+1 1.5321653171459575 inf
+2 1.0511176434767089 inf
+3 0.8848374290039782 inf
+4 0.8847950087705039 inf
+5 0.8847950050329585 0.23934727335479453
+6 0.8847950050329585 0.07246174936084251
+7 0.8847950050329585 1.9178512399482228e-05
+time_localization            1.0486
+quadrature_range             2.569826354393e+01
+quadrature_minimax_error     5.278753907545e-06
+R_shape                      (624, 13, 260)
+Rov size (MB)                16.1
+Rov file                     $SCRATCH/pyscf/70n89kk9
+time_DF_transform            0.2427
+time_warmup_compile          27.5016
+beta   0.0232  screen  1.0e-02  nsamples 3.844e+04  nvir_per_occ  113.128  direct     0.0000  exact     0.0370  table     0.0053  std     2.6528  prod     0.0090  draw     0.0009  evaluate     0.0058  sigma 2.747099e-02
+beta   0.0232  screen  1.0e-02  direct nsamples 8.289e+03  exact     0.0526  table     0.0087  std     0.5058  prod     0.0145  draw     0.0005  evaluate     0.0123  sigma 2.125857e-03
+beta   0.1316  screen  1.0e-02  nsamples 4.696e+04  nvir_per_occ  119.906  direct     0.0000  exact     0.0393  table     0.0151  std     2.4163  prod     0.0138  draw     0.0009  evaluate     0.0091  sigma 3.823932e-02
+beta   0.1316  screen  1.0e-02  direct nsamples 8.386e+03  exact     0.0482  table     0.0107  std     0.2562  prod     0.0032  draw     0.0003  evaluate     0.0017  sigma 2.693303e-03
+beta   0.3754  screen  1.0e-02  nsamples 4.360e+04  nvir_per_occ  117.338  direct     0.0000  exact     0.0380  table     0.0142  std     2.3120  prod     0.0124  draw     0.0007  evaluate     0.0096  sigma 3.242187e-02
+beta   0.3754  screen  1.0e-02  direct nsamples 9.861e+03  exact     0.0491  table     0.0245  std     0.1517  prod     0.0067  draw     0.0004  evaluate     0.0051  sigma 2.569756e-03
+beta   0.8757  screen  1.0e-02  nsamples 2.770e+04  nvir_per_occ  109.808  direct     0.0000  exact     0.0361  table     0.0093  std     0.5005  prod     0.0110  draw     0.0007  evaluate     0.0081  sigma 1.783869e-02
+beta   0.8757  screen  1.0e-02  direct nsamples 1.029e+04  exact     0.0589  table     0.0240  std     0.1561  prod     0.0067  draw     0.0002  evaluate     0.0056  sigma 1.812044e-03
+beta   1.8925  screen  1.0e-02  nsamples 1.815e+04  nvir_per_occ   71.098  direct     0.0000  exact     0.0231  table     0.0032  std     0.1641  prod     0.0031  draw     0.0004  evaluate     0.0016  sigma 7.723441e-03
+beta   1.8925  screen  1.0e-02  direct nsamples 6.114e+03  exact     0.0462  table     0.0118  std     0.1702  prod     0.0024  draw     0.0002  evaluate     0.0014  sigma 7.470410e-04
+beta   4.0244  screen  1.0e-02  nsamples 1.196e+03  nvir_per_occ   21.733  direct     0.0000  exact     0.0137  table     0.0034  std     0.4524  prod     0.0147  draw     0.0004  evaluate     0.0124  sigma 6.440305e-04
+beta   4.0244  screen  1.0e-02  direct nsamples 4.117e+03  exact     0.0445  table     0.0088  std     0.1648  prod     0.0035  draw     0.0003  evaluate     0.0021  sigma 1.992149e-04
+time_laplace_transform       0.1096
+time_direct                  0.0000
+
+screen_started               1.0e-02
+screen_nvir_per_occ_avg      9.216853e+01
+time_build_screen            0.0050
+time_table                   0.0505
+time_sampler                 0.0183
+time_exact                   0.1873
+time_std                     8.4981
+time_sample                  0.0640
+time_sample_draw             0.0039
+time_sample_evaluate         0.0467
+time_direct_exact            0.2996
+time_direct_table            0.0884
+time_direct_std              1.4048
+time_direct_sample           0.0369
+time_direct_sample_draw      0.0020
+time_direct_sample_evaluate  0.0281
+summary_screen               1.0e-02
+production_nsamples_total    176054
+time_MP2_exchange            0.3250
+direct_nsamples_total        47057
+time_MP2_direct              0.4249
+time_MP2_total               0.8595
+screen_done                  1.0e-02
+exchange_energy_screen       4.023047875452e-01
+exchange_energy              4.126399547394e-01
+pyscf_exchange_energy        4.120979116584e-01
+exchange_error               5.420430810324e-04
+exchange_std                 3.956651984843e-04
+direct_energy_screen         5.623571662457e-01
+direct_energy                5.651777906417e-01
+pyscf_direct_energy          5.650771219447e-01
+direct_error                 1.006686969581e-04
+direct_std                   5.228449472372e-05
+
+total_screen                 1.0e-02
+total_nrepeat                1
+total_MP2_energy             -7.177156265439e-01
+pyscf_MP2_energy             -7.180563322311e-01
+total_MP2_error              3.407056872162e-04
+=== done alkane_C4 ===

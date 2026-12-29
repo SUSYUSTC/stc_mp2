@@ -1,0 +1,87 @@
+=== aconf20_8 aug-cc-pvtz ===
+SLURM_JOB_ID 10563648  node hpc-34-06.cm.cluster  mem 65536  cpus 32
+command python -u lt_mp2.py xyz/ACONF20/aconf20_8.xyz aug-cc-pvtz -M 6 8 --save
+xyz/ACONF20/aconf20_8.xyz aug-cc-pvtz -M 6 8 --save
+numpy backend openblas
+setting number of threads to 32
+system                       xyz/ACONF20/aconf20_8.xyz
+basis                        aug-cc-pvtz
+charge                       0
+frozen_core                  True
+quadrature_M                 6 8
+save                         True
+directory                    data_MP2/aconf20_8_aug-cc-pvtz_chg0
+auxbasis_corr                {'C': 'aug-cc-pvtz-ri', 'H': 'aug-cc-pvtz-ri'}
+nthreads                     32
+nocc                         61
+nvir                         1805
+naux                         4052
+nj_block                     61
+Rov size (MB)                3403.8
+quadrature_minimax_error_M6  1.768661088936e-05
+grid_M6                      1.930064031174e-02 5.073862437041e-02
+grid_M6                      1.135351716567e-01 1.470267397009e-01
+grid_M6                      3.459129809486e-01 3.430176392910e-01
+grid_M6                      8.757422329025e-01 7.711607297307e-01
+grid_M6                      2.049210047021e+00 1.694078844921e+00
+grid_M6                      4.669981604711e+00 3.926421210648e+00
+quadrature_minimax_error_M8  4.749001634163e-07
+grid_M8                      1.426701601151e-02 3.707371962376e-02
+grid_M8                      7.947611513736e-02 9.652093912020e-02
+grid_M8                      2.178277135303e-01 1.881510984062e-01
+grid_M8                      4.793118713629e-01 3.512042717523e-01
+grid_M8                      9.653082104698e-01 6.508559219716e-01
+grid_M8                      1.862550562577e+00 1.198413718863e+00
+grid_M8                      3.518171104539e+00 2.226089657996e+00
+grid_M8                      6.709873726250e+00 4.534788616432e+00
+time_DF_transform            15.8676
+progress_i                   6/61 1.9s
+progress_i                   12/61 5.4s
+progress_i                   18/61 9.9s
+progress_i                   24/61 14.9s
+progress_i                   30/61 21.2s
+progress_i                   36/61 28.7s
+progress_i                   42/61 37.3s
+progress_i                   48/61 47.5s
+progress_i                   54/61 58.6s
+progress_i                   60/61 70.4s
+time_pair_gemm               42.2549
+time_pairs                   72.4224
+pair_gemm_GFLOPs             1181.6
+
+E_mp2_df                     -3.582226280782e+00
+E_exchange_df                1.978391773697e+00
+E_direct_df                  2.780309027239e+00
+E_exchange_pyscf             1.978391773697e+00
+E_direct_pyscf               2.780309027240e+00
+E_exchange_df_minus_pyscf    -2.817746036499e-13
+E_direct_df_minus_pyscf      -6.834532939592e-13
+
+beta_M6                      1.930064031174e-02 J 5.418701895675e-01 K 4.067640809028e-01
+beta_M6                      1.135351716567e-01 J 9.663850007443e-01 K 7.053655197081e-01
+beta_M6                      3.459129809486e-01 J 8.564981430098e-01 K 5.947279860771e-01
+beta_M6                      8.757422329025e-01 J 3.676855416021e-01 K 2.415177607553e-01
+beta_M6                      2.049210047021e+00 J 4.719960239384e-02 K 2.960152096866e-02
+beta_M6                      4.669981604711e+00 J 6.681997717261e-04 K 4.125650385465e-04
+E_mp2_lt_M6                  -3.582223920728e+00
+E_exchange_lt_M6             1.978389433451e+00
+E_direct_lt_M6               2.780306677089e+00
+E_exchange_lt_minus_df_M6    -2.340246165300e-06
+E_direct_lt_minus_df_M6      -2.350150044794e-06
+ltmp2_file                   data_MP2/aconf20_8_aug-cc-pvtz_chg0/ltmp2_fc_M6.txt
+
+beta_M8                      1.426701601151e-02 J 4.072499360236e-01 K 3.062111327422e-01
+beta_M8                      7.947611513736e-02 J 7.498295979884e-01 K 5.525699070764e-01
+beta_M8                      2.178277135303e-01 J 7.759070743068e-01 K 5.520624095553e-01
+beta_M8                      4.793118713629e-01 J 5.504561733077e-01 K 3.749458670007e-01
+beta_M8                      9.653082104698e-01 J 2.431910803107e-01 K 1.588292185997e-01
+beta_M8                      1.862550562577e+00 J 5.052002973379e-02 K 3.182786510733e-02
+beta_M8                      3.518171104539e+00 J 3.129829459778e-03 K 1.929386965544e-03
+beta_M8                      6.709873726250e+00 J 2.537616753332e-05 K 1.603118389261e-05
+E_mp2_lt_M8                  -3.582226376365e+00
+E_exchange_lt_M8             1.978391818231e+00
+E_direct_lt_M8               2.780309097298e+00
+E_exchange_lt_minus_df_M8    4.453436308616e-08
+E_direct_lt_minus_df_M8      7.005897106893e-08
+ltmp2_file                   data_MP2/aconf20_8_aug-cc-pvtz_chg0/ltmp2_fc_M8.txt
+=== done aconf20_8 ===

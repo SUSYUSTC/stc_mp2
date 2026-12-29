@@ -1,0 +1,114 @@
+=== BN_4x4 cc-pvtz ===
+SLURM_JOB_ID 6557244  node hpc-35-02.cm.cluster  mem 32768  cpus 8
+command python -u laplace_mp2_exchange_stc.py lattice/BN_4x4.xyz cc-pvtz 3e-4 -direct_error 1e-4 -direct_screen 0.005 -M 6 -screens 0.01 -verbose 2 --group_aux -std_tol 0.03 -stdp 1.4 --vir_oao --rov_incore
+lattice/BN_4x4.xyz cc-pvtz 3e-4 -direct_error 1e-4 -direct_screen 0.005 -M 6 -screens 0.01 -verbose 2 --group_aux -std_tol 0.03 -stdp 1.4 --vir_oao --rov_incore
+numpy backend openblas
+setting number of threads to 8
+system                       lattice/BN_4x4.xyz
+basis                        cc-pvtz
+orbital                      PM
+target_error                 3.000000000000e-04
+direct_error                 1.000000000000e-04
+direct_screen                0.005
+quadrature_M                 6
+quadrature_a                 5.000000e-01
+quadrature                   minimax
+pilot_nsamples               10000
+std_tol                      3.000000e-02
+std_nrun                     16
+screens                      0.01
+stdp                         1.400000e+00
+batch_size                   20000000
+warmup_nsamples              1000000
+min_nsamples                 10
+block_size                   None
+group_aux                    True
+numba_group_evaluation       True
+vir_oao                      True
+rhalf_dir                    None
+std_only                     False
+warmup_compile               True
+compile_dynamic              True
+aux_sectors                  81x48 30x18
+scf_chkfile                  data_MP2/BN_4x4_cc-pvtz_chg0/RHF.chk
+dfmp2_file                   data_MP2/BN_4x4_cc-pvtz_chg0/dfmp2_fc.txt
+auxbasis_corr                {'N': 'cc-pvtz-ri', 'B': 'cc-pvtz-ri', 'H': 'cc-pvtz-ri'}
+nao                          1692
+ncore                        48
+nocc                         105
+nvir                         1539
+naux                         4428
+Rov size (MB)                5459.2
+0 6.334678148209342 inf
+1 5.467958005485677 inf
+2 3.7320074573837516 inf
+3 2.931347285759067 inf
+4 1.7216778621025668 inf
+5 1.7010023120138271 0.4521409770395426
+6 1.700967482951583 0.3541397137638948
+7 1.700967309937063 0.2512017615983276
+8 1.7009673090302115 0.004856392349478282
+9 1.7009673090302115 8.221095363953001e-06
+time_localization            3.6390
+quadrature_range             3.145420669507e+01
+quadrature_minimax_error     8.131173274917e-06
+R_shape                      (4428, 105, 1692)
+Rov size (MB)                6001.9
+Rov file                     in memory
+time_DF_transform            63.2966
+time_warmup_compile          26.8194
+beta   0.0245  screen  1.0e-02  nsamples 1.205e+07  nvir_per_occ  124.770  direct     0.0000  exact     0.6275  table     0.6391  std     5.3876  prod     0.8128  draw     0.1448  evaluate     0.5687  sigma 4.941417e-01
+beta   0.0245  screen  1.0e-02  direct nsamples 1.378e+07  exact     1.3443  table     0.5127  std     0.3678  prod     0.9640  draw     0.1994  evaluate     0.6488  sigma 8.806829e-02
+beta   0.1408  screen  1.0e-02  nsamples 1.674e+07  nvir_per_occ  134.136  direct     0.0000  exact     0.6984  table     0.6405  std     5.5775  prod     1.1118  draw     0.1878  evaluate     0.7877  sigma 7.307432e-01
+beta   0.1408  screen  1.0e-02  direct nsamples 1.646e+07  exact     1.4333  table     0.5045  std     0.4326  prod     1.1269  draw     0.2097  evaluate     0.7789  sigma 1.207526e-01
+beta   0.4095  screen  1.0e-02  nsamples 1.599e+07  nvir_per_occ  131.998  direct     0.0000  exact     0.7984  table     0.6577  std     3.8464  prod     1.0606  draw     0.1777  evaluate     0.7515  sigma 6.253171e-01
+beta   0.4095  screen  1.0e-02  direct nsamples 1.712e+07  exact     1.2845  table     0.4604  std     0.1357  prod     1.1358  draw     0.2230  evaluate     0.7657  sigma 1.078304e-01
+beta   0.9796  screen  1.0e-02  nsamples 1.177e+07  nvir_per_occ  115.293  direct     0.0000  exact     0.5582  table     0.6667  std     0.6593  prod     0.8504  draw     0.1491  evaluate     0.5972  sigma 3.564466e-01
+beta   0.9796  screen  1.0e-02  direct nsamples 1.481e+07  exact     1.1601  table     0.4397  std     0.1464  prod     1.0274  draw     0.2192  evaluate     0.6834  sigma 6.663259e-02
+beta   2.1719  screen  1.0e-02  nsamples 3.965e+06  nvir_per_occ   72.717  direct     0.0000  exact     0.2244  table     0.6385  std     0.9800  prod     0.2765  draw     0.0479  evaluate     0.2096  sigma 9.786943e-02
+beta   2.1719  screen  1.0e-02  direct nsamples 9.468e+06  exact     0.8055  table     0.4578  std     0.1376  prod     0.6237  draw     0.1154  evaluate     0.4516  sigma 2.520412e-02
+beta   4.7251  screen  1.0e-02  nsamples 1.690e+05  nvir_per_occ   12.096  direct     0.0000  exact     0.0110  table     0.5657  std     0.4527  prod     0.0349  draw     0.0036  evaluate     0.0284  sigma 5.385872e-03
+beta   4.7251  screen  1.0e-02  direct nsamples 1.613e+06  exact     0.3063  table     0.4529  std     0.1451  prod     0.1327  draw     0.0210  evaluate     0.1025  sigma 2.773727e-03
+time_laplace_transform       49.2741
+time_direct                  0.0000
+
+screen_started               1.0e-02
+screen_nvir_per_occ_avg      9.850155e+01
+time_build_screen            0.7038
+time_table                   3.8082
+time_sampler                 0.4523
+time_exact                   2.9179
+time_std                     16.9035
+time_sample                  4.1470
+time_sample_draw             0.7110
+time_sample_evaluate         2.9431
+time_direct_exact            6.3340
+time_direct_table            2.8281
+time_direct_std              1.3653
+time_direct_sample           5.0104
+time_direct_sample_draw      0.9876
+time_direct_sample_evaluate  3.4309
+summary_screen               1.0e-02
+production_nsamples_total    60683012
+time_MP2_exchange            12.0291
+direct_nsamples_total        73238775
+time_MP2_direct              14.1725
+time_MP2_total               75.4758
+screen_done                  1.0e-02
+exchange_energy_screen       3.136364654754e+00
+exchange_energy              3.298673054215e+00
+pyscf_exchange_energy        3.298692185907e+00
+exchange_error               -1.913169166023e-05
+exchange_std                 3.025950116038e-04
+direct_energy_screen         5.027848143549e+00
+direct_energy                5.106156112111e+00
+pyscf_direct_energy          5.106169577067e+00
+direct_error                 -1.346495614563e-05
+direct_std                   4.990434637521e-05
+
+total_screen                 1.0e-02
+total_nrepeat                1
+total_MP2_energy             -6.913639170006e+00
+pyscf_MP2_energy             -6.913646968226e+00
+total_MP2_error              7.798219630928e-06
+=== done BN_4x4 ===

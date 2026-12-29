@@ -1,0 +1,3 @@
+E_mp2_pyscf                  -2.809390545827e+00
+E_exchange_pyscf             1.556960321709e+00
+E_direct_pyscf               2.183175433768e+00

@@ -1,0 +1,93 @@
+=== alkane_C8 cc-pvtz ===
+SLURM_JOB_ID 66832416  node hpc-35-04.cm.cluster  mem 24576  cpus 8
+lattice/alkane_C8.xyz cc-pvtz --save
+numpy backend openblas
+setting number of threads to 8
+system                       lattice/alkane_C8.xyz
+basis                        cc-pvtz
+charge                       0
+nao                          492
+nocc                         33
+save                         True
+outcore                      False
+max_cycle                    None
+max_memory_MB                22118
+directory                    data_MP2/alkane_C8_cc-pvtz_chg0
+DF build time 1.8719298839569092
+
+
+******** <class 'pyscf.df.df_jk.DFRHF'> ********
+method = DFRHF
+initial guess = minao
+damping factor = 0
+level_shift factor = 0
+DIIS = <class 'pyscf.scf.diis.CDIIS'>
+diis_start_cycle = 1
+diis_space = 8
+diis_damp = 0
+SCF conv_tol = 1e-09
+SCF conv_tol_grad = None
+SCF max_cycles = 50
+direct_scf = False
+chkfile to save SCF result = data_MP2/alkane_C8_cc-pvtz_chg0/RHF.chk
+max_memory 22118 MB (current use 2256 MB)
+Set gradient conv threshold to 3.16228e-05
+Initial guess from minao.
+init E= -314.921697168074
+    CPU time for initialize scf      8.39 sec, wall time      1.10 sec
+  HOMO = -0.298160225874554  LUMO = 0.0963334017917264  gap/eV = 10.73472
+cycle= 1 E= -313.464504635419  delta_E= 1.46  |g|= 0.465  |ddm|= 2.91
+    CPU time for cycle= 1      8.68 sec, wall time      1.11 sec
+  HOMO = -0.425394221431521  LUMO = 0.135818952499385  gap/eV = 15.27139
+cycle= 2 E= -313.539975962071  delta_E= -0.0755  |g|= 0.124  |ddm|= 0.397
+    CPU time for cycle= 2      8.31 sec, wall time      1.05 sec
+  HOMO = -0.406851383021543  LUMO = 0.143169651073802  gap/eV = 14.96683
+cycle= 3 E= -313.545719693529  delta_E= -0.00574  |g|= 0.0339  |ddm|= 0.137
+    CPU time for cycle= 3      9.51 sec, wall time      1.21 sec
+  HOMO = -0.420376425733052  LUMO = 0.141352409138859  gap/eV = 15.28542
+cycle= 4 E= -313.54605412018  delta_E= -0.000334  |g|= 0.0053  |ddm|= 0.0344
+    CPU time for cycle= 4      8.38 sec, wall time      1.06 sec
+  HOMO = -0.419956858976473  LUMO = 0.141568266981237  gap/eV = 15.27988
+cycle= 5 E= -313.546066497895  delta_E= -1.24e-05  |g|= 0.000987  |ddm|= 0.00729
+    CPU time for cycle= 5      8.18 sec, wall time      1.05 sec
+  HOMO = -0.42015583711397  LUMO = 0.141551432675989  gap/eV = 15.28483
+cycle= 6 E= -313.54606699465  delta_E= -4.97e-07  |g|= 0.000303  |ddm|= 0.00189
+    CPU time for cycle= 6      9.07 sec, wall time      1.17 sec
+  HOMO = -0.420191843175674  LUMO = 0.141549016174495  gap/eV = 15.28575
+cycle= 7 E= -313.54606703015  delta_E= -3.55e-08  |g|= 8.04e-05  |ddm|= 0.000443
+    CPU time for cycle= 7      7.50 sec, wall time      0.96 sec
+  HOMO = -0.420196057548887  LUMO = 0.141548668200407  gap/eV = 15.28585
+cycle= 8 E= -313.546067033223  delta_E= -3.07e-09  |g|= 1.21e-05  |ddm|= 0.000171
+    CPU time for cycle= 8      8.46 sec, wall time      1.08 sec
+  HOMO = -0.42019704437457  LUMO = 0.141548315407025  gap/eV = 15.28587
+cycle= 9 E= -313.546067033283  delta_E= -5.99e-11  |g|= 3.52e-06  |ddm|= 2.55e-05
+    CPU time for cycle= 9      8.37 sec, wall time      1.06 sec
+  HOMO = -0.420196874168965  LUMO = 0.141548331398356  gap/eV = 15.28587
+Extra cycle  E= -313.546067033287  delta_E= -4.32e-12  |g|= 1.65e-06  |ddm|= 5.53e-06
+    CPU time for scf_cycle     90.83 sec, wall time     11.61 sec
+    CPU time for SCF     90.83 sec, wall time     11.61 sec
+converged SCF energy = -313.546067033287
+time_scf                     13.4925
+auxbasis_scf                 None
+naux_scf                     1172
+scf_converged                True
+scf_energy                   -3.135460670333e+02
+scf_chkfile                  data_MP2/alkane_C8_cc-pvtz_chg0/RHF.chk
+lattice/alkane_C8.xyz cc-pvtz --save
+numpy backend openblas
+setting number of threads to 8
+system                       lattice/alkane_C8.xyz
+basis                        cc-pvtz
+charge                       0
+frozen_core                  True
+ncore                        8
+save                         True
+directory                    data_MP2/alkane_C8_cc-pvtz_chg0
+scf_energy                   -3.135460670333e+02
+auxbasis_corr                {'C': 'cc-pvtz-ri', 'H': 'cc-pvtz-ri'}
+time_dfmp2                   1.4855
+E_mp2_pyscf                  -1.415132477950e+00
+E_exchange_pyscf             7.937185584444e-01
+E_direct_pyscf               1.104425518197e+00
+dfmp2_file                   data_MP2/alkane_C8_cc-pvtz_chg0/dfmp2_fc.txt
+=== done alkane_C8 ===

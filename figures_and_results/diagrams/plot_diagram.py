@@ -29,8 +29,9 @@ index_kwargs = {'ha': 'center', 'va': 'center', 'fontsize': 22, 'color': 'k'}
 cond_kwargs = {'ha': 'center', 'va': 'center', 'fontsize': 18, 'color': '#555555'}
 
 l = 1.6
-BL, BR = (-l, -l), (l, -l)
-TL, TR = (-l, l), (l, l)
+ly = 1.15            # vertical half-size: the panels are flattened to save height
+BL, BR = (-l, -ly), (l, -ly)
+TL, TR = (-l, ly), (l, ly)
 sep = 0.13          # half-separation of a double bond
 
 
@@ -50,19 +51,19 @@ def draw_J(ax):
     d.line(BL, TL, preset='bond')                                      # x
     d.line(BR, TR, preset='bond')                                      # y
     for off in (-sep, sep):
-        d.line((-l, -l + off), (l, -l + off), preset='bond')           # i and a
-        d.line((-l, l + off), (l, l + off), preset='bond')             # j and b
+        d.line((-l, -ly + off), (l, -ly + off), preset='bond')           # i and a
+        d.line((-l, ly + off), (l, ly + off), preset='bond')             # j and b
     for p in [BL, BR, TL, TR]:
         d.circle(p, radius=r, preset='center')
         ax.text(*p, "$\\tilde{\\boldsymbol{R}}$", **text_kwargs)
 
     ax.text(-l - 0.3, 0, "$P$", **index_kwargs)
     ax.text(l + 0.3, 0, "$Q$", **index_kwargs)
-    ax.text(0, -l - sep - 0.3, "$i$", **index_kwargs)
-    ax.text(0, -l + sep + 0.3, "$a$", **index_kwargs)
-    ax.text(0, l + sep + 0.3, "$j$", **index_kwargs)
-    ax.text(0, l - sep - 0.3, "$b$", **index_kwargs)
-    return limits(ax, 0.5, 0.5, 0.7, 0.7)
+    ax.text(0, -ly - sep - 0.3, "$i$", **index_kwargs)
+    ax.text(0, -ly + sep + 0.3, "$a$", **index_kwargs)
+    ax.text(0, ly + sep + 0.3, "$j$", **index_kwargs)
+    ax.text(0, ly - sep - 0.3, "$b$", **index_kwargs)
+    return limits(ax, 0.5, 0.5, 0.5, 0.5)
 
 
 def draw_K(ax):
@@ -76,20 +77,61 @@ def draw_K(ax):
 
     ax.text(-l - 0.3, 0, "$P$", **index_kwargs)
     ax.text(l + 0.3, 0, "$Q$", **index_kwargs)
-    ax.text(0, -l - 0.3, "$a$", **index_kwargs)
-    ax.text(0, l + 0.3, "$b$", **index_kwargs)
+    ax.text(0, -ly - 0.3, "$a$", **index_kwargs)
+    ax.text(0, ly + 0.3, "$b$", **index_kwargs)
     ax.text(0.55, 0.05, "$i$", **index_kwargs)
     ax.text(-0.55, 0.05, "$j$", **index_kwargs)
     return limits(ax, 0.5, 0.5, 0.45, 0.45)
 
 
-def draw_guide(ax):
+def draw_guide_J(ax):
+    # The lower-right tensor R_iaQ is split into an A and a B factor (dashed outline),
+    # which opens the ring into the chain ia -> P -> jb -> Q.
+    d = schematic.Drawing(presets=presets, ax=ax)
+    s = 0.68
+    A_R, C_R = (l, -ly), (l + s, -ly + s)
+
+    d.line(BL, TL, preset='bond')          # P
+    d.line(C_R, TR, preset='bond')         # Q
+    for off in (-sep, sep):
+        d.line((-l, -ly + off), (l, -ly + off), preset='bond')           # i and a
+        d.line((-l, ly + off), (l, ly + off), preset='bond')             # j and b
+
+    centre = (0.5 * (A_R[0] + C_R[0]), 0.5 * (A_R[1] + C_R[1]))
+    span = np.hypot(A_R[0] - C_R[0], A_R[1] - C_R[1])
+    ax.add_patch(Ellipse(centre, span + 2 * r + 0.24, 2 * r + 0.24, angle=45,
+                         fill=False, linestyle=(0, (4, 3)), linewidth=1.8,
+                         edgecolor='0.35', zorder=5))
+
+    for p in [BL, TL, TR]:
+        d.circle(p, radius=r, preset='center')
+        ax.text(*p, "$|\\tilde{\\boldsymbol{R}}|$", **text_kwargs)
+    d.circle(A_R, radius=r, preset='B')
+    ax.text(*A_R, "$\\boldsymbol{A}$", **text_kwargs)
+    d.circle(C_R, radius=r, preset='C')
+    ax.text(*C_R, "$\\boldsymbol{B}$", **text_kwargs)
+
+    ax.text(-l - 0.3, 0, "$P$", **index_kwargs)
+    ax.text(l + 0.55, 0.45, "$Q$", **index_kwargs)
+    ax.text(0, -ly - sep - 0.3, "$i$", **index_kwargs)
+    ax.text(0, -ly + sep + 0.3, "$a$", **index_kwargs)
+    ax.text(0, ly + sep + 0.3, "$j$", **index_kwargs)
+    ax.text(0, ly - sep - 0.3, "$b$", **index_kwargs)
+
+    ax.text(-l - 1.1, 0, "$p(P|ia)$", **cond_kwargs)
+    ax.text(l + 1.35, 0.45, "$p(Q|jb)$", **cond_kwargs)
+    ax.text(0, -ly - 0.85, "$p(ia)$", **cond_kwargs)
+    ax.text(0, ly + 0.85, "$p(jb|P)$", **cond_kwargs)
+    return limits(ax, 1.15, 1.15, 0.85, 0.85)
+
+
+def draw_guide_K(ax):
     # The two upper tensors are each split into an A and a C factor (dashed outlines);
     # the occupied pair is enumerated exactly, which leaves a tree.
     d = schematic.Drawing(presets=presets, ax=ax)
     s = 0.68
-    A_L, C_L = (-l, l), (-l - s, l - s)
-    A_R, C_R = (l, l), (l + s, l - s)
+    A_L, C_L = (-l, ly), (-l - s, ly - s)
+    A_R, C_R = (l, ly), (l + s, ly - s)
 
     d.line(C_L, BL, preset='bond')         # x
     d.line(C_R, BR, preset='bond')         # y
@@ -115,49 +157,94 @@ def draw_guide(ax):
         d.circle(p, radius=r, preset='C')
         ax.text(*p, "$\\boldsymbol{B}$", **text_kwargs)
 
-    ax.text(-l - 0.65, -0.15, "$P$", **index_kwargs)
-    ax.text(l + 0.65, -0.15, "$Q$", **index_kwargs)
-    ax.text(0, -l - 0.3, "$a$", **index_kwargs)
-    ax.text(0, l + 0.3, "$b$", **index_kwargs)
+    ax.text(-l - 0.55, -0.4, "$P$", **index_kwargs)
+    ax.text(l + 0.55, -0.4, "$Q$", **index_kwargs)
+    ax.text(0, -ly - 0.3, "$a$", **index_kwargs)
+    ax.text(0, ly + 0.3, "$b$", **index_kwargs)
     ax.text(0.55, 0.05, "$i$", **index_kwargs)
     ax.text(-0.55, 0.05, "$j$", **index_kwargs)
 
-    ax.text(-l - 1.45, -0.15, "$p(P|ia)$", **cond_kwargs)
-    ax.text(l + 1.45, -0.15, "$p(Q|ja)$", **cond_kwargs)
-    ax.text(0, -l - 0.75, "$p(a|ij)$", **cond_kwargs)
-    ax.text(0, l + 0.75, "$p(b|ij)$", **cond_kwargs)
+    ax.text(-l - 1.35, -0.4, "$p(P|ia)$", **cond_kwargs)
+    ax.text(l + 1.35, -0.4, "$p(Q|ja)$", **cond_kwargs)
+    ax.text(0, -ly - 0.75, "$p(a|ij)$", **cond_kwargs)
+    ax.text(0, ly + 0.75, "$p(b|ij)$", **cond_kwargs)
     ax.text(0, -0.75, "$p(ij)$", **cond_kwargs)
-    return limits(ax, 1.15, 1.15, 1.0, 1.0)
+    return limits(ax, 1.15, 1.15, 0.85, 0.85)
+
+
+def draw_factor(ax):
+    # |R_ia^P| ~ A_ia B^P: the tensor with its two bonds, and the two factors that each
+    # keep one of them.
+    d = schematic.Drawing(presets=presets, ax=ax)
+    R0, A0, B0 = (0.0, 0.0), (2.6, 0.0), (3.9, 0.0)
+    d.line((R0[0] - 0.95, R0[1]), R0, preset='bond')          # ia
+    d.line(R0, (R0[0] + 0.95, R0[1]), preset='bond')          # P
+    d.line((A0[0] - 0.95, A0[1]), A0, preset='bond')          # ia
+    d.line(B0, (B0[0] + 0.95, B0[1]), preset='bond')          # P
+    d.circle(R0, radius=r, preset='center')
+    ax.text(*R0, "$|\\tilde{\\boldsymbol{R}}|$", **text_kwargs)
+    d.circle(A0, radius=r, preset='B')
+    ax.text(*A0, "$\\boldsymbol{A}$", **text_kwargs)
+    d.circle(B0, radius=r, preset='C')
+    ax.text(*B0, "$\\boldsymbol{B}$", **text_kwargs)
+    ax.text(R0[0] - 0.75, 0.32, "$ia$", **index_kwargs)
+    ax.text(R0[0] + 0.75, 0.32, "$P$", **index_kwargs)
+    ax.text(A0[0] - 0.75, 0.32, "$ia$", **index_kwargs)
+    ax.text(B0[0] + 0.75, 0.32, "$P$", **index_kwargs)
+    ax.text(1.3, 0.0, "$\\approx$", ha='center', va='center', fontsize=30)
+    return limits(ax, 0.3, 0.3, 0.3, 0.3)
 
 
 # ---------------------------------------------------------------- assemble
+# J -> loop-broken J on top, K -> loop-broken K below; the factorization that the
+# arrows stand for sits between the two arrows.
 scale = 0.85            # inches per data unit
-gap = 0.25              # inches between panels
+gap_v = -0.2            # inches between the two rows (they may touch: the middle column is empty there)
+mid_w = 4.4             # inches of the middle column (arrows and factorization)
+label_h = 0.0           # no row labels; the caption names the panels
+scale_f = 0.7           # the factorization is drawn smaller
 
 fig = plt.figure()
-axes = [fig.add_axes([0, 0, 1, 1]) for _ in range(3)]
-lims = [draw_J(axes[0]), draw_K(axes[1]), draw_guide(axes[2])]
-
-widths = [(x1 - x0) * scale for x0, x1, y0, y1 in lims]
-heights = [(y1 - y0) * scale for x0, x1, y0, y1 in lims]
-total_w = sum(widths) + 2 * gap
-total_h = max(heights) + 0.45
+axes = [fig.add_axes([0, 0, 1, 1]) for _ in range(5)]
+lims = [draw_J(axes[0]), draw_guide_J(axes[1]), draw_K(axes[2]), draw_guide_K(axes[3]), draw_factor(axes[4])]
+w = [(x1 - x0) * scale for x0, x1, y0, y1 in lims]
+h = [(y1 - y0) * scale for x0, x1, y0, y1 in lims]
+w[4] *= scale_f / scale
+h[4] *= scale_f / scale
+col_l = max(w[0], w[2])
+col_r = max(w[1], w[3])
+row_t = max(h[0], h[1]) + label_h
+row_b = max(h[2], h[3]) + label_h
+total_w = col_l + mid_w + col_r
+total_h = row_t + gap_v + row_b
 fig.set_size_inches(total_w, total_h, forward=True)
 
-titles = ['Direct term $J$', 'Exchange term $K$', 'STC loop-breaking of the exchange $K$']
 
-left = 0.0
-for ax, lim, w, h, lab, title in zip(axes, lims, widths, heights, 'abc', titles):
+def place(ax, lim, wi, hi, x_center, y_center):
     ax.set_xlim(lim[0], lim[1])
     ax.set_ylim(lim[2], lim[3])
-    ax.set_position([left / total_w, (total_h - h) / 2 / total_h, w / total_w, h / total_h])
+    ax.set_position([(x_center - wi / 2) / total_w, (y_center - hi / 2) / total_h, wi / total_w, hi / total_h])
     ax.set_axis_off()
-    fig.text(left / total_w + 0.005, 0.99, f"({lab})", fontsize=20,
-             fontweight='bold', va='top', ha='left')
-    fig.text((left + 0.5 * w) / total_w, 0.99, title, fontsize=22,
-             va='top', ha='center')
-    left += w + gap
 
-fig.savefig("diagram.png", dpi=200)
-fig.savefig("diagram.pdf")
+
+yc_t = total_h - label_h - (row_t - label_h) / 2
+yc_b = (row_b - label_h) / 2
+xc_l = col_l / 2
+xc_r = col_l + mid_w + col_r / 2
+place(axes[0], lims[0], w[0], h[0], xc_l, yc_t)
+place(axes[1], lims[1], w[1], h[1], xc_r, yc_t)
+place(axes[2], lims[2], w[2], h[2], xc_l, yc_b)
+place(axes[3], lims[3], w[3], h[3], xc_r, yc_b)
+place(axes[4], lims[4], w[4], h[4], col_l + mid_w / 2, total_h / 2)
+
+for yc in [yc_t, yc_b]:
+    fig.patches.append(mpl.patches.FancyArrowPatch(
+        ((col_l + 0.25) / total_w, yc / total_h), ((col_l + mid_w - 0.25) / total_w, yc / total_h),
+        transform=fig.transFigure, arrowstyle='-|>', mutation_scale=30, linewidth=2.5, color='0.3'))
+fig.text((col_l + mid_w / 2) / total_w, (yc_t + 0.35) / total_h, 'loop breaking', fontsize=20,
+         ha='center', va='bottom', color='0.3')
+fig.text((col_l + mid_w / 2) / total_w, (yc_b + 0.35) / total_h, 'loop breaking', fontsize=20,
+         ha='center', va='bottom', color='0.3')
+fig.savefig("diagram.png", dpi=200, bbox_inches="tight", pad_inches=0.03)
+fig.savefig("diagram.pdf", bbox_inches="tight", pad_inches=0.03)
 plt.close(fig)

@@ -1,0 +1,106 @@
+=== c_dendrimer_B_cp cc-pvtz ===
+SLURM_JOB_ID 10563756  node hpc-35-13.cm.cluster  mem 307200  cpus 8
+xyz/Ni2021/c_dendrimer_B_cp.xyz cc-pvtz --save
+numpy backend openblas
+setting number of threads to 8
+system                       xyz/Ni2021/c_dendrimer_B_cp.xyz
+basis                        cc-pvtz
+charge                       0
+nao                          3168
+nocc                         129
+save                         True
+outcore                      False
+max_cycle                    None
+max_memory_MB                276480
+directory                    data_MP2/c_dendrimer_B_cp_cc-pvtz_chg0
+DF build time 815.4653427600861
+
+
+******** <class 'pyscf.df.df_jk.DFRHF'> ********
+method = DFRHF
+initial guess = minao
+damping factor = 0
+level_shift factor = 0
+DIIS = <class 'pyscf.scf.diis.CDIIS'>
+diis_start_cycle = 1
+diis_space = 8
+diis_damp = 0
+SCF conv_tol = 1e-09
+SCF conv_tol_grad = None
+SCF max_cycles = 50
+direct_scf = False
+chkfile to save SCF result = data_MP2/c_dendrimer_B_cp_cc-pvtz_chg0/RHF.chk
+max_memory 276480 MB (current use 1266 MB)
+Set gradient conv threshold to 3.16228e-05
+Initial guess from minao.
+init E= -1505.73925922194
+    CPU time for initialize scf   1877.50 sec, wall time    574.21 sec
+  HOMO = -0.208867567308664  LUMO = 0.0312613655839313  gap/eV = 6.53424
+cycle= 1 E= -1495.19762809202  delta_E= 10.5  |g|= 1.22  |ddm|= 7.03
+    CPU time for cycle= 1   1466.06 sec, wall time    566.50 sec
+  HOMO = -0.319316560981862  LUMO = 0.0466256307646  gap/eV = 9.95779
+cycle= 2 E= -1495.61749269071  delta_E= -0.42  |g|= 0.521  |ddm|= 1.28
+    CPU time for cycle= 2   1457.54 sec, wall time    468.35 sec
+  HOMO = -0.30515705792679  LUMO = 0.0469346384035529  gap/eV = 9.58090
+cycle= 3 E= -1495.67153689633  delta_E= -0.054  |g|= 0.207  |ddm|= 0.477
+    CPU time for cycle= 3   1479.39 sec, wall time    505.59 sec
+  HOMO = -0.304098047902439  LUMO = 0.0469579224195768  gap/eV = 9.55272
+cycle= 4 E= -1495.6814808843  delta_E= -0.00994  |g|= 0.0362  |ddm|= 0.218
+    CPU time for cycle= 4   1497.78 sec, wall time    614.05 sec
+  HOMO = -0.305746980704434  LUMO = 0.046971506003242  gap/eV = 9.59796
+cycle= 5 E= -1495.68184703863  delta_E= -0.000366  |g|= 0.00881  |ddm|= 0.0478
+    CPU time for cycle= 5   1467.80 sec, wall time    513.15 sec
+  HOMO = -0.305717382704237  LUMO = 0.0469978509334775  gap/eV = 9.59787
+cycle= 6 E= -1495.68188978791  delta_E= -4.27e-05  |g|= 0.00386  |ddm|= 0.0149
+    CPU time for cycle= 6   1479.40 sec, wall time    572.87 sec
+  HOMO = -0.305632561138735  LUMO = 0.0470002800147992  gap/eV = 9.59563
+cycle= 7 E= -1495.68190094363  delta_E= -1.12e-05  |g|= 0.00194  |ddm|= 0.00693
+    CPU time for cycle= 7   1542.39 sec, wall time    983.88 sec
+  HOMO = -0.305670891743689  LUMO = 0.0470057435549229  gap/eV = 9.59682
+cycle= 8 E= -1495.68190486675  delta_E= -3.92e-06  |g|= 0.000929  |ddm|= 0.00409
+    CPU time for cycle= 8   1486.83 sec, wall time    541.02 sec
+  HOMO = -0.305697906830491  LUMO = 0.0470053140498553  gap/eV = 9.59754
+cycle= 9 E= -1495.68190611635  delta_E= -1.25e-06  |g|= 0.000401  |ddm|= 0.00266
+    CPU time for cycle= 9   1440.82 sec, wall time    469.51 sec
+  HOMO = -0.305687704334791  LUMO = 0.0470061054109204  gap/eV = 9.59729
+cycle= 10 E= -1495.68190630405  delta_E= -1.88e-07  |g|= 0.000147  |ddm|= 0.00107
+    CPU time for cycle= 10   1492.79 sec, wall time    594.20 sec
+  HOMO = -0.305691625723492  LUMO = 0.0470060225423286  gap/eV = 9.59739
+cycle= 11 E= -1495.68190632796  delta_E= -2.39e-08  |g|= 4.69e-05  |ddm|= 0.00045
+    CPU time for cycle= 11   1486.44 sec, wall time    516.83 sec
+  HOMO = -0.305691222175844  LUMO = 0.0470058355132634  gap/eV = 9.59738
+cycle= 12 E= -1495.68190632954  delta_E= -1.58e-09  |g|= 1.73e-05  |ddm|= 0.00011
+    CPU time for cycle= 12   1487.72 sec, wall time    485.16 sec
+  HOMO = -0.305690592180979  LUMO = 0.0470059429268606  gap/eV = 9.59736
+cycle= 13 E= -1495.6819063297  delta_E= -1.56e-10  |g|= 6.23e-06  |ddm|= 3.76e-05
+    CPU time for cycle= 13   1485.05 sec, wall time    480.36 sec
+  HOMO = -0.305690519567439  LUMO = 0.0470058907735913  gap/eV = 9.59736
+Extra cycle  E= -1495.68190632969  delta_E= 7.28e-12  |g|= 4.06e-06  |ddm|= 1.14e-05
+    CPU time for scf_cycle  22626.74 sec, wall time   8438.54 sec
+    CPU time for SCF  22626.81 sec, wall time   8438.62 sec
+converged SCF energy = -1495.68190632969
+time_scf                     9254.2539
+auxbasis_scf                 None
+naux_scf                     7848
+scf_converged                True
+nmo                          3168
+scf_energy                   -1.495681906330e+03
+scf_chkfile                  data_MP2/c_dendrimer_B_cp_cc-pvtz_chg0/RHF.chk
+xyz/Ni2021/c_dendrimer_B_cp.xyz cc-pvtz --save
+numpy backend openblas
+setting number of threads to 8
+system                       xyz/Ni2021/c_dendrimer_B_cp.xyz
+basis                        cc-pvtz
+charge                       0
+frozen_core                  True
+ncore                        36
+save                         True
+directory                    data_MP2/c_dendrimer_B_cp_cc-pvtz_chg0
+scf_energy                   -1.495681906330e+03
+auxbasis_corr                {'O': 'cc-pvtz-ri', 'C': 'cc-pvtz-ri', 'H': 'cc-pvtz-ri', 'GHOST-O': 'cc-pvtz-ri', 'GHOST-C': 'cc-pvtz-ri', 'GHOST-H': 'cc-pvtz-ri'}
+time_dfmp2                   1364.8431
+E_mp2_pyscf                  -6.041767021081e+00
+E_exchange_pyscf             2.990801252633e+00
+E_direct_pyscf               4.516284136857e+00
+dfmp2_file                   data_MP2/c_dendrimer_B_cp_cc-pvtz_chg0/dfmp2_fc.txt
+=== done c_dendrimer_B_cp ===

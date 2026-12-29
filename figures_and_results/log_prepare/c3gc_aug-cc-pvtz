@@ -1,0 +1,16 @@
+=== c3gc aug-cc-pvtz ===
+SLURM_JOB_ID 6252419  node hpc-52-04.cm.cluster  mem 307200  cpus 8
+molecules/c3gc.xyz aug-cc-pvtz --save
+numpy backend openblas
+setting number of threads to 8
+system                       molecules/c3gc.xyz
+basis                        aug-cc-pvtz
+charge                       0
+nao                          4002
+nocc                         239
+save                         True
+outcore                      False
+max_cycle                    None
+max_memory_MB                276480
+directory                    data_MP2/c3gc_aug-cc-pvtz_chg0
+[2026-11-05T03:45:05.380] error: *** JOB 6252419 ON hpc-52-04 CANCELLED AT 2026-11-05T03:45:05 DUE to SIGNAL Terminated ***

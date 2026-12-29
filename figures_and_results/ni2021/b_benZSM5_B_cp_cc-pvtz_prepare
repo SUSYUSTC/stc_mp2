@@ -1,0 +1,94 @@
+=== b_benZSM5_B_cp cc-pvtz ===
+SLURM_JOB_ID 10563751  node hpc-34-16.cm.cluster  mem 307200  cpus 8
+xyz/Ni2021/b_benZSM5_B_cp.xyz cc-pvtz --save
+numpy backend openblas
+setting number of threads to 8
+system                       xyz/Ni2021/b_benZSM5_B_cp.xyz
+basis                        cc-pvtz
+charge                       0
+nao                          3430
+nocc                         21
+save                         True
+outcore                      False
+max_cycle                    None
+max_memory_MB                276480
+directory                    data_MP2/b_benZSM5_B_cp_cc-pvtz_chg0
+DF build time 1132.3605370521545
+
+
+******** <class 'pyscf.df.df_jk.DFRHF'> ********
+method = DFRHF
+initial guess = minao
+damping factor = 0
+level_shift factor = 0
+DIIS = <class 'pyscf.scf.diis.CDIIS'>
+diis_start_cycle = 1
+diis_space = 8
+diis_damp = 0
+SCF conv_tol = 1e-09
+SCF conv_tol_grad = None
+SCF max_cycles = 50
+direct_scf = False
+chkfile to save SCF result = data_MP2/b_benZSM5_B_cp_cc-pvtz_chg0/RHF.chk
+max_memory 276480 MB (current use 1319 MB)
+Set gradient conv threshold to 3.16228e-05
+Initial guess from minao.
+init E= -232.461953626101
+    CPU time for initialize scf   1086.08 sec, wall time    678.18 sec
+  HOMO = -0.251302275120023  LUMO = 0.0289656299463991  gap/eV = 7.62648
+cycle= 1 E= -230.717121576128  delta_E= 1.74  |g|= 0.404  |ddm|= 2.58
+    CPU time for cycle= 1    952.72 sec, wall time    567.73 sec
+  HOMO = -0.35334218209581  LUMO = 0.0320942864144394  gap/eV = 10.48826
+cycle= 2 E= -230.775792640356  delta_E= -0.0587  |g|= 0.106  |ddm|= 0.338
+    CPU time for cycle= 2    979.33 sec, wall time    584.57 sec
+  HOMO = -0.329288780229794  LUMO = 0.032576943194187  gap/eV = 9.84687
+cycle= 3 E= -230.780207747925  delta_E= -0.00442  |g|= 0.0242  |ddm|= 0.127
+    CPU time for cycle= 3   1013.29 sec, wall time    645.08 sec
+  HOMO = -0.336901221016272  LUMO = 0.0324639758307847  gap/eV = 10.05094
+cycle= 4 E= -230.780382273566  delta_E= -0.000175  |g|= 0.00609  |ddm|= 0.0233
+    CPU time for cycle= 4   1013.26 sec, wall time    656.14 sec
+  HOMO = -0.335625586361756  LUMO = 0.0324966234634129  gap/eV = 10.01712
+cycle= 5 E= -230.780393733825  delta_E= -1.15e-05  |g|= 0.00126  |ddm|= 0.00604
+    CPU time for cycle= 5   1077.50 sec, wall time   1083.14 sec
+  HOMO = -0.335631924345716  LUMO = 0.0324931874389732  gap/eV = 10.01719
+cycle= 6 E= -230.780394639602  delta_E= -9.06e-07  |g|= 0.000369  |ddm|= 0.00226
+    CPU time for cycle= 6   1008.71 sec, wall time    786.60 sec
+  HOMO = -0.335630550394827  LUMO = 0.0324961895983152  gap/eV = 10.01724
+cycle= 7 E= -230.780394700471  delta_E= -6.09e-08  |g|= 0.000172  |ddm|= 0.000553
+    CPU time for cycle= 7    961.73 sec, wall time    541.85 sec
+  HOMO = -0.33561843307364  LUMO = 0.0324953220799622  gap/eV = 10.01689
+cycle= 8 E= -230.78039471436  delta_E= -1.39e-08  |g|= 2.02e-05  |ddm|= 0.000284
+    CPU time for cycle= 8   1017.42 sec, wall time    676.68 sec
+  HOMO = -0.335617590391434  LUMO = 0.0324953459432709  gap/eV = 10.01686
+cycle= 9 E= -230.780394714751  delta_E= -3.92e-10  |g|= 6e-06  |ddm|= 5e-05
+    CPU time for cycle= 9    967.26 sec, wall time    535.54 sec
+  HOMO = -0.335617298742742  LUMO = 0.0324953540003032  gap/eV = 10.01686
+Extra cycle  E= -230.780394714797  delta_E= -4.55e-11  |g|= 3.78e-06  |ddm|= 1.04e-05
+    CPU time for scf_cycle  11021.66 sec, wall time   7261.30 sec
+    CPU time for SCF  11021.74 sec, wall time   7261.39 sec
+converged SCF energy = -230.780394714797
+time_scf                     8393.8085
+auxbasis_scf                 None
+naux_scf                     9752
+scf_converged                True
+nmo                          3430
+scf_energy                   -2.307803947148e+02
+scf_chkfile                  data_MP2/b_benZSM5_B_cp_cc-pvtz_chg0/RHF.chk
+xyz/Ni2021/b_benZSM5_B_cp.xyz cc-pvtz --save
+numpy backend openblas
+setting number of threads to 8
+system                       xyz/Ni2021/b_benZSM5_B_cp.xyz
+basis                        cc-pvtz
+charge                       0
+frozen_core                  True
+ncore                        6
+save                         True
+directory                    data_MP2/b_benZSM5_B_cp_cc-pvtz_chg0
+scf_energy                   -2.307803947148e+02
+auxbasis_corr                {'GHOST-O': 'cc-pvtz-ri', 'H': 'cc-pvtz-ri', 'GHOST-H': 'cc-pvtz-ri', 'GHOST-Si': 'cc-pvtz-ri', 'C': 'cc-pvtz-ri', 'GHOST-Al': 'cc-pvtz-ri'}
+time_dfmp2                   311.2962
+E_mp2_pyscf                  -9.518705012957e-01
+E_exchange_pyscf             4.755301183923e-01
+E_direct_pyscf               7.137003098440e-01
+dfmp2_file                   data_MP2/b_benZSM5_B_cp_cc-pvtz_chg0/dfmp2_fc.txt
+=== done b_benZSM5_B_cp ===

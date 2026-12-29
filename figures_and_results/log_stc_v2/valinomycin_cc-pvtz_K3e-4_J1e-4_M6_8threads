@@ -1,0 +1,119 @@
+=== valinomycin cc-pvtz ===
+SLURM_JOB_ID 6297212  node hpc-35-02.cm.cluster  mem 139264  cpus 8
+command python -u laplace_mp2_exchange_stc.py molecules/valinomycin.xyz cc-pvtz 3e-4 -direct_error 1e-4 -direct_screen 0.005 -M 6 -screens 0.01 -verbose 2 --group_aux -std_tol 0.03 -stdp 1.4 --vir_oao
+molecules/valinomycin.xyz cc-pvtz 3e-4 -direct_error 1e-4 -direct_screen 0.005 -M 6 -screens 0.01 -verbose 2 --group_aux -std_tol 0.03 -stdp 1.4 --vir_oao
+numpy backend openblas
+setting number of threads to 8
+system                       molecules/valinomycin.xyz
+basis                        cc-pvtz
+orbital                      PM
+target_error                 3.000000000000e-04
+direct_error                 1.000000000000e-04
+direct_screen                0.005
+quadrature_M                 6
+quadrature_a                 5.000000e-01
+quadrature                   minimax
+pilot_nsamples               10000
+std_tol                      3.000000e-02
+std_nrun                     16
+screens                      0.01
+stdp                         1.400000e+00
+batch_size                   20000000
+warmup_nsamples              1000000
+min_nsamples                 10
+block_size                   None
+group_aux                    True
+numba_group_evaluation       True
+vir_oao                      True
+rhalf_dir                    None
+warmup_compile               True
+compile_dynamic              True
+aux_sectors                  81x78 30x90
+scf_chkfile                  data_MP2/valinomycin_cc-pvtz_chg0/RHF.chk
+dfmp2_file                   data_MP2/valinomycin_cc-pvtz_chg0/dfmp2_fc.txt
+auxbasis_corr                {'H': 'cc-pvtz-ri', 'N': 'cc-pvtz-ri', 'C': 'cc-pvtz-ri', 'O': 'cc-pvtz-ri'}
+nao                          3600
+ncore                        78
+nocc                         222
+nvir                         3300
+naux                         9018
+Rov size (MB)                50404.3
+0 29.359977083935377 inf
+1 17.322890413012573 inf
+2 4.032912895889723 inf
+3 2.853043131868162 inf
+4 2.651535084113533 inf
+5 2.6198584421738076 0.9730196645299304
+6 2.613327357651144 0.18500280049081655
+7 2.6109428516841433 0.03475988810227475
+8 2.609343172088529 0.005983127117767972
+9 2.607338540729984 0.0016536176891519655
+10 2.6059386834658653 0.0009998739943725622
+11 2.605309095778779 0.0008068839439946382
+12 2.6050313566491923 0.0006098481360144484
+13 2.6049433568057907 0.00033952195328566733
+14 2.604887172874186 0.00014839617002247623
+15 2.6048453586100777 6.338556250118382e-05
+time_localization            21.5506
+quadrature_range             3.658647318345e+01
+quadrature_minimax_error     1.091295220979e-05
+R_shape                      (9018, 222, 3600)
+Rov size (MB)                54986.5
+Rov file                     $SCRATCH/pyscf/8xr488aw
+time_DF_transform            640.1137
+time_warmup_compile          162.2861
+beta   0.0240  screen  1.0e-02  nsamples 3.784e+07  nvir_per_occ  120.549  direct     0.0000  exact     5.2602  table     4.6355  std     7.8158  prod     1.8151  draw     0.3652  evaluate     1.2209  sigma 9.137336e-01
+beta   0.0240  screen  1.0e-02  direct nsamples 3.521e+07  exact     6.6792  table     3.6284  std     0.8998  prod     1.8892  draw     0.4381  evaluate     1.2353  sigma 1.468954e-01
+beta   0.1386  screen  1.0e-02  nsamples 4.727e+07  nvir_per_occ  130.481  direct     0.0000  exact     5.9921  table     4.8038  std    13.2480  prod     2.1648  draw     0.4577  evaluate     1.4784  sigma 1.260704e+00
+beta   0.1386  screen  1.0e-02  direct nsamples 4.039e+07  exact     6.9607  table     3.9015  std     0.1492  prod     2.0661  draw     0.4831  evaluate     1.4141  sigma 1.942242e-01
+beta   0.4092  screen  1.0e-02  nsamples 4.116e+07  nvir_per_occ  125.459  direct     0.0000  exact     5.8803  table     4.9196  std     1.1388  prod     2.1131  draw     0.4023  evaluate     1.5080  sigma 9.826947e-01
+beta   0.4092  screen  1.0e-02  direct nsamples 5.184e+07  exact     7.1257  table     3.9473  std     0.1923  prod     2.7861  draw     0.6334  evaluate     1.8939  sigma 1.837945e-01
+beta   0.9983  screen  1.0e-02  nsamples 3.802e+07  nvir_per_occ  107.308  direct     0.0000  exact     4.6275  table     4.6464  std     2.1823  prod     1.7987  draw     0.3802  evaluate     1.2364  sigma 5.861196e-01
+beta   0.9983  screen  1.0e-02  direct nsamples 5.731e+07  exact     6.0166  table     3.7836  std     0.1351  prod     2.9954  draw     0.6240  evaluate     2.0557  sigma 1.199276e-01
+beta   2.2560  screen  1.0e-02  nsamples 1.417e+07  nvir_per_occ   58.971  direct     0.0000  exact     2.7233  table     4.6886  std     0.4093  prod     1.0371  draw     0.1974  evaluate     0.7545  sigma 1.565536e-01
+beta   2.2560  screen  1.0e-02  direct nsamples 3.897e+07  exact     4.4464  table     3.6637  std     0.1761  prod     2.2843  draw     0.4506  evaluate     1.6300  sigma 4.327015e-02
+beta   4.9909  screen  1.0e-02  nsamples 4.011e+05  nvir_per_occ    7.035  direct     0.0000  exact     1.1796  table     4.9283  std     0.1560  prod     0.0335  draw     0.0062  evaluate     0.0241  sigma 6.001461e-03
+beta   4.9909  screen  1.0e-02  direct nsamples 4.938e+06  exact     1.3300  table     3.8399  std     0.1686  prod     0.3230  draw     0.0588  evaluate     0.2293  sigma 3.509327e-03
+time_laplace_transform       742.7531
+time_direct                  0.0000
+
+screen_started               1.0e-02
+screen_nvir_per_occ_avg      9.163384e+01
+time_build_screen            5.0109
+time_table                   28.6222
+time_sampler                 2.2997
+time_exact                   25.6630
+time_std                     24.9502
+time_sample                  8.9624
+time_sample_draw             1.8091
+time_sample_evaluate         6.2223
+time_direct_exact            32.5587
+time_direct_table            22.7645
+time_direct_std              1.7212
+time_direct_sample           12.3440
+time_direct_sample_draw      2.6879
+time_direct_sample_evaluate  8.4583
+summary_screen               1.0e-02
+production_nsamples_total    178870782
+time_MP2_exchange            70.5582
+direct_nsamples_total        228653145
+time_MP2_direct              67.6671
+time_MP2_total               880.9784
+screen_done                  1.0e-02
+exchange_energy_screen       7.049455692239e+00
+exchange_energy              7.330762201416e+00
+pyscf_exchange_energy        7.330839307793e+00
+exchange_error               -7.710637680880e-05
+exchange_std                 3.108104157479e-04
+direct_energy_screen         1.083120741996e+01
+direct_energy                1.097707872023e+01
+pyscf_direct_energy          1.097706814265e+01
+direct_error                 1.057757930667e-05
+direct_std                   5.064872516507e-05
+
+total_screen                 1.0e-02
+total_nrepeat                1
+total_MP2_energy             -1.462339523904e+01
+pyscf_MP2_energy             -1.462329697751e+01
+total_MP2_error              -9.826153242010e-05
+=== done valinomycin ===

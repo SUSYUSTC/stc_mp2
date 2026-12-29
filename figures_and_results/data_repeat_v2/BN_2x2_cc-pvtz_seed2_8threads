@@ -1,0 +1,38 @@
+host hpc-54-31.cm.cluster
+date Mon Nov 9 01:26:34 PM PST 2026
+SLURM_JOB_ID 6529813
+SLURM_CPUS_PER_TASK 8
+command python -u stc_repeat.py lattice/BN_2x2.xyz cc-pvtz 3e-4 -screen 1e-2 -direct_error 1e-4 -direct_screen 5e-3 -M 6 -nrepeat 500 -seed 2 -std_tol 0.03 --group_aux --vir_oao -out data_repeat_v2/BN_2x2_cc-pvtz_seed2
+lattice/BN_2x2.xyz cc-pvtz 3e-4 -screen 1e-2 -direct_error 1e-4 -direct_screen 5e-3 -M 6 -nrepeat 500 -seed 2 -std_tol 0.03 --group_aux --vir_oao -out data_repeat_v2/BN_2x2_cc-pvtz_seed2
+numpy backend openblas
+setting number of threads to 8
+0 2.085032808648961 inf
+1 1.345880616274954 inf
+2 1.0054587180191596 inf
+3 0.6250038676814462 inf
+4 0.5016597290490523 inf
+5 0.4998808495197409 0.41680846771042196
+6 0.49987568784161596 0.3122451001555955
+7 0.4998756733664429 0.09495718262632644
+8 0.4998756733664429 0.0014255462510719328
+9 0.4998756733664429 4.1390633922606135e-06
+time_localization            1.7698
+time_DF_transform            2.5153
+quadrature_range             2.912890308011e+01
+quadrature_minimax_error     6.937821842815e-06
+system                       lattice/BN_2x2.xyz
+basis                        cc-pvtz
+screen                       1.0e-02
+nrepeat                      500
+seed                         2
+target_error                 3.000000000000e-04
+nsamples_per_beta            1015660 1327277 1072320 869996 330416 15354
+direct_nsamples_per_beta     769066 783101 834281 664719 483242 96461
+time_sampling_total          217.8210
+time_total                   260.0943
+mean_MP2_energy              -2.351442033166e+00
+std_MP2_energy               3.329475241793e-04
+pyscf_MP2_energy             -2.351443749949e+00
+mean_MP2_error               1.716783303518e-06
+predicted_std                3.049761675425e-04
+out                          data_repeat_v2/BN_2x2_cc-pvtz_seed2

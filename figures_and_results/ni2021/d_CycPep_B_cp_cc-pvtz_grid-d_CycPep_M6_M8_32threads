@@ -1,0 +1,90 @@
+=== d_CycPep_B_cp cc-pvtz grid from xyz/Ni2021/d_CycPep.xyz ===
+SLURM_JOB_ID 11033102  node hpc-34-31.cm.cluster  mem 73728  cpus 32
+command python -u lt_mp2.py xyz/Ni2021/d_CycPep_B_cp.xyz cc-pvtz -M 6 8 -grid_from xyz/Ni2021/d_CycPep.xyz --save
+xyz/Ni2021/d_CycPep_B_cp.xyz cc-pvtz -M 6 8 -grid_from xyz/Ni2021/d_CycPep.xyz --save
+numpy backend openblas
+setting number of threads to 32
+system                       xyz/Ni2021/d_CycPep_B_cp.xyz
+basis                        cc-pvtz
+charge                       0
+frozen_core                  True
+quadrature_M                 6 8
+save                         True
+directory                    data_MP2/d_CycPep_B_cp_cc-pvtz_chg0
+auxbasis_corr                {'O': 'cc-pvtz-ri', 'GHOST-O': 'cc-pvtz-ri', 'GHOST-N': 'cc-pvtz-ri', 'C': 'cc-pvtz-ri', 'H': 'cc-pvtz-ri', 'GHOST-C': 'cc-pvtz-ri', 'GHOST-H': 'cc-pvtz-ri', 'N': 'cc-pvtz-ri'}
+nthreads                     32
+nocc                         112
+nvir                         3368
+naux                         8880
+nj_block                     22
+Rov size (MB)                25556.0
+own_Delta_range              8.917765106714e-01 1.238941286350e+02
+grid_from                    xyz/Ni2021/d_CycPep.xyz
+Delta_range                  1.017836900012e+00 3.248102999044e+01
+quadrature_minimax_error_M6  8.371575111327e-06
+grid_M6                      2.312734032527e-02 6.048997974036e-02
+grid_M6                      1.328159013107e-01 1.673044566448e-01
+grid_M6                      3.868297574028e-01 3.632548908235e-01
+grid_M6                      9.270507313993e-01 7.654309729855e-01
+grid_M6                      2.059062539634e+00 1.602028678810e+00
+grid_M6                      4.486891766067e+00 3.587336580933e+00
+quadrature_minimax_error_M8  1.632620246772e-07
+grid_M8                      1.723311609224e-02 4.467414132472e-02
+grid_M8                      9.494733729340e-02 1.137639123308e-01
+grid_M8                      2.544793120150e-01 2.125475550278e-01
+grid_M8                      5.412612900784e-01 3.757372935975e-01
+grid_M8                      1.046301101924e+00 6.611309539835e-01
+grid_M8                      1.935634115752e+00 1.165700454197e+00
+grid_M8                      3.514419701958e+00 2.091108162953e+00
+grid_M8                      6.465756809532e+00 4.145631923483e+00
+time_DF_transform            182.1108
+progress_i                   11/112 14.1s
+progress_i                   22/112 52.3s
+progress_i                   33/112 114.2s
+progress_i                   44/112 203.3s
+progress_i                   55/112 312.6s
+progress_i                   66/112 448.8s
+progress_i                   77/112 611.2s
+progress_i                   88/112 804.6s
+progress_i                   99/112 1029.6s
+progress_i                   110/112 1279.7s
+time_pair_gemm               1020.0763
+time_pairs                   1323.4587
+pair_gemm_GFLOPs             1249.7
+
+E_mp2_df                     -7.480273703765e+00
+E_exchange_df                3.702745970518e+00
+E_direct_df                  5.591509837142e+00
+E_exchange_pyscf             3.702745970520e+00
+E_direct_pyscf               5.591509837150e+00
+E_exchange_df_minus_pyscf    -1.827871187743e-12
+E_direct_df_minus_pyscf      -8.470557588680e-12
+
+beta_M6                      2.312734032527e-02 J 1.410620229222e+00 K 9.793848170302e-01
+beta_M6                      1.328159013107e-01 J 2.063210620349e+00 K 1.387437926940e+00
+beta_M6                      3.868297574028e-01 J 1.472113275856e+00 K 9.402537538920e-01
+beta_M6                      9.270507313993e-01 J 5.643112969800e-01 K 3.455177594188e-01
+beta_M6                      2.059062539634e+00 J 7.911520117272e-02 K 4.863568302723e-02
+beta_M6                      4.486891766067e+00 J 2.135578639515e-03 K 1.513112616946e-03
+E_mp2_lt_M6                  -7.480269351514e+00
+E_exchange_lt_M6             3.702743052925e+00
+E_direct_lt_M6               5.591506202219e+00
+E_exchange_lt_minus_df_M6    -2.917593236340e-06
+E_direct_lt_minus_df_M6      -3.634922187246e-06
+ltmp2_file                   data_MP2/d_CycPep_B_cp_cc-pvtz_chg0/ltmp2_fc_M6_grid-d_CycPep.txt
+
+beta_M8                      1.723311609224e-02 J 1.082728227030e+00 K 7.531370412320e-01
+beta_M8                      9.494733729340e-02 J 1.721637985772e+00 K 1.169849307591e+00
+beta_M8                      2.544793120150e-01 J 1.469658138013e+00 K 9.604966947600e-01
+beta_M8                      5.412612900784e-01 J 8.828613961686e-01 K 5.535330814814e-01
+beta_M8                      1.046301101924e+00 J 3.531373999780e-01 K 2.154711309612e-01
+beta_M8                      1.935634115752e+00 J 7.505072137809e-02 K 4.597149491037e-02
+beta_M8                      3.514419701958e+00 J 6.304681703935e-03 K 4.182892828770e-03
+beta_M8                      6.465756809532e+00 J 1.311390692895e-04 K 1.042148748579e-04
+E_mp2_lt_M8                  -7.480273519587e+00
+E_exchange_lt_M8             3.702745858640e+00
+E_direct_lt_M8               5.591509689113e+00
+E_exchange_lt_minus_df_M8    -1.118782635423e-07
+E_direct_lt_minus_df_M8      -1.480281879296e-07
+ltmp2_file                   data_MP2/d_CycPep_B_cp_cc-pvtz_chg0/ltmp2_fc_M8_grid-d_CycPep.txt
+=== done d_CycPep_B_cp ===
