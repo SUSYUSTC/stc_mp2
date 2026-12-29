@@ -16,7 +16,7 @@ $O(N^4)$ preparation of the input tensor (DF transform and Laplace dressing).
     scf.py                        Hartree--Fock, cached to data_MP2/<label>/RHF.chk
     mp2.py                        PySCF DF-MP2 reference energies (optional)
     lt_mp2.py                     exact LT-MP2 reference on the same minimax grid
-    laplace_mp2_exchange_stc.py   the STC-MP2 driver (direct and exchange terms)
+    laplace_mp2_stc.py            the STC-MP2 driver (direct and exchange terms)
     stc_repeat.py                 repeated sampling on fixed deterministic input
     libstc.py                     Laplace transform, screening, guides, estimators
     libquad.py                    minimax Laplace quadrature (Remez)
@@ -47,7 +47,7 @@ relative to the working directory.
     python scf.py lattice/BN_2x2.xyz cc-pvtz --save
     python mp2.py lattice/BN_2x2.xyz cc-pvtz --save          # DF-MP2 reference, optional
     python lt_mp2.py lattice/BN_2x2.xyz cc-pvtz -M 6 --save  # LT-MP2 reference, optional
-    python laplace_mp2_exchange_stc.py lattice/BN_2x2.xyz cc-pvtz 3e-4 \
+    python laplace_mp2_stc.py lattice/BN_2x2.xyz cc-pvtz 3e-4 \
         -direct_error 1e-4 -direct_screen 0.005 -M 6 -screens 0.01 \
         --group_aux -std_tol 0.03 -stdp 1.4 --vir_oao -verbose 2
 

@@ -1,6 +1,6 @@
 === aconf20_17 aug-cc-pvtz M 6 ===
 SLURM_JOB_ID 10563719  node hpc-20-17.cm.cluster  mem 65536  cpus 8
-command python -u laplace_mp2_exchange_stc.py xyz/ACONF20/aconf20_17.xyz aug-cc-pvtz 3e-4 -direct_error 1e-4 -M 6 -screens 0.002 0.003 0.005 0.007 0.01 0.014 0.02 0.03 0.05 0.07 0.1 0.15 0.2 -verbose 2 --group_aux -std_tol 0.03 -stdp 1.4 --vir_oao --std_only
+command python -u laplace_mp2_stc.py xyz/ACONF20/aconf20_17.xyz aug-cc-pvtz 3e-4 -direct_error 1e-4 -M 6 -screens 0.002 0.003 0.005 0.007 0.01 0.014 0.02 0.03 0.05 0.07 0.1 0.15 0.2 -verbose 2 --group_aux -std_tol 0.03 -stdp 1.4 --vir_oao --std_only
 xyz/ACONF20/aconf20_17.xyz aug-cc-pvtz 3e-4 -direct_error 1e-4 -M 6 -screens 0.002 0.003 0.005 0.007 0.01 0.014 0.02 0.03 0.05 0.07 0.1 0.15 0.2 -verbose 2 --group_aux -std_tol 0.03 -stdp 1.4 --vir_oao --std_only
 numpy backend openblas
 setting number of threads to 8

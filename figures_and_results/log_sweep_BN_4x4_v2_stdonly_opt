@@ -1,6 +1,6 @@
 === BN_4x4 cc-pvtz ===
 SLURM_JOB_ID 6552422  node hpc-34-24.cm.cluster  mem 307200  cpus 8
-command python -u laplace_mp2_exchange_stc.py lattice/BN_4x4.xyz cc-pvtz 3e-4 -direct_error 1e-4 -M 6 -screens 1e-4 2e-4 5e-4 1e-3 2e-3 5e-3 1e-2 2e-2 5e-2 1e-1 2e-1 5e-1 -verbose 2 --group_aux --vir_oao -std_tol 0.03 -stdp 1.4 -rhalf_dir $SCRATCH/rhalf/BN_4x4_cc-pvtz_M6 --std_only
+command python -u laplace_mp2_stc.py lattice/BN_4x4.xyz cc-pvtz 3e-4 -direct_error 1e-4 -M 6 -screens 1e-4 2e-4 5e-4 1e-3 2e-3 5e-3 1e-2 2e-2 5e-2 1e-1 2e-1 5e-1 -verbose 2 --group_aux --vir_oao -std_tol 0.03 -stdp 1.4 -rhalf_dir $SCRATCH/rhalf/BN_4x4_cc-pvtz_M6 --std_only
 lattice/BN_4x4.xyz cc-pvtz 3e-4 -direct_error 1e-4 -M 6 -screens 1e-4 2e-4 5e-4 1e-3 2e-3 5e-3 1e-2 2e-2 5e-2 1e-1 2e-1 5e-1 -verbose 2 --group_aux --vir_oao -std_tol 0.03 -stdp 1.4 -rhalf_dir $SCRATCH/rhalf/BN_4x4_cc-pvtz_M6 --std_only
 numpy backend openblas
 setting number of threads to 8

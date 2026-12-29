@@ -1,6 +1,6 @@
 === valinomycin cc-pvqz ===
 SLURM_JOB_ID 6297213  node hpc-54-05.cm.cluster  mem 454656  cpus 8
-command python -u laplace_mp2_exchange_stc.py molecules/valinomycin.xyz cc-pvqz 3e-4 -direct_error 1e-4 -direct_screen 0.005 -M 6 -screens 0.01 -verbose 2 --group_aux -std_tol 0.03 -stdp 1.4 --vir_oao
+command python -u laplace_mp2_stc.py molecules/valinomycin.xyz cc-pvqz 3e-4 -direct_error 1e-4 -direct_screen 0.005 -M 6 -screens 0.01 -verbose 2 --group_aux -std_tol 0.03 -stdp 1.4 --vir_oao
 molecules/valinomycin.xyz cc-pvqz 3e-4 -direct_error 1e-4 -direct_screen 0.005 -M 6 -screens 0.01 -verbose 2 --group_aux -std_tol 0.03 -stdp 1.4 --vir_oao
 numpy backend openblas
 setting number of threads to 8

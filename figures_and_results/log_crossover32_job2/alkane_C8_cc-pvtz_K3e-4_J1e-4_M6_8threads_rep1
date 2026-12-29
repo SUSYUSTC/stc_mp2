@@ -1,6 +1,6 @@
 === alkane_C8 cc-pvtz ===
 SLURM_JOB_ID 6557245  node hpc-35-02.cm.cluster  mem 32768  cpus 8
-command python -u laplace_mp2_exchange_stc.py lattice/alkane_C8.xyz cc-pvtz 3e-4 -direct_error 1e-4 -direct_screen 0.005 -M 6 -screens 0.01 -verbose 2 --group_aux -std_tol 0.03 -stdp 1.4 --vir_oao --rov_incore
+command python -u laplace_mp2_stc.py lattice/alkane_C8.xyz cc-pvtz 3e-4 -direct_error 1e-4 -direct_screen 0.005 -M 6 -screens 0.01 -verbose 2 --group_aux -std_tol 0.03 -stdp 1.4 --vir_oao --rov_incore
 lattice/alkane_C8.xyz cc-pvtz 3e-4 -direct_error 1e-4 -direct_screen 0.005 -M 6 -screens 0.01 -verbose 2 --group_aux -std_tol 0.03 -stdp 1.4 --vir_oao --rov_incore
 numpy backend openblas
 setting number of threads to 8
